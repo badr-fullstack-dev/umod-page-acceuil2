@@ -131,6 +131,74 @@ document.addEventListener('DOMContentLoaded', function() {
       }, 3500);
     });
   }
+
+  // FAQ Accordion logic with smooth card expand
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach(q => {
+    const header = q.querySelector('.faq-question-header');
+    const btn = q.querySelector('.faq-toggle-btn');
+    const answerWrapper = q.querySelector('.faq-answer-wrapper');
+    function openCard() {
+      // Close all others first, with animation
+      faqQuestions.forEach(q2 => {
+        if (q2 !== q) {
+          q2.classList.remove('active');
+          const aw = q2.querySelector('.faq-answer-wrapper');
+          if (aw) {
+            if (aw.style.maxHeight === 'none') {
+              aw.style.maxHeight = aw.scrollHeight + 'px';
+              void aw.offsetWidth;
+            }
+            aw.style.maxHeight = '0';
+          }
+        }
+      });
+      q.classList.add('active');
+      answerWrapper.style.maxHeight = answerWrapper.scrollHeight + 'px';
+      answerWrapper.addEventListener('transitionend', function handler(e) {
+        if (q.classList.contains('active')) {
+          answerWrapper.style.maxHeight = 'none';
+        }
+        answerWrapper.removeEventListener('transitionend', handler);
+      });
+    }
+    function closeCard() {
+      q.classList.remove('active');
+      if (answerWrapper.style.maxHeight === 'none') {
+        answerWrapper.style.maxHeight = answerWrapper.scrollHeight + 'px';
+        void answerWrapper.offsetWidth;
+      }
+      answerWrapper.style.maxHeight = '0';
+    }
+    header.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
+      const isActive = q.classList.contains('active');
+      if (isActive) {
+        closeCard();
+      } else {
+        openCard();
+      }
+    });
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isActive = q.classList.contains('active');
+      if (isActive) {
+        closeCard();
+      } else {
+        openCard();
+      }
+    });
+    // Set initial maxHeight
+    answerWrapper.style.maxHeight = '0';
+  });
+  // Animate + to x
+  const observer = new MutationObserver(() => {
+    faqQuestions.forEach(q => {
+      const btn = q.querySelector('.faq-toggle-btn');
+      if (btn) btn.textContent = q.classList.contains('active') ? '×' : '+';
+    });
+  });
+  faqQuestions.forEach(q => observer.observe(q, { attributes: true, attributeFilter: ['class'] }));
 });
 
 // Count-up animation for stats-section
