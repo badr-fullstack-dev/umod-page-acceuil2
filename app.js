@@ -30,30 +30,57 @@ document.addEventListener('DOMContentLoaded', function() {
     const rightArrow = document.getElementById('reviews-arrow-right');
     let startIdx = 0;
     const visibleCount = 3;
-    let firstUpdate = true;
+    let isAnimating = false;
+    
     function updateVisibleCards() {
+      if (isAnimating) return;
+      isAnimating = true;
+      
+      // Fade out all cards first
       cards.forEach((card, i) => {
-        card.style.display = (i >= startIdx && i < startIdx + visibleCount) ? 'flex' : 'none';
+        if (i >= startIdx && i < startIdx + visibleCount) {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
       });
-      if (firstUpdate) {
-        setTimeout(() => {
-          cards.forEach(card => card.classList.remove('animate-once'));
-        }, 1200);
-        firstUpdate = false;
-      }
+      
+      // Fade in visible cards with staggered delay
+      setTimeout(() => {
+        cards.forEach((card, i) => {
+          if (i >= startIdx && i < startIdx + visibleCount) {
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, (i - startIdx) * 200);
+          }
+        });
+        isAnimating = false;
+      }, 100);
     }
+    
     function showNext() {
+      if (isAnimating) return;
       startIdx = (startIdx + visibleCount) % cards.length;
       updateVisibleCards();
     }
+    
     function showPrev() {
+      if (isAnimating) return;
       startIdx = (startIdx - visibleCount + cards.length) % cards.length;
       updateVisibleCards();
     }
+    
     if (leftArrow && rightArrow) {
       leftArrow.addEventListener('click', showPrev);
       rightArrow.addEventListener('click', showNext);
-      updateVisibleCards();
+      
+      // Initial setup - show first 3 cards
+      setTimeout(() => {
+        updateVisibleCards();
+      }, 1000); // Wait for initial animations to complete
     }
   })();
 

@@ -1250,11 +1250,10 @@ body {
     flex-direction: column;
     gap: 1rem;
     align-items: flex-start;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: box-shadow 0.3s cubic-bezier(.4,1.7,.6,.97), transform 0.3s cubic-bezier(.4,1.7,.6,.97);
+    transition: box-shadow 0.3s cubic-bezier(.4,1.7,.6,.97), transform 0.3s cubic-bezier(.4,1.7,.6,.97), opacity 0.4s cubic-bezier(.4,1.7,.6,.97);
     position: relative;
-    animation: reviewCardEntry 0.8s cubic-bezier(.4,1.7,.6,.97) forwards;
+    opacity: 1;
+    transform: translateY(0);
 }
 
 @keyframes reviewCardEntry {
@@ -1272,6 +1271,9 @@ body {
     }
 }
 
+.review-card {
+    animation: reviewCardEntry 0.8s cubic-bezier(.4,1.7,.6,.97) forwards;
+}
 .review-card:nth-child(1) { animation-delay: 0.2s; }
 .review-card:nth-child(2) { animation-delay: 0.4s; }
 .review-card:nth-child(3) { animation-delay: 0.6s; }
@@ -1287,6 +1289,7 @@ body {
     z-index: 2;
     position: relative;
     animation: featuredCardEntry 1.2s cubic-bezier(.4,1.7,.6,.97) forwards;
+    animation-delay: 0.3s;
 }
 
 @keyframes featuredCardEntry {
