@@ -24,6 +24,7 @@
         </div>
         <div class="scroll-arrow">&#x203A;</div>
     </section>
+    <div class="section-separator"></div>
     <section class="prensentation-section">
         <h1>🏆 UMOD, en chiffres et engagements</h1>
         <div class="prensentation-header">
@@ -43,6 +44,29 @@
             </div>
         </div>
         <button class="btn-cta" style="animation-delay:1.1s;">Demander un devis gratuit</button>
+        <section class="umod-explainer">
+            <h2>Découvrez comment UMOD transforme votre logement</h2>
+            <div class="umod-explainer-video">
+                <!-- Replace the src with your own video or GIF if needed -->
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="UMOD Explainer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+        <div class="section-separator"></div>
+        <section class="umod-simulation">
+            <h2>🧮 Estimez vos économies en 1 clic</h2>
+            <form id="simulation-form">
+                <label for="energy-cost">Votre coût énergétique annuel (€):</label>
+                <input type="number" id="energy-cost" name="energy-cost" min="0" step="100" required>
+                <label for="user-type">Type:</label>
+                <select id="user-type" name="user-type">
+                    <option value="particulier">Particulier</option>
+                    <option value="professionnel">Professionnel</option>
+                </select>
+                <button type="submit" class="btn-cta">Estimer</button>
+            </form>
+            <div class="simulation-result" id="simulation-result"></div>
+        </section>
+        <div class="section-separator"></div>
         <div class="solution-prensentation">
             <h1>🔧 Nos solutions – c’est simple et efficace</h1>
             <h2>Optimisez vos économies énergetique en 4 étapes structurées :</h2>
@@ -77,7 +101,7 @@
             </a>
             </div>
         </div>
-        <button class="btn-cta">Contactez-nous</button>
+        <div class="section-separator"></div>
         <div class="project-comparison">
             <h2>🌍 Choisissez votre projet (Particuliers ou Professionnels)</h2>
             <table>
@@ -113,6 +137,164 @@
             <div class="scroll-arrow" style="position: static; margin: 2rem auto 0 auto;"></div>
         </div>
     </section>
+    <section class="stats-section">
+    <h1>Les bénéfices concrets de la rénovation avec Umod</h1>
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="stat-card-text"><strong>🏆</strong></div>
+            <div class="stat-card-text"><strong>1500</strong></div>
+            <div class="stat-card-text"><p>familles ont réduit leurs factures grâce à Umod</p></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-text"><strong></strong>⭐</div>
+            <div class="stat-card-text"><strong>99%</strong></div>
+            <div class="stat-card-text"><p>de clients recommandent Umod à leurs proches</p></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-text"><strong></strong>🍃</div>
+            <div class="stat-card-text"><strong>-40%</strong></div>
+            <div class="stat-card-text"><p>d’émissions de CO₂ par projet</p></div>
+        </div>
+    </div>
+    <div class="phone-section">
+        <div class="phone-image">
+            <img src="umod tel photo.png" alt="phone photo">
+        </div>
+        <div class="phone-texts">
+            <h2>Un expert UMOD vous rappelle gratuitement!</h2>
+            <p>📋 Devis personnalisé, diagnostic rapide, estimation des aides… on s’occupe de tout.</p>
+            <button class="phone-text-btn">Je souhaite étre recontacté</button>
+        </div>
+    </div>
+    <!-- Client Reviews Section -->
+    <section class="reviews-section">
+        <h1 class="reviews-title">Qu’en pensent nos clients&nbsp;?</h1>
+        <div class="reviews-content">
+            <div class="trustpilot-summary">
+                <div class="trustpilot-rating">
+                    <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star half">★</span>
+                </div>
+                <div class="trustpilot-excellent">Excellent</div>
+                <div class="trustpilot-based">Basé sur <a href="#" class="trustpilot-link">1 352 avis</a></div>
+                <div class="trustpilot-logo-row">
+                    <img src="trustpilot-logo.png" alt="Trustpilot logo" class="trustpilot-logo">
+                    <span>Trustpilot</span>
+                </div>
+            </div>
+            <button class="reviews-arrow reviews-arrow-left" id="reviews-arrow-left">&#x25C0;</button>
+            <div class="reviews-cards" id="reviews-cards">
+                <div class="review-card animate-once featured">
+                    <span class="review-badge">Avis vérifié</span>
+                    <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div>
+                    <div class="review-texts">
+                        <div class="review-title"><strong>L'entreprise UMOD a été à la hauteur</strong></div>
+                        <div class="review-text">L’entreprise UMOD a été à mon écoute depuis la commande des travaux, avec un accompagnement personnalisé et efficace.</div>
+                        <div class="review-meta">
+                            <img src="reveuiw image 4.png" alt="Helene" class="reviewer-img">
+                            <span class="reviewer-name">Paul Morel</span>
+                            <span class="reviewer-job">Propriétaire maison à Lyon</span>
+                            <span class="review-date">Il y a 4 jours</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card animate-once">
+                    <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                    <div class="review-texts">
+                        <div class="review-title"><strong>Installation rapide et professionnelle</strong></div>
+                        <div class="review-text">L’équipe UMOD a réalisé l’installation rapidement, tout était conforme à mes attentes.</div>
+                        <div class="review-meta">
+                            <img src="image mark d lyon.png" alt="Mark D Lyon" class="reviewer-img">
+                            <span class="reviewer-name">Mathieu Bernard</span>
+                            <span class="reviewer-job">Gérant PME à Marseille</span>
+                            <span class="review-date">Il y a 5 jours</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card animate-once">
+                    <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div>
+                    <div class="review-texts">
+                        <div class="review-title"><strong>Super résultat des pros UMOD</strong></div>
+                        <div class="review-text">Aucun papier à gérer, et une équipe UMOD de top qualité pour leur savoir-faire et leur efficacité.</div>
+                        <div class="review-meta">
+                            <img src="image Helene.png" alt="Dusart" class="reviewer-img">
+                            <span class="reviewer-name">Claire Dubois</span>
+                            <span class="reviewer-job">Locataire à Bordeaux</span>
+                            <span class="review-date">Il y a 5 jours</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card animate-once">
+                    <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                    <div class="review-texts">
+                        <div class="review-title"><strong>Service rapide et efficace</strong></div>
+                        <div class="review-text">Très satisfait du service UMOD, équipe professionnelle et à l’écoute.</div>
+                        <div class="review-meta">
+                            <img src="reveuiw image 1.png" alt="Jean Dupont" class="reviewer-img">
+                            <span class="reviewer-name">Jean Dupont</span>
+                            <span class="reviewer-job">Propriétaire appartement à Paris</span>
+                            <span class="review-date">Il y a 2 jours</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card animate-once">
+                    <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div>
+                    <div class="review-texts">
+                        <div class="review-title"><strong>Très bon accompagnement</strong></div>
+                        <div class="review-text">L’équipe UMOD m’a accompagné du début à la fin, je recommande !</div>
+                        <div class="review-meta">
+                            <img src="reveuiw image 2.png" alt="Sophie Martin" class="reviewer-img">
+                            <span class="reviewer-name">Julien Martin</span>
+                            <span class="reviewer-job">Artisan à Lille</span>
+                            <span class="review-date">Il y a 1 jour</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card animate-once">
+                    <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+                    <div class="review-texts">
+                        <div class="review-title"><strong>Travail de qualité</strong></div>
+                        <div class="review-text">Le résultat est impeccable, je referai appel à UMOD sans hésiter.</div>
+                        <div class="review-meta">
+                            <img src="reveuiw image 3.png" alt="Marie Lefevre" class="reviewer-img">
+                            <span class="reviewer-name">Marie Lefevre</span>
+                            <span class="reviewer-job">Propriétaire maison à Nantes</span>
+                            <span class="review-date">Il y a 3 jours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="reviews-arrow reviews-arrow-right" id="reviews-arrow-right">&#x25B6;</button>
+        </div>
+        <div class="reviews-footer">
+            <span>Excellent</span>
+            <span>4.4 sur 5</span>
+            <img src="trustpilot-logo.png" alt="Trustpilot logo" class="trustpilot-logo-small">
+            <span>Trustpilot</span>
+        </div>
+        <div id="review-modal" class="review-modal">
+  <div class="review-modal-content">
+    <button class="review-modal-close" id="review-modal-close" aria-label="Fermer">✕</button>
+    <div class="review-form-title">Laissez votre avis sur UMOD</div>
+    <form class="review-form" id="review-form">
+      <div class="star-input" id="star-input">
+        <input type="radio" id="star1" name="rating" value="1" required><label for="star1">★</label>
+        <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+        <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+        <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+        <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+      </div>
+      <input type="text" name="name" placeholder="Votre nom" required>
+      <input type="text" name="context" placeholder="Votre situation (ex: Propriétaire à Lyon, Artisan, etc.)" required>
+      <textarea name="review" placeholder="Votre avis..." required></textarea>
+      <button type="submit" class="btn-submit-review">Envoyer mon avis</button>
+      <div class="review-success" id="review-success">Merci pour votre avis !</div>
+    </form>
+  </div>
+</div>
+        <a href="#" class="btn-leave-review" id="btn-leave-review">Laissez votre avis</a>
+    </section>
+    </section>
+    <button class="floating-cta">Contactez-nous</button>
     <script src="app.js"></script>
 </body>
 </html>
