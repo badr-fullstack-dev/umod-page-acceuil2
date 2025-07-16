@@ -9,19 +9,108 @@
 </head>
 <body>
     <section class="hero-section">
-        <div class="hero-title">
-            <h1>UMOD, la rénovation énergétique pour tous.</h1>
-            <p>Que vous soyez un <strong>particulier</strong> ou un <strong>professionnel</strong>, UMOD vous accompagne vers une maison ou un local plus économique et plus écologique.</p>
-            <button class="btn-hero" type="button"><span>Je me lance</span></button>
-            <p><strong>🏠Particuliers :</strong> Rénovation complète de votre habitat(chauffage, éclairage, isolation...)</p>
-            <p><strong>🏢Professionnels :</strong> Modernisation de vos système d'éclairage LED et chauffage</p>
-            <p>💶Traveaux subventionnés jusqu'à 80%</p>
-            <p>🔧Intervention rapide par des experts agréés</p>
-            <p>🌱Un projet 100% éco-responsable</p>
+        <!-- 3D Background Elements -->
+        <div class="hero-3d-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+            <div class="particle-system">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
         </div>
-        <div class="hero-image">
-            <img src="Hero section image.png" alt="Image UMOD">
+        
+        <!-- Main Content -->
+        <div class="hero-content">
+            <div class="hero-title">
+                <div class="hero-badge">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">Leader français</span>
+                </div>
+                <h1 class="hero-main-title">
+                    <span class="title-line">UMOD, la rénovation</span>
+                    <span class="title-line highlight">énergétique</span>
+                    <span class="title-line">pour tous.</span>
+                </h1>
+                <p class="hero-description">
+                    Que vous soyez un <strong>particulier</strong> ou un <strong>professionnel</strong>, 
+                    UMOD vous accompagne vers une maison ou un local plus économique et plus écologique.
+                </p>
+                <div class="hero-cta-group">
+                    <button class="btn-hero-primary" type="button">
+                        <span class="btn-text">Je me lance</span>
+                        <span class="btn-icon">></span>
+                    </button>
+                    <button class="btn-hero-secondary" type="button">
+                        <span class="btn-text">Voir nos réalisations</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <div class="image-glow"></div>
+                    <img src="Hero section image.png" alt="Image UMOD" class="hero-main-image">
+                    <div class="floating-elements">
+                        <div class="floating-card card-1">
+                            <div class="card-icon">💰</div>
+                            <div class="card-text">Économies garanties</div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <div class="card-icon">🌱</div>
+                            <div class="card-text">100% Éco-responsable</div>
+                        </div>
+                        <div class="floating-card card-3">
+                            <div class="card-icon">⚡</div>
+                            <div class="card-text">Installation rapide</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+        
+        <!-- Benefits Grid -->
+        <div class="hero-benefits">
+            <div class="benefit-item">
+                <div class="benefit-icon">🏠</div>
+                <div class="benefit-content">
+                    <h4>Particuliers</h4>
+                    <p>Rénovation complète de votre habitat (chauffage, éclairage, isolation...)</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🏢</div>
+                <div class="benefit-content">
+                    <h4>Professionnels</h4>
+                    <p>Modernisation de vos systèmes d'éclairage LED et chauffage</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">💶</div>
+                <div class="benefit-content">
+                    <h4>Subventions</h4>
+                    <p>Travaux subventionnés jusqu'à 80%</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🔧</div>
+                <div class="benefit-content">
+                    <h4>Experts agréés</h4>
+                    <p>Intervention rapide par des experts agréés</p>
+                </div>
+            </div>
+        </div>
+        
         <div class="scroll-arrow">&#x203A;</div>
     </section>
     <div class="section-separator"></div>
@@ -118,38 +207,126 @@
         </div>
         <div class="section-separator"></div>
         <div class="project-comparison">
-            <h2>🌍 Choisissez votre projet (Particuliers ou Professionnels)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Pour qui?</th>
-                        <th>Ce que nous rénovons</th>
-                        <th>Économies estimées</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Particuliers</strong></td>
-                        <td>Isolation, chauffage, éclairage...</td>
-                        <td>jusqu'à <strong>4 000 €/an</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Professionnels</strong></td>
-                        <td>Éclairage LED + systèmes de chauffage</td>
-                        <td>jusqu'à <strong>3 200 €/an</strong></td>
-                    </tr>
-                </tbody>
-            </table>
-            <hr style="margin: 2rem 0; border: none; border-top: 1px solid #ccc;" />
-            <h2>🎯 Pourquoi choisir UMOD ?</h2>
-            <ul class="umod-benefits">
-                <li>🌱 <strong>Renforcement du confort thermique et lumineux</strong></li>
-                <li>💡 <strong>Factures réduites dès la première année</strong></li>
-                <li>🏠 <strong>Logement valorisé</strong> (DPE amélioré)</li>
-                <li>💰 <strong>Financement jusqu'à 80% des travaux</strong></li>
-                <li>🛠️ <strong>RGE et fiabilité certifiée</strong>, partout en France</li>
-            </ul>
-            <div class="scroll-arrow" style="position: static; margin: 2rem auto 0 auto;"></div>
+            <div class="comparison-header">
+                <div class="comparison-icon">🏠</div>
+                <h2>Choisissez votre projet</h2>
+                <p class="comparison-subtitle">Solutions sur-mesure pour particuliers et professionnels</p>
+            </div>
+            
+            <div class="comparison-cards">
+                <div class="comparison-card particulier">
+                    <div class="card-header">
+                        <div class="card-icon">👨‍👩‍👧‍👦</div>
+                        <h3>Particuliers</h3>
+                        <div class="card-badge">Recommandé</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-list">
+                            <div class="service-item">
+                                <span class="service-icon">🏠</span>
+                                <span>Isolation complète</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-icon">🔥</span>
+                                <span>Chauffage optimisé</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-icon">💡</span>
+                                <span>Éclairage LED</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-icon">🌿</span>
+                                <span>Énergies vertes</span>
+                            </div>
+                        </div>
+                        <div class="savings-highlight">
+                            <div class="savings-amount">4 000€</div>
+                            <div class="savings-period">économies/an</div>
+                        </div>
+                        <div class="card-features">
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                <span>Subventions jusqu'à 80%</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                <span>Accompagnement complet</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                <span>Artisans certifiés RGE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-cta">Découvrir nos solutions</button>
+                </div>
+                
+                <div class="comparison-card professionnel">
+                    <div class="card-header">
+                        <div class="card-icon">🏢</div>
+                        <h3>Professionnels</h3>
+                        <div class="card-badge">Premium</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="service-list">
+                            <div class="service-item">
+                                <span class="service-icon">💼</span>
+                                <span>Éclairage LED pro</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-icon">⚡</span>
+                                <span>Systèmes de chauffage</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-icon">📊</span>
+                                <span>Optimisation énergétique</span>
+                            </div>
+                            <div class="service-item">
+                                <span class="service-icon">🔧</span>
+                                <span>Maintenance préventive</span>
+                            </div>
+                        </div>
+                        <div class="savings-highlight">
+                            <div class="savings-amount">3 200€</div>
+                            <div class="savings-period">économies/an</div>
+                        </div>
+                        <div class="card-features">
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                <span>Crédits d'impôts</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                <span>Expertise technique</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                <span>ROI garanti</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-cta">Optimiser mon entreprise</button>
+                </div>
+            </div>
+            
+            <div class="comparison-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1 500+</div>
+                    <div class="stat-label">Projets réalisés</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Satisfaction client</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">Aides moyennes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label">Réponse garantie</div>
+                </div>
+            </div>
         </div>
     </section>
     <section class="stats-section">
@@ -205,7 +382,7 @@
                     <div class="trustpilot-summary">
                         <div class="trustpilot-excellent">Excellent</div>
                         <div class="trustpilot-based">Basé sur 1,247 avis</div>
-                        <a href="https://www.trustpilot.com/review/umod.fr" target="_blank" class="trustpilot-link">Lire nos avis clients</a>
+                        <a href="https://www.trustpilot.com/review/umod.fr" target="_blank" class="trustpilot-link">Passez à l'action</a>
                     </div>
                 </div>
             </div>
@@ -305,16 +482,37 @@
     <div class="review-form-title">Laissez votre avis sur UMOD</div>
     <form class="review-form" id="review-form">
       <div class="star-input" id="star-input">
-        <input type="radio" id="star1" name="rating" value="1" required><label for="star1">★</label>
+        <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
         <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
         <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
         <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
         <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
       </div>
-      <input type="text" name="name" placeholder="Votre nom" required>
-      <input type="text" name="context" placeholder="Votre situation (ex: Propriétaire à Lyon, Artisan, etc.)" required>
-      <textarea name="review" placeholder="Votre avis..." required></textarea>
-      <button type="submit" class="btn-submit-review">Envoyer mon avis</button>
+      <input type="text" name="name" placeholder="Votre nom">
+      <input type="text" name="context" placeholder="Votre situation (ex: Propriétaire à Lyon, Artisan, etc.)">
+      <textarea name="review" placeholder="Votre avis..."></textarea>
+      <div class="date-input-container">
+        <label for="review-date" class="date-input-label">
+          <span class="date-input-icon">📅</span>
+          <span class="date-input-text">Date de votre expérience *</span>
+        </label>
+        <input type="date" id="review-date" name="review-date" class="date-input">
+      </div>
+      <div class="photo-upload-container">
+        <label for="photo-upload" class="photo-upload-label">
+          <span class="photo-upload-icon">📷</span>
+          <span class="photo-upload-text">Ajouter une photo (optionnel)</span>
+        </label>
+        <input type="file" id="photo-upload" name="photo" accept="image/*" class="photo-upload-input">
+        <div class="photo-preview" id="photo-preview"></div>
+      </div>
+      <button type="submit" class="btn-submit-review" id="submit-btn">
+        <span class="btn-text">Envoyer mon avis</span>
+        <span class="btn-loading" style="display: none;">
+          <div class="spinner"></div>
+          <span>Envoi en cours...</span>
+        </span>
+      </button>
       <div class="review-success" id="review-success">Merci pour votre avis !</div>
     </form>
   </div>
@@ -432,6 +630,38 @@
             <div class="faq-btn"><p>📩 Vous avez une autre question ?<button class="faq-btn-cta">Contactez un expert</button></p></div>
         </div>
     </section>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="umod-logo-blanc.png" alt="UMOD Logo" class="logo-image">
+                </div>
+            </div>
+            
+            <div class="footer-center">
+                <div class="contact-info">
+                    <div class="contact-title">Nos coordonnées :</div>
+                    <div class="contact-email">contact@umod.fr</div>
+                    <div class="contact-phone">01 87 46 88 88</div>
+                </div>
+            </div>
+            
+            <div class="footer-right">
+                <div class="question-text">Vous avez une question ?</div>
+                <button class="footer-contact-btn">
+                    <span class="btn-text">Nous contacter</span>
+                    <span class="btn-icon">></span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="copyright">
+                COPYRIGHT © 2023 UMOD – <a href="#" class="legal-link">MENTIONS LÉGALES</a>
+            </div>
+        </div>
+    </footer>
+    
     <script src="https://cdn.jsdelivr.net/npm/iframe-resizer/js/iframeResizer.contentWindow.min.js"></script>
     <script src="app.js"></script>
 </body>
