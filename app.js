@@ -1,23 +1,63 @@
 document.addEventListener('DOMContentLoaded', function() {
-  const form = document.getElementById('simulation-form');
-  const resultDiv = document.getElementById('simulation-result');
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const cost = parseFloat(document.getElementById('energy-cost').value);
-      const type = document.getElementById('user-type').value;
-      if (isNaN(cost) || cost <= 0) {
-        resultDiv.textContent = 'Veuillez entrer un coût énergétique valide.';
-        resultDiv.style.color = '#e74c3c';
-        return;
-      }
-      let percent = type === 'particulier' ? 0.3 : 0.25;
-      let savings = Math.round(cost * percent);
-      resultDiv.textContent = `Vous pourriez économiser environ ${savings.toLocaleString()} € par an !`;
-      resultDiv.style.color = '#50c878';
-      resultDiv.style.opacity = 0;
-      setTimeout(() => { resultDiv.style.opacity = 1; }, 100);
+    // Header functionality
+    const mainHeader = document.querySelector('.header');
+    const mobileToggle = document.querySelector('.header-mobile-toggle');
+    const navMenu = document.querySelector('.header-nav');
+    const headerNavLinks = document.querySelectorAll('.nav-link');
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            mainHeader.classList.add('scrolled');
+        } else {
+            mainHeader.classList.remove('scrolled');
+        }
     });
+
+    // Mobile menu toggle
+    mobileToggle.addEventListener('click', () => {
+        mobileToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    headerNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
+    });
+
+    // Active link highlighting
+    headerNavLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            headerNavLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Smooth scrolling for navigation links
+    headerNavLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                const headerHeight = mainHeader.offsetHeight;
+                const targetPosition = targetElement.offsetTop - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+  const resultDiv = document.getElementById('simulation-result');
+  if (resultDiv) {
+    resultDiv.style.opacity = 0;
+    setTimeout(() => { resultDiv.style.opacity = 1; }, 100);
   }
   setupStatsCountUp();
   loadApprovedReviews();
@@ -740,6 +780,93 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   faqQuestions.forEach(q => observer.observe(q, { attributes: true, attributeFilter: ['class'] }));
+
+    // Mobile menu functionality
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const headerNav = document.querySelector('.header-nav');
+    
+    if (mobileMenuToggle && headerNav) {
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenuToggle.classList.toggle('active');
+            headerNav.classList.toggle('mobile-open');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenuToggle.classList.remove('active');
+                headerNav.classList.remove('mobile-open');
+            });
+        });
+    }
+    
+    // Header scroll effects
+    const header = document.querySelector('.header');
+    let lastScrollTop = 0;
+    
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Add/remove background on scroll
+        if (scrollTop > 50) {
+            header.style.background = 'rgba(255, 255, 255, 0.98)';
+            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+            header.style.background = 'rgba(255, 255, 255, 0.95)';
+            header.style.boxShadow = 'none';
+        }
+        
+        // Hide/show header on scroll (optional)
+        if (scrollTop > lastScrollTop && scrollTop > 100) {
+            header.style.transform = 'translateY(-100%)';
+        } else {
+            header.style.transform = 'translateY(0)';
+        }
+        
+        lastScrollTop = scrollTop;
+    });
+    
+    // Active link highlighting
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    
+    window.addEventListener('scroll', function() {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollTop >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+    
+    // Smooth scrolling for anchor links
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
 });
 
 // Count-up animation for stats-section

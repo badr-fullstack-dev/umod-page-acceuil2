@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,33 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-logo">
+                <a href="index.html" class="logo-link">
+                    <img src="Logo-UMOD-removebg-preview-1.png" alt="UMOD Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <nav class="header-nav">
+                <ul class="nav-menu">
+                    <li><a href="#particulier" class="nav-link">Particulier</a></li>
+                    <li><a href="#professionnel" class="nav-link">Professionnel</a></li>
+                    <li><a href="#realisations" class="nav-link">Nos réalisations</a></li>
+                    <li><a href="#aides" class="nav-link">Calculer mes aides</a></li>
+                    <li><a href="#contact" class="nav-link">Contactez-nous</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-mobile-toggle">
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+            </div>
+        </div>
+    </header>
+
     <section class="hero-section">
         <!-- 3D Background Elements -->
         <div class="hero-3d-background">
@@ -112,222 +139,6 @@
         </div>
         
         <div class="scroll-arrow">&#x203A;</div>
-    </section>
-    <div class="section-separator"></div>
-    <section class="prensentation-section">
-        <h1>🏆 UMOD, en chiffres et engagements</h1>
-        <div class="prensentation-header">
-            <div class="prensentation-text">
-                <h2>Umod, c'est:</h2>
-                <ul>
-                    <li>
-                        <span class="main-line">🏅 <strong>Plus de 1 500 projets menés à bien sur l’ensemble du territoire</strong></span>
-                        <br><span class="sub-line">Notre expérience s’étend à toutes les régions, pour des solutions adaptées à chaque besoin.</span>
-                    </li>
-                    <li>
-                        <span class="main-line">🧑‍💼 <strong>Conseiller RGE attitré : un suivi personnalisé de A à Z</strong></span>
-                        <br><span class="sub-line">Un interlocuteur unique, expert certifié, vous accompagne à chaque étape de votre projet.</span>
-                    </li>
-                    <li>
-                        <span class="main-line">🤝 <strong>1 400 clients recommandent UMOD (45 % par parrainage)</strong></span>
-                        <br><span class="sub-line">La satisfaction de nos clients est notre meilleure publicité.</span>
-                    </li>
-                    <li>
-                        <span class="main-line">🏆 <strong>99 % de taux de satisfaction vérifié</strong></span>
-                        <br><span class="sub-line">Des avis authentiques et un engagement qualité reconnu.</span>
-                    </li>
-                    <li>
-                        <span class="main-line">🛠️ <strong>Réseau national d’artisans RGE rigoureusement sélectionnés</strong></span>
-                        <br><span class="sub-line">Des partenaires locaux, certifiés et engagés pour la réussite de vos travaux.</span>
-                    </li>
-                </ul>
-            </div>
-            <div class="prensentation-certificate">
-                <img  class="QUALIPAC-IMAGE" src="RGE QUALIPAC.webp" alt="RGE QUALIPAC IMAGE">
-                <img class="QUALIPAT-IMAGE" src="RGE QUALIPAT.webp" alt="RGE QUALIPAT IMAGE">
-            </div>
-        </div>
-        <button class="btn-cta" style="animation-delay:1.1s;">Demander un devis gratuit</button>
-        <section class="umod-explainer">
-            <h2>Découvrez comment UMOD transforme votre logement</h2>
-            <div class="umod-explainer-video">
-                <!-- Replace the src with your own video or GIF if needed -->
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="UMOD Explainer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </section>
-        <div class="section-separator"></div>
-        <section class="umod-simulation">
-            <h2>🧮 Estimez vos économies en 1 clic</h2>
-            <form id="simulation-form">
-                <label for="energy-cost">Votre coût énergétique annuel (€):</label>
-                <input type="number" id="energy-cost" name="energy-cost" min="0" step="100" required>
-                <label for="user-type">Type:</label>
-                <select id="user-type" name="user-type">
-                    <option value="particulier">Particulier</option>
-                    <option value="professionnel">Professionnel</option>
-                </select>
-                <button type="submit" class="btn-cta">Estimer</button>
-            </form>
-            <div class="simulation-result" id="simulation-result"></div>
-        </section>
-        <div class="section-separator"></div>
-        <div class="solution-prensentation">
-            <h1>🔧 Nos solutions – c’est simple et efficace</h1>
-            <h2>Optimisez vos économies énergetique en 4 étapes structurées :</h2>
-            <div class="solution-cards">
-            <a class="solution-link" href="">
-            <div class="solution">
-                <img class="card-image" src="card image 1.png" alt="card image">
-                <h3>1. Audit & diagnostic gratuit</h3>
-                <p>Nos experts identifient vos besoins: fenètre, isolation, chauffage ou éclairage.</p>
-            </div>
-            </a>
-            <a class="solution-link" href="">
-            <div class="solution">
-                <img class="card-image" src="card image 2.png" alt="card image">
-                <h3>2. Simulation & montage des aides</h3>
-                <p>MaPrimeRénov’, CEE, primes locales… on s’occupe de tout, sans sorcellerie administrative.</p>
-            </div>
-            </a>
-            <a class="solution-link" href="">
-            <div class="solution">
-                <img class="card-image" src="card image 3.png" alt="card image">
-                <h3>3. Installation certifiée RGE</h3>
-                <p>Nos artisans installent vos équipements avec soin et conformité.</p>
-            </div>
-            </a>
-            <a class="solution-link" href="">
-            <div class="solution">
-                <img class="card-image" src="card image 4.png" alt="card image">
-                <h3>4. Suivi & SAV garanti</h3>
-                <p>Une équipe à votre disposition, pour assurer performance et tranquillité.</p>
-            </div>
-            </a>
-            </div>
-        </div>
-        <div class="section-separator"></div>
-        <div class="project-comparison">
-            <div class="comparison-header">
-                <div class="comparison-icon">🏠</div>
-                <h2>Choisissez votre projet</h2>
-                <p class="comparison-subtitle">Solutions sur-mesure pour particuliers et professionnels</p>
-            </div>
-            
-            <div class="comparison-cards">
-                <div class="comparison-card particulier">
-                    <div class="card-header">
-                        <div class="card-icon">👨‍👩‍👧‍👦</div>
-                        <h3>Particuliers</h3>
-                        <div class="card-badge">Recommandé</div>
-                    </div>
-                    <div class="card-content">
-                        <div class="service-list">
-                            <div class="service-item">
-                                <span class="service-icon">🏠</span>
-                                <span>Isolation complète</span>
-                            </div>
-                            <div class="service-item">
-                                <span class="service-icon">🔥</span>
-                                <span>Chauffage optimisé</span>
-                            </div>
-                            <div class="service-item">
-                                <span class="service-icon">💡</span>
-                                <span>Éclairage LED</span>
-                            </div>
-                            <div class="service-item">
-                                <span class="service-icon">🌿</span>
-                                <span>Énergies vertes</span>
-                            </div>
-                        </div>
-                        <div class="savings-highlight">
-                            <div class="savings-amount">4 000€</div>
-                            <div class="savings-period">économies/an</div>
-                        </div>
-                        <div class="card-features">
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>Subventions jusqu'à 80%</span>
-                            </div>
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>Accompagnement complet</span>
-                            </div>
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>Artisans certifiés RGE</span>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="card-cta">Découvrir nos solutions</button>
-                </div>
-                
-                <div class="comparison-card professionnel">
-                    <div class="card-header">
-                        <div class="card-icon">🏢</div>
-                        <h3>Professionnels</h3>
-                        <div class="card-badge">Premium</div>
-                    </div>
-                    <div class="card-content">
-                        <div class="service-list">
-                            <div class="service-item">
-                                <span class="service-icon">💼</span>
-                                <span>Éclairage LED pro</span>
-                            </div>
-                            <div class="service-item">
-                                <span class="service-icon">⚡</span>
-                                <span>Systèmes de chauffage</span>
-                            </div>
-                            <div class="service-item">
-                                <span class="service-icon">📊</span>
-                                <span>Optimisation énergétique</span>
-                            </div>
-                            <div class="service-item">
-                                <span class="service-icon">🔧</span>
-                                <span>Maintenance préventive</span>
-                            </div>
-                        </div>
-                        <div class="savings-highlight">
-                            <div class="savings-amount">3 200€</div>
-                            <div class="savings-period">économies/an</div>
-                        </div>
-                        <div class="card-features">
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>Crédits d'impôts</span>
-                            </div>
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>Expertise technique</span>
-                            </div>
-                            <div class="feature">
-                                <span class="feature-icon">✅</span>
-                                <span>ROI garanti</span>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="card-cta">Optimiser mon entreprise</button>
-                </div>
-            </div>
-            
-            <div class="comparison-stats">
-                <div class="stat-item">
-                    <div class="stat-number">1 500+</div>
-                    <div class="stat-label">Projets réalisés</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">99%</div>
-                    <div class="stat-label">Satisfaction client</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">80%</div>
-                    <div class="stat-label">Aides moyennes</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">24h</div>
-                    <div class="stat-label">Réponse garantie</div>
-                </div>
-            </div>
-        </div>
     </section>
     <section class="stats-section">
     <h1>Les bénéfices concrets de la rénovation avec Umod</h1>
@@ -520,52 +331,7 @@
         <a href="#" class="btn-leave-review" id="btn-leave-review">Laissez votre avis</a>
     </section>
     </section>
-    <section class="pillar-section">
-        <h1>Les étapes clés pour réussir vos travaux avec UMOD</h1>
-        <div class="pillar-cards" style="display: flex; flex-wrap: nowrap; gap: 2.5rem; justify-content: center; overflow-x: auto; max-width: 100vw; padding-bottom: 1rem;">
-            <div class="card" style="min-width: 280px; max-width: 320px; flex: 0 0 320px; background: #fff; border-radius: 24px; box-shadow: 0 2px 12px rgba(55,157,169,0.07); padding: 2rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start;">
-                <h2 style="display: flex; align-items: center; font-size: 1.3rem; color: #50c878; font-weight: 700; margin-bottom: 0.7rem;">🧱 Isolation optimale et durable</h2>
-                <p style="color: #222; font-size: 1.05rem; margin-bottom: 1.2rem;">Améliorez l’efficacité énergétique de votre habitat et bénéficiez d’un confort thermique toute l’année.</p>
-                <button class="card-btn" style="background: linear-gradient(90deg, #379da9 60%, #50c878 100%); color: #fff; font-weight: 700; font-size: 1.08rem; border: none; border-radius: 32px; padding: 0.9rem 2.2rem; box-shadow: 0 4px 18px rgba(55,157,169,0.13); cursor: pointer; transition: background 0.3s, box-shadow 0.3s, transform 0.3s; letter-spacing: 0.5px; outline: none; align-self: flex-start;" onmouseover="this.style.background='linear-gradient(90deg, #50c878 60%, #379da9 100%)'; this.style.transform='translateY(-3px) scale(1.04)';" onmouseout="this.style.background='linear-gradient(90deg, #379da9 60%, #50c878 100%)'; this.style.transform='none';">
-                    En savoir plus
-                </button>
-            </div>
-            <div class="card" style="min-width: 280px; max-width: 320px; flex: 0 0 320px; background: #fff; border-radius: 24px; box-shadow: 0 2px 12px rgba(55,157,169,0.07); padding: 2rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start;">
-                <h2 style="display: flex; align-items: center; font-size: 1.3rem; color: #50c878; font-weight: 700; margin-bottom: 0.7rem;">🌞 Énergies renouvelables sur-mesure</h2>
-                <p style="color: #222; font-size: 1.05rem; margin-bottom: 1.2rem;">Passez à l’autonomie énergétique grâce à des solutions écologiques et innovantes adaptées à votre projet.</p>
-                <button class="card-btn" style="background: linear-gradient(90deg, #379da9 60%, #50c878 100%); color: #fff; font-weight: 700; font-size: 1.08rem; border: none; border-radius: 32px; padding: 0.9rem 2.2rem; box-shadow: 0 4px 18px rgba(55,157,169,0.13); cursor: pointer; transition: background 0.3s, box-shadow 0.3s, transform 0.3s; letter-spacing: 0.5px; outline: none; align-self: flex-start;" onmouseover="this.style.background='linear-gradient(90deg, #50c878 60%, #379da9 100%)'; this.style.transform='translateY(-3px) scale(1.04)';" onmouseout="this.style.background='linear-gradient(90deg, #379da9 60%, #50c878 100%)'; this.style.transform='none';">
-                    En savoir plus
-                </button>
-            </div>
-            <div class="card" style="min-width: 280px; max-width: 320px; flex: 0 0 320px; background: #fff; border-radius: 24px; box-shadow: 0 2px 12px rgba(55,157,169,0.07); padding: 2rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start;">
-                <h2 style="display: flex; align-items: center; font-size: 1.3rem; color: #50c878; font-weight: 700; margin-bottom: 0.7rem;">💶 Financements & aides maximisés</h2>
-                <p style="color: #222; font-size: 1.05rem; margin-bottom: 1.2rem;">Profitez d’aides financières et de subventions pour réduire jusqu’à 80 % le coût de vos travaux.</p>
-                <button class="card-btn" style="background: linear-gradient(90deg, #379da9 60%, #50c878 100%); color: #fff; font-weight: 700; font-size: 1.08rem; border: none; border-radius: 32px; padding: 0.9rem 2.2rem; box-shadow: 0 4px 18px rgba(55,157,169,0.13); cursor: pointer; transition: background 0.3s, box-shadow 0.3s, transform 0.3s; letter-spacing: 0.5px; outline: none; align-self: flex-start;" onmouseover="this.style.background='linear-gradient(90deg, #50c878 60%, #379da9 100%)'; this.style.transform='translateY(-3px) scale(1.04)';" onmouseout="this.style.background='linear-gradient(90deg, #379da9 60%, #50c878 100%)'; this.style.transform='none';">
-                    En savoir plus
-                </button>
-            </div>
-            <div class="card" style="min-width: 280px; max-width: 320px; flex: 0 0 320px; background: #fff; border-radius: 24px; box-shadow: 0 2px 12px rgba(55,157,169,0.07); padding: 2rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start;">
-                <h2 style="display: flex; align-items: center; font-size: 1.3rem; color: #50c878; font-weight: 700; margin-bottom: 0.7rem;">🧠 Accompagnement & conseils personnalisés</h2>
-                <p style="color: #222; font-size: 1.05rem; margin-bottom: 1.2rem;">Bénéficiez d’un suivi sur-mesure, de conseils d’experts et d’un accompagnement administratif complet.</p>
-                <button class="card-btn" style="background: linear-gradient(90deg, #ffb347 60%, #ff7f50 100%); color: #fff; font-weight: 700; font-size: 1.08rem; border: none; border-radius: 32px; padding: 0.9rem 2.2rem; box-shadow: 0 4px 18px rgba(255,183,71,0.13); cursor: pointer; transition: background 0.3s, box-shadow 0.3s, transform 0.3s; letter-spacing: 0.5px; outline: none; align-self: flex-start;" onmouseover="this.style.background='linear-gradient(90deg, #ff7f50 60%, #ffb347 100%)'; this.style.transform='translateY(-3px) scale(1.04)';" onmouseout="this.style.background='linear-gradient(90deg, #ffb347 60%, #ff7f50 100%)'; this.style.transform='none';">
-                    📞 Parler à un conseiller
-                </button>
-            </div>
-        </div>
-        <div class="pillar-bullets">
-            <h2>Optimisez vos économies : bénéficiez d’aides pour vos travaux dès aujourd’hui</h2>
-            <ul class="pillar-bullets-list">
-                <li><span class="bullet-icon" aria-hidden="true">✔️</span> <strong>Diagnostic gratuit et rapide</strong> en ligne pour évaluer vos besoins</li>
-                <li><span class="bullet-icon" aria-hidden="true">✔️</span> Large choix de <strong>travaux éligibles</strong> : isolation, chauffage, fenêtres, éclairage, etc.</li>
-                <li><span class="bullet-icon" aria-hidden="true">✔️</span> <strong>Conseillers dédiés</strong> pour vous accompagner à chaque étape</li>
-                <li><span class="bullet-icon" aria-hidden="true">✔️</span> Mise en relation avec des <strong>artisans certifiés RGE</strong> pour des travaux de qualité</li>
-                <li><span class="bullet-icon" aria-hidden="true">✔️</span> <strong>Estimation claire et sans engagement</strong> de vos économies potentielles</li>
-            </ul>
-            <button class="btn-cta pillar-bullets-cta" type="button">
-                Profitez de votre diagnostic gratuit
-            </button>
-        </div>
-        <div class="faq-section">
+    <section class="faq-section">
             <h1>Comment se déroule votre projet avec UMOD ?</h1>
             <div class="faq-question">
                 <div class="faq-question-header">
@@ -628,8 +394,7 @@
                 </div>
             </div>
             <div class="faq-btn"><p>📩 Vous avez une autre question ?<button class="faq-btn-cta">Contactez un expert</button></p></div>
-        </div>
-    </section>
+        </section>
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-left">
