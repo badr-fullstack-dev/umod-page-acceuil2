@@ -1,9 +1,34 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Loading screen functionality
+    const loadingScreen = document.getElementById('loading-screen');
+    
+    // Hide loading screen after page is fully loaded
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            if (loadingScreen) {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }
+        }, 1000);
+    });
+    
     // Header functionality
     const mainHeader = document.querySelector('.header');
     const mobileToggle = document.querySelector('.header-mobile-toggle');
     const navMenu = document.querySelector('.header-nav');
     const headerNavLinks = document.querySelectorAll('.nav-link');
+    
+    // Initialize enhanced features
+    setupScrollAnimations();
+    setupScrollIndicator();
+    setupParallaxEffects();
+    enhanceFAQAnimations();
+    enhanceComparisonAnimations();
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', cleanupEventListeners);
 
     // Header scroll effect
     window.addEventListener('scroll', () => {
@@ -60,7 +85,6 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(() => { resultDiv.style.opacity = 1; }, 100);
   }
   setupStatsCountUp();
-  loadApprovedReviews();
 
   // Function to load approved reviews from backend
   async function loadApprovedReviews() {
@@ -136,40 +160,36 @@ document.addEventListener('DOMContentLoaded', function() {
       if (isAnimating) return;
       isAnimating = true;
       
-      // Fade out all cards first
+      // Show all cards initially
       cards.forEach((card, i) => {
-        if (i >= startIdx && i < startIdx + visibleCount) {
+        card.style.display = 'flex';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+      
+      // Hide cards that shouldn't be visible
+      cards.forEach((card, i) => {
+        if (i < startIdx || i >= startIdx + visibleCount) {
           card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
-          card.style.display = 'flex';
+          card.style.transform = 'translateX(100px)';
         } else {
-          card.style.display = 'none';
+          card.style.opacity = '1';
+          card.style.transform = 'translateX(0)';
         }
       });
       
-      // Fade in visible cards with staggered delay
-      setTimeout(() => {
-        cards.forEach((card, i) => {
-          if (i >= startIdx && i < startIdx + visibleCount) {
-            setTimeout(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            }, (i - startIdx) * 200);
-          }
-        });
-        isAnimating = false;
-      }, 100);
+      isAnimating = false;
     }
     
     function showNext() {
       if (isAnimating) return;
-      startIdx = (startIdx + visibleCount) % cards.length;
+      startIdx = Math.min(startIdx + 1, cards.length - visibleCount);
       updateVisibleCards();
     }
     
     function showPrev() {
       if (isAnimating) return;
-      startIdx = (startIdx - visibleCount + cards.length) % cards.length;
+      startIdx = Math.max(startIdx - 1, 0);
       updateVisibleCards();
     }
     
@@ -180,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // Initial setup - show first 3 cards
       setTimeout(() => {
         updateVisibleCards();
-      }, 1000); // Wait for initial animations to complete
+      }, 500);
     }
   }
   
@@ -909,3 +929,407 @@ function setupStatsCountUp() {
     observer.observe(card);
   });
 }
+
+// Scroll-triggered animations
+function setupScrollAnimations() {
+  const sections = document.querySelectorAll('.stats-section, .reviews-section, .faq-section, .comparision-section');
+  
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate');
+      }
+    });
+  }, observerOptions);
+  
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+}
+
+// 3D Scroll Indicator
+function setupScrollIndicator() {
+  const sections = document.querySelectorAll('section');
+  const scrollIndicator = document.createElement('div');
+  scrollIndicator.className = 'scroll-indicator';
+  
+  sections.forEach((section, index) => {
+    const dot = document.createElement('div');
+    dot.className = 'scroll-dot';
+    dot.setAttribute('data-section', index);
+    dot.addEventListener('click', () => {
+      section.scrollIntoView({ behavior: 'smooth' });
+    });
+    scrollIndicator.appendChild(dot);
+  });
+  
+  document.body.appendChild(scrollIndicator);
+  
+  // Update active dot on scroll
+  window.addEventListener('scroll', () => {
+    const scrollPosition = window.scrollY + window.innerHeight / 2;
+    
+    sections.forEach((section, index) => {
+      const dot = scrollIndicator.querySelector(`[data-section="${index}"]`);
+      const sectionTop = section.offsetTop;
+      const sectionBottom = sectionTop + section.offsetHeight;
+      
+      if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  });
+}
+
+// Parallax effects for background elements
+function setupParallaxEffects() {
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const parallaxElements = document.querySelectorAll('.shape, .particle');
+    
+    parallaxElements.forEach(element => {
+      const speed = 0.5;
+      const yPos = -(scrolled * speed);
+      element.style.transform = `translateY(${yPos}px)`;
+    });
+  });
+}
+
+// Performance optimization: Debounce scroll events
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
+// Enhanced scroll performance
+const debouncedScrollHandler = debounce(() => {
+  // Update scroll indicator
+  const scrollPosition = window.scrollY + window.innerHeight / 2;
+  const sections = document.querySelectorAll('section');
+  const scrollIndicator = document.querySelector('.scroll-indicator');
+  
+  if (scrollIndicator) {
+    sections.forEach((section, index) => {
+      const dot = scrollIndicator.querySelector(`[data-section="${index}"]`);
+      if (dot) {
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      }
+    });
+  }
+}, 16); // ~60fps
+
+window.addEventListener('scroll', debouncedScrollHandler);
+
+// Memory leak prevention: Cleanup event listeners
+function cleanupEventListeners() {
+  // Remove any existing listeners to prevent memory leaks
+  const existingIndicator = document.querySelector('.scroll-indicator');
+  if (existingIndicator) {
+    existingIndicator.remove();
+  }
+}
+
+
+
+// Enhanced FAQ animations with 3D effects
+function enhanceFAQAnimations() {
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  
+  faqQuestions.forEach((question, index) => {
+    // Add staggered animation delay
+    question.style.animationDelay = `${index * 0.1}s`;
+    
+    // Add 3D hover effect
+    question.addEventListener('mouseenter', () => {
+      question.style.transform = 'translateY(-5px) rotateX(2deg)';
+    });
+    
+    question.addEventListener('mouseleave', () => {
+      question.style.transform = 'translateY(0) rotateX(0deg)';
+    });
+  });
+}
+
+// Enhanced comparison section animations
+function enhanceComparisonAnimations() {
+  const comparisonCards = document.querySelectorAll('.comparison-card');
+  
+  comparisonCards.forEach((card, index) => {
+    // Add staggered entrance animation
+    card.style.animationDelay = `${index * 0.3}s`;
+    
+    // Add 3D tilt effect on hover
+    card.addEventListener('mouseenter', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotateX = (y - centerY) / 15;
+      const rotateY = (centerX - x) / 15;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(30px) scale(1.02)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)';
+    });
+    
+    // Add click animation for CTA buttons
+    const ctaButton = card.querySelector('.card-cta');
+    if (ctaButton) {
+      ctaButton.addEventListener('click', () => {
+        ctaButton.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          ctaButton.style.transform = 'scale(1)';
+        }, 150);
+      });
+    }
+  });
+  
+  // Add floating animation to comparison icons
+  const comparisonIcons = document.querySelectorAll('.comparison-icon, .card-icon');
+  comparisonIcons.forEach(icon => {
+    icon.style.animation = 'float 6s ease-in-out infinite';
+  });
+  
+  // Add hover effects to service items
+  const serviceItems = document.querySelectorAll('.service-item');
+  serviceItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const icon = item.querySelector('.service-icon');
+      if (icon) {
+        icon.style.transform = 'scale(1.2) rotate(5deg)';
+        icon.style.background = 'rgba(80, 200, 120, 0.3)';
+      }
+    });
+    
+    item.addEventListener('mouseleave', () => {
+      const icon = item.querySelector('.service-icon');
+      if (icon) {
+        icon.style.transform = 'scale(1) rotate(0deg)';
+        icon.style.background = 'rgba(80, 200, 120, 0.1)';
+      }
+    });
+  });
+  
+  // Add savings highlight animations
+  const savingsHighlights = document.querySelectorAll('.savings-highlight');
+  savingsHighlights.forEach(highlight => {
+    highlight.addEventListener('mouseenter', () => {
+      highlight.style.transform = 'scale(1.05)';
+      highlight.style.boxShadow = '0 0 40px rgba(80, 200, 120, 0.4)';
+    });
+    
+    highlight.addEventListener('mouseleave', () => {
+      highlight.style.transform = 'scale(1)';
+      highlight.style.boxShadow = '0 0 30px rgba(80, 200, 120, 0.3)';
+    });
+  });
+}
+
+  // --- Modern Reviews Section JS ---
+  // Carousel functionality for modern reviews
+  function initializeModernReviewsCarousel() {
+    const cards = document.querySelectorAll('.modern-review-card');
+    const leftArrow = document.getElementById('modern-reviews-arrow-left');
+    const rightArrow = document.getElementById('modern-reviews-arrow-right');
+    let currentSet = 0; // 0 = cards 1-3, 1 = cards 4-6
+    const cardsPerSet = 3;
+    const totalCards = cards.length;
+    const totalSets = Math.ceil(totalCards / cardsPerSet);
+
+    function updateCarousel() {
+      console.log('Updating carousel, currentSet:', currentSet);
+      
+      cards.forEach((card, index) => {
+        // Calculate which set this card belongs to
+        const cardSet = Math.floor(index / cardsPerSet);
+        
+        if (cardSet === currentSet) {
+          // Show cards from current set
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+          card.style.transform = 'translateX(0) scale(1)';
+          card.style.pointerEvents = 'all';
+        } else {
+          // Hide cards from other sets
+          card.style.display = 'none';
+          card.style.opacity = '0';
+          card.style.transform = 'translateX(100px) scale(0.9)';
+          card.style.pointerEvents = 'none';
+        }
+      });
+
+      // Update arrow states
+      if (leftArrow) {
+        leftArrow.disabled = currentSet === 0;
+        leftArrow.style.opacity = currentSet === 0 ? '0.3' : '1';
+      }
+      if (rightArrow) {
+        rightArrow.disabled = currentSet >= totalSets - 1;
+        rightArrow.style.opacity = currentSet >= totalSets - 1 ? '0.3' : '1';
+      }
+    }
+
+    function showNextSet() {
+      console.log('Next set clicked, currentSet:', currentSet, 'totalSets:', totalSets);
+      if (currentSet < totalSets - 1) {
+        currentSet++;
+        updateCarousel();
+      }
+    }
+
+    function showPrevSet() {
+      console.log('Prev set clicked, currentSet:', currentSet);
+      if (currentSet > 0) {
+        currentSet--;
+        updateCarousel();
+      }
+    }
+
+    // Add event listeners
+    if (leftArrow) {
+      leftArrow.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showPrevSet();
+      });
+    }
+    if (rightArrow) {
+      rightArrow.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showNextSet();
+      });
+    }
+
+    // Initialize carousel
+    updateCarousel();
+  }
+
+  // Initialize carousel when DOM is ready
+  initializeModernReviewsCarousel();
+
+  // 3D tilt effect for review cards
+  const modernReviewCards = document.querySelectorAll('.modern-review-card');
+  modernReviewCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      // Only apply tilt effect if card is visible
+      if (card.style.opacity === '1' || card.classList.contains('visible')) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 12;
+        const rotateY = (centerX - x) / 12;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+        card.style.zIndex = 3;
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      // Reset to carousel state
+      if (card.style.opacity === '1' || card.classList.contains('visible')) {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+        card.style.zIndex = '';
+      }
+    });
+  });
+
+  // Animate cards on scroll into view
+  function animateModernReviewCards() {
+    const cards = document.querySelectorAll('.modern-review-card');
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 60) {
+        card.classList.add('animate');
+      }
+    });
+  }
+  window.addEventListener('scroll', animateModernReviewCards);
+  animateModernReviewCards();
+
+  // Modal open/close logic
+  const openModernReviewModalBtn = document.getElementById('open-modern-review-modal');
+  const modernReviewModal = document.getElementById('modern-review-modal');
+  const closeModernReviewModalBtn = document.getElementById('close-modern-review-modal');
+  if (openModernReviewModalBtn && modernReviewModal) {
+    openModernReviewModalBtn.addEventListener('click', () => {
+      modernReviewModal.classList.add('active');
+      document.body.classList.add('modal-open');
+    });
+  }
+  if (closeModernReviewModalBtn && modernReviewModal) {
+    closeModernReviewModalBtn.addEventListener('click', () => {
+      modernReviewModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+    });
+  }
+  if (modernReviewModal) {
+    modernReviewModal.addEventListener('click', (e) => {
+      if (e.target === modernReviewModal) {
+        modernReviewModal.classList.remove('active');
+        document.body.classList.remove('modal-open');
+      }
+    });
+  }
+
+  // Star rating selection in modal
+  const modalStars = document.querySelectorAll('.modern-modal-stars span');
+  modalStars.forEach((star, idx) => {
+    star.addEventListener('mouseenter', () => {
+      modalStars.forEach((s, i) => {
+        s.classList.toggle('selected', i <= idx);
+      });
+    });
+    star.addEventListener('mouseleave', () => {
+      modalStars.forEach(s => s.classList.remove('selected'));
+    });
+    star.addEventListener('click', () => {
+      modalStars.forEach((s, i) => {
+        s.classList.toggle('selected', i <= idx);
+        s.dataset.selected = i <= idx ? '1' : '';
+      });
+    });
+  });
+  // Keep selected stars on mouse leave
+  document.querySelector('.modern-modal-stars').addEventListener('mouseleave', () => {
+    const selectedIdx = Array.from(modalStars).findLastIndex(s => s.dataset.selected === '1');
+    modalStars.forEach((s, i) => {
+      s.classList.toggle('selected', i <= selectedIdx);
+    });
+  });
+  // Prevent form submission (UX only)
+  const modernReviewForm = document.querySelector('.modern-review-form');
+  if (modernReviewForm) {
+    modernReviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modernReviewModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+      alert('Merci pour votre avis !');
+    });
+  }
