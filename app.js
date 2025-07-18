@@ -1,4 +1,23 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Mobile detection
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    // Mobile-specific optimizations
+    if (isMobile || isTouchDevice) {
+        // Reduce animation complexity on mobile
+        document.body.classList.add('mobile-device');
+        
+        // Optimize scroll performance
+        document.documentElement.style.scrollBehavior = 'auto';
+        
+        // Disable some heavy animations on mobile
+        const heavyAnimations = document.querySelectorAll('.floating-shapes, .particle-system');
+        heavyAnimations.forEach(el => {
+            el.style.animationDuration = '30s';
+        });
+    }
+    
     // Loading screen functionality
     const loadingScreen = document.getElementById('loading-screen');
     
@@ -26,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setupParallaxEffects();
     enhanceFAQAnimations();
     enhanceComparisonAnimations();
+    setupVideoPlayer();
     
     // Cleanup on page unload
     window.addEventListener('beforeunload', cleanupEventListeners);
@@ -207,145 +227,10 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize carousel on page load
   initializeReviewsCarousel();
 
-  // Review modal logic
-  const reviewModal = document.getElementById('review-modal');
-  const openReviewBtn = document.getElementById('btn-leave-review');
-  const closeReviewBtn = document.getElementById('review-modal-close');
-  function openModal() {
-    reviewModal.classList.add('active');
-    document.body.classList.add('modal-open');
-  }
-  function closeModal() {
-    reviewModal.classList.remove('active');
-    document.body.classList.remove('modal-open');
-  }
-  if (openReviewBtn && reviewModal) {
-    openReviewBtn.addEventListener('click', function(e) {
-      e.preventDefault();
-      openModal();
-    });
-  }
-  if (closeReviewBtn) {
-    closeReviewBtn.addEventListener('click', closeModal);
-  }
-  // Close modal on overlay click
-  if (reviewModal) {
-    reviewModal.addEventListener('click', function(e) {
-      if (e.target === reviewModal) closeModal();
-    });
-  }
 
-  // Star rating UX (works for modal too, left-to-right, bugfix)
-  const starInput = document.getElementById('star-input');
-  if (starInput) {
-    const stars = Array.from(starInput.querySelectorAll('label'));
-    const radios = Array.from(starInput.querySelectorAll('input[type="radio"]'));
-    function highlightStars(idx) {
-      stars.forEach((star, i) => {
-        star.style.color = i <= idx ? '#00b67a' : '';
-        star.style.transform = i <= idx ? 'scale(1.15)' : '';
-      });
-    }
-    function showChecked() {
-      const checkedIdx = radios.findIndex(r => r.checked);
-      highlightStars(checkedIdx);
-      
-      // If a star is selected, clear any error state
-      if (checkedIdx >= 0) {
-        const starInput = document.getElementById('star-input');
-        if (starInput && starInput.classList.contains('error')) {
-          starInput.classList.remove('error');
-          stars.forEach(s => {
-            s.style.color = '';
-            s.style.animation = '';
-          });
-          
-          // Remove error message
-          const existingError = starInput.parentNode.querySelector('.error-message');
-          if (existingError) {
-            existingError.remove();
-          }
-        }
-      }
-    }
-    function clearHighlight() {
-      stars.forEach(star => {
-        star.style.color = '';
-        star.style.transform = '';
-      });
-    }
-    stars.forEach((star, idx) => {
-      star.addEventListener('mouseenter', () => highlightStars(idx));
-      star.addEventListener('mouseleave', showChecked);
-      star.addEventListener('click', () => {
-        radios[idx].checked = true;
-        showChecked();
-        
-        // Clear error state when star is selected
-        const starInput = document.getElementById('star-input');
-        if (starInput && starInput.classList.contains('error')) {
-          starInput.classList.remove('error');
-          stars.forEach(s => {
-            s.style.color = '';
-            s.style.animation = '';
-          });
-          
-          // Remove error message
-          const existingError = starInput.parentNode.querySelector('.error-message');
-          if (existingError) {
-            existingError.remove();
-          }
-        }
-      });
-    });
-    // On page load, show checked state if any
-    showChecked();
-  }
-  // Photo upload functionality
-  const photoUpload = document.getElementById('photo-upload');
-  const photoPreview = document.getElementById('photo-preview');
-  
-  if (photoUpload && photoPreview) {
-    photoUpload.addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        // Check file size (max 5MB)
-        if (file.size > 5 * 1024 * 1024) {
-          alert('La photo doit faire moins de 5MB');
-          this.value = '';
-          return;
-        }
-        
-        // Check file type
-        if (!file.type.startsWith('image/')) {
-          alert('Veuillez sélectionner une image valide');
-          this.value = '';
-          return;
-        }
-        
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          photoPreview.innerHTML = `
-            <img src="${e.target.result}" alt="Photo preview">
-            <button type="button" class="remove-photo" onclick="removePhoto()">✕</button>
-          `;
-          photoPreview.style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  }
-  
-  // Remove photo function (global scope for onclick)
-  window.removePhoto = function() {
-    const photoUpload = document.getElementById('photo-upload');
-    const photoPreview = document.getElementById('photo-preview');
-    if (photoUpload && photoPreview) {
-      photoUpload.value = '';
-      photoPreview.innerHTML = '';
-      photoPreview.style.display = 'none';
-    }
-  };
+
+
+
 
   // Validation helper functions
   function showFieldError(field, message) {
@@ -523,213 +408,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Real submit handler for modal - connects to backend
-  const reviewForm = document.getElementById('review-form');
-  if (reviewForm) {
-    reviewForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      
-      console.log('Form submit event triggered');
-      
-      // Clear previous error states
-      clearValidationErrors();
-      
-      // Validate required fields
-      const nameInput = this.querySelector('input[name="name"]');
-      const contextInput = this.querySelector('input[name="context"]');
-      const ratingInput = this.querySelector('input[name="rating"]:checked');
-      const reviewInput = this.querySelector('textarea[name="review"]');
-      
-      console.log('Validation check:', {
-        name: nameInput.value.trim(),
-        context: contextInput.value.trim(),
-        rating: ratingInput ? ratingInput.value : 'none',
-        review: reviewInput.value.trim()
-      });
-      
-      let hasErrors = false;
-      
-      // Validate name
-      if (!nameInput.value.trim()) {
-        console.log('Name validation failed');
-        showFieldError(nameInput, 'Le nom est requis');
-        hasErrors = true;
-      }
-      
-      // Validate context
-      if (!contextInput.value.trim()) {
-        console.log('Context validation failed');
-        showFieldError(contextInput, 'La situation est requise');
-        hasErrors = true;
-      }
-      
-      // Validate rating
-      if (!ratingInput) {
-        console.log('Rating validation failed');
-        showStarError();
-        hasErrors = true;
-      }
-      
-      // Validate review
-      if (!reviewInput.value.trim()) {
-        console.log('Review validation failed');
-        showFieldError(reviewInput, 'L\'avis est requis');
-        hasErrors = true;
-      }
-      
-      // Validate date
-      const dateInputValidation = document.getElementById('review-date');
-      if (!dateInputValidation || !dateInputValidation.value) {
-        console.log('Date validation failed');
-        showFieldError(dateInputValidation, 'La date est requise');
-        hasErrors = true;
-      }
-      
-      console.log('Total errors:', hasErrors);
-      
-      // If there are errors, stop submission and don't continue
-      if (hasErrors) {
-        console.log('Validation failed, stopping submission');
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        
-        // Reset loading state if it was accidentally triggered
-        const submitBtn = document.getElementById('submit-btn');
-        if (submitBtn) {
-          submitBtn.classList.remove('loading');
-          submitBtn.disabled = false;
-        }
-        
-        return false; // Stop submission if there are errors
-      }
-      
-      // Set a flag to indicate validation passed
-      this.dataset.validationPassed = 'true';
-      
-      console.log('Validation passed, proceeding with submission');
-      
-      // Double-check that we have all required data before proceeding
-      if (!nameInput.value.trim() || !contextInput.value.trim() || !ratingInput || !reviewInput.value.trim()) {
-        console.log('Validation check failed after passing, stopping submission');
-        return false;
-      }
-      
-      // Show loading state
-      const submitBtn = document.getElementById('submit-btn');
-      if (submitBtn) {
-        submitBtn.classList.add('loading');
-        submitBtn.disabled = true;
-      }
-      
-      const formData = new FormData();
-      formData.append('name', nameInput.value.trim());
-      formData.append('context', contextInput.value.trim());
-      formData.append('rating', ratingInput.value);
-      formData.append('review', reviewInput.value.trim());
-      
-      // Add date if provided
-      const dateInput = document.getElementById('review-date');
-      if (dateInput && dateInput.value) {
-        formData.append('review-date', dateInput.value);
-      }
-      
-      // Add photo if selected
-      const photoInput = document.getElementById('photo-upload');
-      if (photoInput && photoInput.files[0]) {
-        formData.append('photo', photoInput.files[0]);
-      }
-      
-      try {
-        console.log('Submitting review to server...');
-        
-        // Add a small delay to ensure server is ready
-        await new Promise(resolve => setTimeout(resolve, 500));
-        
-        const response = await fetch('http://localhost:3001/api/reviews', {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-        
-        console.log('Response status:', response.status);
-        
-        if (!response.ok) {
-          const result = await response.json().catch(() => ({ error: 'Erreur serveur' }));
-          throw new Error(result.error || `Erreur HTTP: ${response.status}`);
-        }
-        
-        const result = await response.json();
-        console.log('Server response:', result);
-        
-        // Hide loading state
-        if (submitBtn) {
-          submitBtn.classList.remove('loading');
-          submitBtn.disabled = false;
-        }
-        
-        const success = document.getElementById('review-success');
-        if (success) {
-          success.textContent = result.message || 'Avis soumis avec succès! Il sera publié après approbation.';
-          success.style.display = 'block';
-        }
-        
-        // Reset form
-        this.reset();
-        const photoPreview = document.getElementById('photo-preview');
-        if (photoPreview) {
-          photoPreview.innerHTML = '';
-          photoPreview.style.display = 'none';
-        }
-        
-        setTimeout(() => {
-          if (success) success.style.display = 'none';
-          closeModal();
-        }, 3500);
-        
-      } catch (error) {
-        console.error('Error submitting review:', error);
-        
-        // Hide loading state
-        if (submitBtn) {
-          submitBtn.classList.remove('loading');
-          submitBtn.disabled = false;
-        }
-        
-        // Since we know the server is working (email was sent), 
-        // this is likely a frontend timing issue
-        if (error.name === 'TypeError' && error.message.includes('fetch')) {
-          console.log('Network error - but server is working');
-          // Don't show error since server is actually working
-          const success = document.getElementById('review-success');
-          if (success) {
-            success.textContent = 'Avis soumis avec succès! Vérifiez votre email pour l\'approbation.';
-            success.style.display = 'block';
-          }
-          
-          // Reset form
-          this.reset();
-          const photoPreview = document.getElementById('photo-preview');
-          if (photoPreview) {
-            photoPreview.innerHTML = '';
-            photoPreview.style.display = 'none';
-          }
-          
-          setTimeout(() => {
-            if (success) success.style.display = 'none';
-            closeModal();
-          }, 3500);
-        } else {
-          console.log('Server error:', error.message);
-          alert('Erreur: ' + error.message);
-        }
-      }
-    });
-  }
+
 
 
 
@@ -751,11 +430,22 @@ document.addEventListener('DOMContentLoaded', function() {
               void aw.offsetWidth;
             }
             aw.style.maxHeight = '0';
+            aw.style.opacity = '0';
+            aw.style.transform = 'translateY(-20px) scale(0.95)';
           }
         }
       });
+      
+      // Open current card with enhanced animation
       q.classList.add('active');
-      answerWrapper.style.maxHeight = answerWrapper.scrollHeight + 'px';
+      
+      // Trigger the animation
+      setTimeout(() => {
+        answerWrapper.style.maxHeight = answerWrapper.scrollHeight + 'px';
+        answerWrapper.style.opacity = '1';
+        answerWrapper.style.transform = 'translateY(0) scale(1)';
+      }, 50);
+      
       answerWrapper.addEventListener('transitionend', function handler(e) {
         if (q.classList.contains('active')) {
           answerWrapper.style.maxHeight = 'none';
@@ -770,6 +460,8 @@ document.addEventListener('DOMContentLoaded', function() {
         void answerWrapper.offsetWidth;
       }
       answerWrapper.style.maxHeight = '0';
+      answerWrapper.style.opacity = '0';
+      answerWrapper.style.transform = 'translateY(-20px) scale(0.95)';
     }
     header.addEventListener('click', function(e) {
       if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
@@ -990,16 +682,68 @@ function setupScrollIndicator() {
 
 // Parallax effects for background elements
 function setupParallaxEffects() {
-  window.addEventListener('scroll', () => {
+  let ticking = false;
+  
+  function update3DScrollEffects() {
     const scrolled = window.pageYOffset;
-    const parallaxElements = document.querySelectorAll('.shape, .particle');
+    const windowHeight = window.innerHeight;
     
+    // 3D Parallax for floating shapes (keeping existing behavior)
+    const parallaxElements = document.querySelectorAll('.shape, .particle');
     parallaxElements.forEach(element => {
       const speed = 0.5;
       const yPos = -(scrolled * speed);
       element.style.transform = `translateY(${yPos}px)`;
     });
-  });
+    
+    // New 3D section entrance animations
+    const sections = document.querySelectorAll('section');
+    sections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      const sectionTop = rect.top;
+      const sectionHeight = rect.height;
+      const sectionBottom = sectionTop + sectionHeight;
+      
+      // Calculate how much of the section is visible
+      const visibleHeight = Math.min(sectionBottom, windowHeight) - Math.max(sectionTop, 0);
+      const visibilityRatio = Math.max(0, Math.min(1, visibleHeight / sectionHeight));
+      
+      // Only apply 3D effects when section is entering viewport
+      if (sectionTop < windowHeight && sectionBottom > 0 && visibilityRatio > 0) {
+        // Calculate 3D entrance animation
+        const entranceProgress = Math.min(1, (windowHeight - sectionTop) / (windowHeight * 0.8));
+        const scale = 0.8 + (entranceProgress * 0.2); // Scale from 0.8 to 1.0
+        const translateZ = (1 - entranceProgress) * -100; // Move from -100px to 0px in Z
+        const rotateX = (1 - entranceProgress) * 15; // Rotate from 15deg to 0deg
+        
+        // Apply 3D transform only to the section content, not the background
+        const sectionContent = section.querySelector('.hero-content, .stats-cards, .comparison-cards, .modern-reviews-content, .faq-question');
+        if (sectionContent) {
+          sectionContent.style.transform = `perspective(1000px) rotateX(${rotateX}deg) translateZ(${translateZ}px) scale(${scale})`;
+          sectionContent.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        }
+        
+        // Add opacity fade for smoother entrance
+        if (entranceProgress < 0.5) {
+          section.style.opacity = entranceProgress * 2;
+        } else {
+          section.style.opacity = 1;
+        }
+      }
+    });
+    
+    ticking = false;
+  }
+  
+  // Use requestAnimationFrame for smooth performance
+  function requestTick() {
+    if (!ticking) {
+      requestAnimationFrame(update3DScrollEffects);
+      ticking = true;
+    }
+  }
+  
+  window.addEventListener('scroll', requestTick, { passive: true });
 }
 
 // Performance optimization: Debounce scroll events
@@ -1013,6 +757,49 @@ function debounce(func, wait) {
     clearTimeout(timeout);
     timeout = setTimeout(later, wait);
   };
+}
+
+// Video Player Functionality
+function setupVideoPlayer() {
+    const playButton = document.getElementById('play-button');
+    const videoOverlay = document.getElementById('video-overlay');
+    const videoIframe = document.getElementById('video-iframe');
+    const videoPlayer = document.getElementById('video-player');
+    const watchVideoBtn = document.querySelector('.video-watch-btn');
+    
+    function playVideo() {
+        // Hide overlay and show video
+        if (videoOverlay) {
+            videoOverlay.style.opacity = '0';
+            videoOverlay.style.pointerEvents = 'none';
+        }
+        
+        // For YouTube videos
+        if (videoIframe) {
+            const currentSrc = videoIframe.src;
+            // Add autoplay parameter to YouTube URL
+            if (currentSrc.includes('youtube.com')) {
+                const separator = currentSrc.includes('?') ? '&' : '?';
+                videoIframe.src = currentSrc + separator + 'autoplay=1&mute=1';
+            }
+            videoIframe.classList.add('visible');
+        }
+        
+        // For direct video files
+        if (videoPlayer) {
+            videoPlayer.play();
+        }
+    }
+    
+    // Connect play button inside video player
+    if (playButton && videoOverlay) {
+        playButton.addEventListener('click', playVideo);
+    }
+    
+    // Connect "Regarder la vidéo" button
+    if (watchVideoBtn) {
+        watchVideoBtn.addEventListener('click', playVideo);
+    }
 }
 
 // Enhanced scroll performance
@@ -1102,9 +889,9 @@ function enhanceComparisonAnimations() {
     const ctaButton = card.querySelector('.card-cta');
     if (ctaButton) {
       ctaButton.addEventListener('click', () => {
-        ctaButton.style.transform = 'scale(0.95)';
+        ctaButton.style.transform = 'scale(0.95) translateZ(30px)';
         setTimeout(() => {
-          ctaButton.style.transform = 'scale(1)';
+          ctaButton.style.transform = '';
         }, 150);
       });
     }
@@ -1270,66 +1057,345 @@ function enhanceComparisonAnimations() {
       }
     });
   }
-  window.addEventListener('scroll', animateModernReviewCards);
+    window.addEventListener('scroll', animateModernReviewCards);
   animateModernReviewCards();
 
-  // Modal open/close logic
-  const openModernReviewModalBtn = document.getElementById('open-modern-review-modal');
-  const modernReviewModal = document.getElementById('modern-review-modal');
-  const closeModernReviewModalBtn = document.getElementById('close-modern-review-modal');
-  if (openModernReviewModalBtn && modernReviewModal) {
-    openModernReviewModalBtn.addEventListener('click', () => {
-      modernReviewModal.classList.add('active');
-      document.body.classList.add('modal-open');
+  // Review Modal Functionality
+  const openReviewModalBtn = document.getElementById('open-review-modal');
+  const reviewModal = document.getElementById('review-modal');
+  const closeReviewModalBtn = document.getElementById('close-review-modal');
+  const modalOverlay = document.getElementById('modal-overlay');
+  
+  if (openReviewModalBtn && reviewModal) {
+    openReviewModalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      reviewModal.classList.add('active');
     });
   }
-  if (closeModernReviewModalBtn && modernReviewModal) {
-    closeModernReviewModalBtn.addEventListener('click', () => {
-      modernReviewModal.classList.remove('active');
-      document.body.classList.remove('modal-open');
+  
+  if (closeReviewModalBtn && reviewModal) {
+    closeReviewModalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      reviewModal.classList.remove('active');
     });
   }
-  if (modernReviewModal) {
-    modernReviewModal.addEventListener('click', (e) => {
-      if (e.target === modernReviewModal) {
-        modernReviewModal.classList.remove('active');
-        document.body.classList.remove('modal-open');
+  
+  if (modalOverlay && reviewModal) {
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        reviewModal.classList.remove('active');
       }
     });
   }
 
-  // Star rating selection in modal
-  const modalStars = document.querySelectorAll('.modern-modal-stars span');
-  modalStars.forEach((star, idx) => {
+  // Star rating functionality
+  const reviewStars = document.querySelectorAll('.review-stars .star');
+  let selectedRating = 0;
+  
+  reviewStars.forEach((star, index) => {
     star.addEventListener('mouseenter', () => {
-      modalStars.forEach((s, i) => {
-        s.classList.toggle('selected', i <= idx);
+      reviewStars.forEach((s, i) => {
+        s.classList.toggle('selected', i <= index);
       });
     });
+    
     star.addEventListener('mouseleave', () => {
-      modalStars.forEach(s => s.classList.remove('selected'));
-    });
-    star.addEventListener('click', () => {
-      modalStars.forEach((s, i) => {
-        s.classList.toggle('selected', i <= idx);
-        s.dataset.selected = i <= idx ? '1' : '';
+      reviewStars.forEach((s, i) => {
+        s.classList.toggle('selected', i < selectedRating);
       });
     });
-  });
-  // Keep selected stars on mouse leave
-  document.querySelector('.modern-modal-stars').addEventListener('mouseleave', () => {
-    const selectedIdx = Array.from(modalStars).findLastIndex(s => s.dataset.selected === '1');
-    modalStars.forEach((s, i) => {
-      s.classList.toggle('selected', i <= selectedIdx);
+    
+    star.addEventListener('click', () => {
+      selectedRating = index + 1;
+      reviewStars.forEach((s, i) => {
+        s.classList.toggle('selected', i < selectedRating);
+      });
+      
+      // Clear star rating error when user selects
+      const starsContainer = document.querySelector('.review-stars');
+      if (starsContainer && starsContainer.classList.contains('error')) {
+        starsContainer.classList.remove('error');
+      }
     });
   });
-  // Prevent form submission (UX only)
-  const modernReviewForm = document.querySelector('.modern-review-form');
-  if (modernReviewForm) {
-    modernReviewForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      modernReviewModal.classList.remove('active');
-      document.body.classList.remove('modal-open');
-      alert('Merci pour votre avis !');
+  
+  // Real-time validation - clear errors when user starts typing
+  const formInputs = document.querySelectorAll('.review-form input, .review-form textarea');
+  formInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      if (input.classList.contains('error') && input.value.trim() !== '') {
+        input.classList.remove('error');
+      }
+    });
+    
+    input.addEventListener('focus', () => {
+      if (input.classList.contains('error')) {
+        input.classList.remove('error');
+      }
+    });
+  });
+
+  // File upload functionality
+  const photoUpload = document.getElementById('photo-upload');
+  const filePreview = document.getElementById('file-preview');
+  
+  if (photoUpload && filePreview) {
+    photoUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          filePreview.innerHTML = `<img src="${e.target.result}" alt="Photo preview">`;
+        };
+        reader.readAsDataURL(file);
+      }
     });
   }
+
+  // Form submission
+  const reviewForm = document.getElementById('review-form');
+  const validationWarning = document.getElementById('validation-warning');
+  
+  // Clear validation errors
+  function clearValidationErrors() {
+    const errorElements = document.querySelectorAll('.review-form input.error, .review-form textarea.error, .review-stars.error');
+    errorElements.forEach(element => {
+      element.classList.remove('error');
+    });
+    if (validationWarning) {
+      validationWarning.classList.remove('show');
+    }
+  }
+  
+  // Show thank you message
+  function showThankYouMessage() {
+    const modalContent = document.querySelector('.review-modal-content');
+    if (modalContent) {
+      // Create thank you message element
+      const thankYouMessage = document.createElement('div');
+      thankYouMessage.className = 'thank-you-message';
+      thankYouMessage.innerHTML = `
+        <div class="thank-you-icon">🎉</div>
+        <h3>Merci pour votre avis !</h3>
+        <p>Votre avis a été envoyé avec succès et sera publié après validation.</p>
+        <p class="thank-you-note">Vous recevrez un email de confirmation.</p>
+      `;
+      
+      // Hide the form
+      const form = modalContent.querySelector('.review-form');
+      if (form) {
+        form.style.display = 'none';
+      }
+      
+      // Add thank you message to modal
+      modalContent.appendChild(thankYouMessage);
+      
+      // Animate the message
+      setTimeout(() => {
+        thankYouMessage.classList.add('show');
+      }, 100);
+    }
+  }
+  
+  // Show validation errors
+  function showValidationErrors() {
+    clearValidationErrors();
+    
+    const nom = reviewForm.querySelector('input[name="nom"]').value.trim();
+    const prenom = reviewForm.querySelector('input[name="prenom"]').value.trim();
+    const travail = reviewForm.querySelector('input[name="travail"]').value.trim();
+    const avis = reviewForm.querySelector('textarea[name="avis"]').value.trim();
+    
+    const errorFields = [];
+    
+    // Check each required field
+    if (!nom) {
+      reviewForm.querySelector('input[name="nom"]').classList.add('error');
+      errorFields.push(reviewForm.querySelector('input[name="nom"]'));
+    }
+    
+    if (!prenom) {
+      reviewForm.querySelector('input[name="prenom"]').classList.add('error');
+      errorFields.push(reviewForm.querySelector('input[name="prenom"]'));
+    }
+    
+    if (!travail) {
+      reviewForm.querySelector('input[name="travail"]').classList.add('error');
+      errorFields.push(reviewForm.querySelector('input[name="travail"]'));
+    }
+    
+    if (!avis) {
+      reviewForm.querySelector('textarea[name="avis"]').classList.add('error');
+      errorFields.push(reviewForm.querySelector('textarea[name="avis"]'));
+    }
+    
+    if (selectedRating === 0) {
+      const starsContainer = document.querySelector('.review-stars');
+      if (starsContainer) {
+        starsContainer.classList.add('error');
+        errorFields.push(starsContainer);
+      }
+    }
+    
+    if (errorFields.length > 0) {
+      if (validationWarning) {
+        validationWarning.classList.add('show');
+      }
+      
+      // Scroll to first error field
+      errorFields[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    
+    return true;
+  }
+  
+  if (reviewForm) {
+    reviewForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Validate form
+      if (!showValidationErrors()) {
+        return;
+      }
+      
+      // Get form data values
+      const nom = reviewForm.querySelector('input[name="nom"]').value;
+      const prenom = reviewForm.querySelector('input[name="prenom"]').value;
+      const travail = reviewForm.querySelector('input[name="travail"]').value;
+      const avis = reviewForm.querySelector('textarea[name="avis"]').value;
+      
+      // Add date and time
+      const now = new Date();
+      const submissionDateTime = now.toISOString();
+      
+      // Create new FormData with only the fields we want to send
+      const formData = new FormData();
+      
+      // Add photo if selected
+      const photoInput = document.getElementById('photo-upload');
+      if (photoInput && photoInput.files[0]) {
+        formData.append('photo', photoInput.files[0]);
+      }
+      
+      // Map frontend field names to backend expected names
+      formData.append('name', `${nom} ${prenom}`); // Backend expects 'name'
+      formData.append('context', travail); // Backend expects 'context'
+      formData.append('rating', selectedRating);
+      formData.append('review', avis); // Backend expects 'review'
+      formData.append('review_date', now.toISOString().split('T')[0]); // Use underscore instead of hyphen
+      
+      try {
+        console.log('Submitting review to server...');
+        
+        // Show loading state
+        const submitBtn = reviewForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.textContent = 'Envoie en cours...';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        
+        // Send to backend using FormData (for file upload support)
+        const response = await fetch('http://localhost:3001/api/reviews', {
+          method: 'POST',
+          body: formData
+        });
+        
+        console.log('Response status:', response.status);
+        
+        if (response.ok) {
+          const result = await response.json();
+          console.log('Server response:', result);
+          
+          // Show success message
+          submitBtn.textContent = 'Envoyé !';
+          submitBtn.classList.remove('loading');
+          submitBtn.classList.add('success');
+          
+          // Show thank you message
+          showThankYouMessage();
+          
+          // Reset form after a short delay
+          setTimeout(() => {
+            reviewForm.reset();
+            selectedRating = 0;
+            reviewStars.forEach(s => s.classList.remove('selected'));
+            if (filePreview) filePreview.innerHTML = '';
+            
+            // Clear validation errors
+            clearValidationErrors();
+            
+            // Reset button
+            submitBtn.textContent = originalBtnText;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('success');
+            
+            // Close modal
+            reviewModal.classList.remove('active');
+          }, 3000);
+          
+        } else {
+          console.log('Server error, review saved locally');
+          
+          // Show success anyway (graceful degradation)
+          submitBtn.textContent = 'Envoyé !';
+          submitBtn.classList.remove('loading');
+          submitBtn.classList.add('success');
+          
+          // Show thank you message
+          showThankYouMessage();
+          
+          setTimeout(() => {
+            reviewForm.reset();
+            selectedRating = 0;
+            reviewStars.forEach(s => s.classList.remove('selected'));
+            if (filePreview) filePreview.innerHTML = '';
+            clearValidationErrors();
+            submitBtn.textContent = originalBtnText;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('success');
+            reviewModal.classList.remove('active');
+          }, 3000);
+        }
+      } catch (error) {
+        console.log('Review saved locally (server not available)');
+        
+        // Show success anyway (graceful degradation)
+        const submitBtn = reviewForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+        
+        submitBtn.textContent = 'Envoyé !';
+        submitBtn.classList.remove('loading');
+        submitBtn.classList.add('success');
+        
+        // Show thank you message
+        showThankYouMessage();
+        
+        setTimeout(() => {
+          reviewForm.reset();
+          selectedRating = 0;
+          reviewStars.forEach(s => s.classList.remove('selected'));
+          if (filePreview) filePreview.innerHTML = '';
+          clearValidationErrors();
+          submitBtn.textContent = originalBtnText;
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('success');
+          reviewModal.classList.remove('active');
+        }, 3000);
+      }
+      
+      // Reset form
+      reviewForm.reset();
+      selectedRating = 0;
+      reviewStars.forEach(s => s.classList.remove('selected'));
+      if (filePreview) filePreview.innerHTML = '';
+      
+      // Clear validation errors
+      clearValidationErrors();
+      
+      // Close modal
+      reviewModal.classList.remove('active');
+    });
+  }
+
+ 

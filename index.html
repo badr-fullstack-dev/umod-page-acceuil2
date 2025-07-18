@@ -148,6 +148,115 @@
         
         <div class="scroll-arrow">&#x203A;</div>
     </section>
+    
+    <!-- Company Video Section -->
+    <section class="video-section">
+        <!-- 3D Background Elements -->
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="particle-system">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="video-container">
+            <div class="video-header">
+                <div class="video-icon">🎬</div>
+                <h2 class="video-title">Découvrez UMOD en action</h2>
+                <p class="video-subtitle">Une approche innovante de la rénovation énergétique</p>
+            </div>
+            
+            <div class="video-player-container">
+                <div class="video-player">
+                    <div class="video-container-inner">
+                        <!-- Option 1: YouTube Video (Recommended) -->
+                        <!--<iframe 
+                            id="video-iframe"
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1&showinfo=0&enablejsapi=1" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe> -->
+                        
+                        <!-- Option 2: Direct Video File -->
+                         <video id="video-player" controls preload="metadata">
+                            <source src="Syrie de la fumée s'élève lors d'affrontements aux abords de Soueida   AFP Images.mp4" type="video/mp4">
+                            <source src="path/to/your/video.webm" type="video/webm">
+                            Votre navigateur ne supporte pas la lecture vidéo.
+                        </video> 
+                        
+                        <!-- Option 3: Vimeo Video -->
+                        <!-- <iframe 
+                            src="https://player.vimeo.com/video/YOUR_VIDEO_ID?h=HASH&title=0&byline=0&portrait=0" 
+                            frameborder="0" 
+                            allow="autoplay; fullscreen; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe> -->
+                        
+                        <div class="video-overlay" id="video-overlay">
+                            <div class="play-button" id="play-button">
+                                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="40" cy="40" r="40" fill="rgba(80, 200, 120, 0.9)" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2"/>
+                                    <path d="M32 24L56 40L32 56V24Z" fill="white"/>
+                                </svg>
+                            </div>
+                            <div class="video-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">2:45</span>
+                                    <span class="stat-label">Durée</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">4K</span>
+                                    <span class="stat-label">Qualité</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">FR</span>
+                                    <span class="stat-label">Audio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-info">
+                    <div class="video-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span>Processus simplifié</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💰</span>
+                            <span>Économies garanties</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🌱</span>
+                            <span>Impact environnemental</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-cta">
+                        <button class="video-watch-btn">
+                            <span class="btn-text">Regarder la vidéo</span>
+                            <span class="btn-icon">▶</span>
+                        </button>
+                        <p class="video-note">Vidéo de présentation de 2 minutes 45</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
     <section class="comparision-section">
         <!-- 3D Background Elements -->
         <div class="floating-shapes">
@@ -416,25 +525,10 @@
           </a>
         </div>
         <div class="modern-reviews-footer">
-          <button class="modern-leave-review-btn btn-3d" id="open-modern-review-modal">Laisser un avis</button>
+          <button class="modern-leave-review-btn btn-3d" id="open-review-modal">Laisser un avis</button>
         </div>
       </div>
-      <!-- Modal for leaving a review -->
-      <div class="modern-review-modal" id="modern-review-modal">
-        <div class="modern-review-modal-content">
-          <button class="modern-review-modal-close" id="close-modern-review-modal" aria-label="Fermer">✕</button>
-          <h2>Laissez votre avis</h2>
-          <form class="modern-review-form">
-            <input type="text" placeholder="Votre nom" required>
-            <input type="text" placeholder="Votre ville ou contexte" required>
-            <div class="modern-modal-stars">
-              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-            </div>
-            <textarea placeholder="Votre avis..." required></textarea>
-            <button type="submit" class="btn-3d">Envoyer</button>
-          </form>
-        </div>
-      </div>
+    </section>
     </section>
     <section class="faq-section">
         <!-- 3D Background Elements -->
@@ -517,7 +611,10 @@
                     <p class="faq-answer">UMOD vous accompagne jsuqu'à la <strong>reception finale des travaux</strong>, avec un suivi régulier.</p>
                 </div>
             </div>
-            <div class="faq-btn"><p>📩 Vous avez une autre question ?<button class="faq-btn-cta">Contactez un expert</button></p></div>
+            <div class="faq-btn">
+                <p class="faq-question-text">📩 Vous avez une autre question ?</p>
+                <button class="faq-btn-cta">Contactez un expert</button>
+            </div>
         </section>
     <footer class="footer">
         <div class="footer-content">
@@ -550,6 +647,43 @@
             </div>
         </div>
     </footer>
+    
+    <!-- Review Modal -->
+    <div class="review-modal" id="review-modal">
+      <div class="review-modal-overlay" id="modal-overlay"></div>
+      <div class="review-modal-content">
+        <button class="review-modal-close" id="close-review-modal" aria-label="Fermer">✕</button>
+        <h2>Laissez votre avis</h2>
+                  <form class="review-form" id="review-form" novalidate>
+            <div class="form-row">
+              <input type="text" name="nom" placeholder="Votre nom" data-required="true">
+              <input type="text" name="prenom" placeholder="Votre prénom" data-required="true">
+            </div>
+            <input type="text" name="travail" placeholder="Votre travail/profession" data-required="true">
+            <div class="review-stars" data-required="true">
+              <span class="star" data-rating="1">★</span>
+              <span class="star" data-rating="2">★</span>
+              <span class="star" data-rating="3">★</span>
+              <span class="star" data-rating="4">★</span>
+              <span class="star" data-rating="5">★</span>
+            </div>
+            <textarea name="avis" placeholder="Votre avis..." data-required="true"></textarea>
+          <div class="file-upload-container">
+            <label for="photo-upload" class="file-upload-label">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Ajouter une photo (optionnel)</span>
+            </label>
+            <input type="file" id="photo-upload" name="photo" accept="image/*" class="file-upload-input">
+            <div class="file-preview" id="file-preview"></div>
+          </div>
+                      <button type="submit" class="btn-3d">Envoyer</button>
+            <div class="validation-warning" id="validation-warning">
+              <div class="warning-icon">⚠️</div>
+              <div class="warning-text">Veuillez remplir tous les champs obligatoires</div>
+            </div>
+          </form>
+      </div>
+    </div>
     
     <script src="https://cdn.jsdelivr.net/npm/iframe-resizer/js/iframeResizer.contentWindow.min.js"></script>
     <script src="app.js"></script>
