@@ -713,16 +713,24 @@ function setupScrollIndicator() {
   
   document.body.appendChild(scrollIndicator);
   
-  // Update active dot on scroll
+  // Center-of-viewport scroll indicator logic
   window.addEventListener('scroll', () => {
-    const scrollPosition = window.scrollY + window.innerHeight / 2;
-    
+    const viewportCenter = window.scrollY + window.innerHeight / 2;
+    let closestIndex = 0;
+    let minDistance = Infinity;
+
+    sections.forEach((section, index) => {
+      const sectionCenter = section.offsetTop + section.offsetHeight / 2;
+      const distance = Math.abs(viewportCenter - sectionCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = index;
+      }
+    });
+
     sections.forEach((section, index) => {
       const dot = scrollIndicator.querySelector(`[data-section="${index}"]`);
-      const sectionTop = section.offsetTop;
-      const sectionBottom = sectionTop + section.offsetHeight;
-      
-      if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+      if (index === closestIndex) {
         dot.classList.add('active');
       } else {
         dot.classList.remove('active');
