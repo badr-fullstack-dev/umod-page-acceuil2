@@ -46,6 +46,9 @@ document.addEventListener('DOMContentLoaded', function() {
     enhanceFAQAnimations();
     enhanceComparisonAnimations();
     setupVideoPlayer();
+    setupTimelineInteractions();
+    setupProjectGalleryAnimations();
+
     
     // Cleanup on page unload
     window.addEventListener('beforeunload', cleanupEventListeners);
@@ -84,8 +87,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Smooth scrolling for navigation links
     headerNavLinks.forEach(link => {
         link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            
+            // Allow external links to work normally
+            if (href.includes('.html') || href.startsWith('http')) {
+                return; // Don't prevent default for external links
+            }
+            
             e.preventDefault();
-            const targetId = this.getAttribute('href').substring(1);
+            const targetId = href.substring(1);
             const targetElement = document.getElementById(targetId);
             
             if (targetElement) {
@@ -548,7 +558,7 @@ document.addEventListener('DOMContentLoaded', function() {
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            if (scrollTop >= sectionTop - 200) {
+            if (window.scrollY >= sectionTop - 200) {
                 current = section.getAttribute('id');
             }
         });
@@ -1398,4 +1408,247 @@ function enhanceComparisonAnimations() {
     });
   }
 
- 
+function setupTimelineInteractions() {
+    const timelineSteps = document.querySelectorAll('.timeline-step');
+    const timelineProgress = document.querySelector('.timeline-progress');
+    
+    if (!timelineSteps.length || !timelineProgress) {
+        console.log('Timeline elements not found');
+        return;
+    }
+    
+    console.log('Setting up timeline interactions');
+    
+    // Function to update progress and active states
+    function updateTimelineState(hoveredStep) {
+        const stepNumber = parseInt(hoveredStep.dataset.step);
+        
+        // Update progress bar
+        const progressPercentage = (stepNumber / timelineSteps.length) * 100;
+        timelineProgress.style.width = `${progressPercentage}%`;
+        
+        // Update active states for all steps
+        timelineSteps.forEach((step, index) => {
+            const currentStepNumber = index + 1;
+            
+            if (currentStepNumber <= stepNumber) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+    }
+    
+    // Function to reset timeline state
+    function resetTimelineState() {
+        timelineProgress.style.width = '0%';
+        timelineSteps.forEach(step => {
+            step.classList.remove('active');
+        });
+    }
+    
+    // Add hover event listeners to each step
+    timelineSteps.forEach(step => {
+        step.addEventListener('mouseenter', () => {
+            updateTimelineState(step);
+        });
+        
+        step.addEventListener('mouseleave', () => {
+            resetTimelineState();
+        });
+    });
+    
+    // Add click event listeners for mobile/touch devices
+    timelineSteps.forEach(step => {
+        step.addEventListener('click', () => {
+            updateTimelineState(step);
+            
+            // Keep the state active for a moment on click
+            setTimeout(() => {
+                resetTimelineState();
+            }, 2000);
+        });
+    });
+    
+    // Add intersection observer for animation
+    const stepObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(-50%) scale(1)';
+            }
+        });
+    }, {
+        threshold: 0.3,
+        rootMargin: '-50px 0px -50px 0px'
+    });
+    
+    // Observe all timeline steps
+    timelineSteps.forEach(step => {
+        stepObserver.observe(step);
+    });
+    
+    console.log('Timeline interactions setup complete');
+}
+
+function setupProjectGalleryAnimations() {
+    // Only run on the realisations page
+    if (!window.location.pathname.includes('realisations.html')) {
+        return;
+    }
+
+    const galleryContainers = document.querySelectorAll('.gallery-container');
+    const intervals = new Map(); // Store intervals to clear them later
+    
+    galleryContainers.forEach((container, containerIndex) => {
+        const images = container.querySelectorAll('.gallery-image');
+        let currentImageIndex = 0;
+        let isAnimating = false;
+        
+        // Reset all images to hidden state
+        images.forEach(img => {
+            img.style.opacity = '0';
+            img.style.transform = 'scale(0.8)';
+            img.style.visibility = 'hidden';
+        });
+        
+        // Function to show next image
+        function showNextImage() {
+            if (isAnimating) return; // Prevent overlapping animations
+            isAnimating = true;
+            
+            // Hide all images
+            images.forEach(img => {
+                img.style.opacity = '0';
+                img.style.transform = 'scale(0.8)';
+                img.style.visibility = 'hidden';
+            });
+            
+            // Show current image
+            const currentImage = images[currentImageIndex];
+            if (!currentImage) {
+                isAnimating = false;
+                return;
+            }
+            
+            currentImage.style.visibility = 'visible';
+            currentImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
+            currentImage.style.opacity = '1';
+            currentImage.style.transform = 'scale(1)';
+            
+            // Add bounce effect
+            setTimeout(() => {
+                if (currentImage) {
+                    currentImage.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        if (currentImage) {
+                            currentImage.style.transform = 'scale(1)';
+                        }
+                    }, 150);
+                }
+            }, 800);
+            
+            // Move to next image
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            
+            // Reset animation flag after transition
+            setTimeout(() => {
+                isAnimating = false;
+            }, 1000);
+        }
+        
+        // Start the slideshow
+        showNextImage();
+        
+        // Set up automatic slideshow with 5s delay
+        const interval = setInterval(showNextImage, 5000);
+        intervals.set(container, interval);
+    });
+    
+    // Re-trigger animations when scrolling into view
+    const observerOptions = {
+        threshold: 0.3,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const container = entry.target;
+                const images = container.querySelectorAll('.gallery-image');
+                let currentImageIndex = 0;
+                let isAnimating = false;
+                
+                // Clear existing interval for this container
+                if (intervals.has(container)) {
+                    clearInterval(intervals.get(container));
+                }
+                
+                // Reset all images
+                images.forEach(img => {
+                    img.style.opacity = '0';
+                    img.style.transform = 'scale(0.8)';
+                    img.style.visibility = 'hidden';
+                });
+                
+                // Function to show next image
+                function showNextImage() {
+                    if (isAnimating) return; // Prevent overlapping animations
+                    isAnimating = true;
+                    
+                    // Hide all images
+                    images.forEach(img => {
+                        img.style.opacity = '0';
+                        img.style.transform = 'scale(0.8)';
+                        img.style.visibility = 'hidden';
+                    });
+                    
+                    // Show current image
+                    const currentImage = images[currentImageIndex];
+                    if (!currentImage) {
+                        isAnimating = false;
+                        return;
+                    }
+                    
+                    currentImage.style.visibility = 'visible';
+                    currentImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
+                    currentImage.style.opacity = '1';
+                    currentImage.style.transform = 'scale(1)';
+                    
+                    // Add bounce effect
+                    setTimeout(() => {
+                        if (currentImage) {
+                            currentImage.style.transform = 'scale(1.05)';
+                            setTimeout(() => {
+                                if (currentImage) {
+                                    currentImage.style.transform = 'scale(1)';
+                                }
+                            }, 150);
+                        }
+                    }, 800);
+                    
+                    // Move to next image
+                    currentImageIndex = (currentImageIndex + 1) % images.length;
+                    
+                    // Reset animation flag after transition
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 1000);
+                }
+                
+                // Start the slideshow
+                showNextImage();
+                
+                // Set up automatic slideshow with 5s delay
+                const interval = setInterval(showNextImage, 5000);
+                intervals.set(container, interval);
+            }
+        });
+    }, observerOptions);
+    
+    galleryContainers.forEach(container => {
+        observer.observe(container);
+    });
+}
+
+

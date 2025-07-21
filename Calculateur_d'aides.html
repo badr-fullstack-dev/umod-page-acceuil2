@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UMOD - Calculateur d'aides</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="Calculateur_d'aides.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loading-screen">
+    <div style="text-align: center;">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Chargement UMOD...</div>
+    </div>
+  </div>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-logo">
+        <a href="index.html" class="logo-link">
+          <img src="Logo-UMOD-removebg-preview-1.png" alt="UMOD Logo" class="logo-img">
+        </a>
+      </div>
+      
+      <nav class="header-nav">
+        <ul class="nav-menu">
+          <li class="nav-item has-submenu">
+            <a href="#particulier" class="nav-link">Particulier</a>
+            <div class="submenu particulier-submenu">
+              <div class="submenu-content">
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Isolation</h3>
+                  <ul class="submenu-list">
+                    <li><a href="#" class="submenu-link"></a></li>
+                    <li><a href="#" class="submenu-link">SS-sel</a></li>
+                    <li><a href="#" class="submenu-link">ITE</a></li>
+                  </ul>
+                </div>
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Chauffage</h3>
+                  <ul class="submenu-list">
+                    <li><a href="#" class="submenu-link">Pompe à chaleur</a></li>
+                    <li><a href="#" class="submenu-link">Chaudière</a></li>
+                    <li><a href="#" class="submenu-link">Climatisation</a></li>
+                  </ul>
+                </div>
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Eau Chaude</h3>
+                  <ul class="submenu-list">
+                    <li><a href="#" class="submenu-link">BTD</a></li>
+                    <li><a href="#" class="submenu-link">Ballatlec</a></li>
+                    <li><a href="#" class="submenu-link">SSZ</a></li>
+                  </ul>
+                </div>
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Réno globale</h3>
+                  <ul class="submenu-list">
+                    <li><a href="#" class="submenu-link">Réno d'ampleur</a></li>
+                    <li><a href="#" class="submenu-link">Pac + Ballon</a></li>
+                    <li><a href="#" class="submenu-link">Pac + SSC</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-submenu">
+            <a href="#professionnel" class="nav-link">Professionnel</a>
+            <div class="submenu professionnel-submenu">
+              <div class="submenu-content">
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Résidentiel</h3>
+                  <ul class="submenu-list">
+                    <li><a href="#" class="submenu-link">Synderdecpro</a></li>
+                    <li><a href="#" class="submenu-link">Bailleur secrel</a></li>
+                    <li><a href="#" class="submenu-link">Mairie</a></li>
+                  </ul>
+                </div>
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Tertiaire</h3>
+                  <ul class="submenu-list">
+                    <li><a href="#" class="submenu-link">Entrepot</a></li>
+                    <li><a href="#" class="submenu-link">Usines</a></li>
+                    <li><a href="#" class="submenu-link">Autres</a></li>
+                  </ul>
+                </div>
+                <div class="submenu-column">
+                  <h3 class="submenu-title">Optimisez vos coûts énergétiques</h3>
+                  <button class="submenu-cta">Réduisez vos factures</button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="realisations.html" class="nav-link">Nos réalisations</a></li>
+          <li><a href="Calculateur_d'aides.html" class="nav-link active">Calculer mes aides</a></li>
+          <li><a href="#contact" class="nav-link">Contactez-nous</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-mobile-toggle">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="questionnaire-container">
+    <form class="questionnaire-form" id="calc-aides">
+      <h1>Calculer vos aides et obtenez un devis</h1>
+      <section class="question-block">
+        <h2>Vous êtes un particulier ou un professionnel ?</h2>
+        <div class="card-group">
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="projet" value="particulier" checked>
+              <span class="icon-placeholder">🏠</span>
+              <span class="option-title">Particulier</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="projet" value="professionnel">
+              <span class="icon-placeholder" style="display:flex;align-items:center;">
+                <svg width="44" height="44" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="16" width="24" height="10" rx="2" fill="#B0BEC5"/>
+                  <rect x="8" y="10" width="4" height="6" fill="#90CAF9"/>
+                  <rect x="14" y="8" width="4" height="8" fill="#90CAF9"/>
+                  <rect x="20" y="12" width="4" height="4" fill="#90CAF9"/>
+                  <rect x="10" y="22" width="2" height="4" fill="#2bbfa3"/>
+                  <rect x="15" y="22" width="2" height="4" fill="#2bbfa3"/>
+                  <rect x="20" y="22" width="2" height="4" fill="#2bbfa3"/>
+                  <rect x="6" y="20" width="2" height="2" fill="#fff"/>
+                  <rect x="24" y="20" width="2" height="2" fill="#fff"/>
+                  <rect x="12" y="18" width="8" height="2" fill="#789262"/>
+                  <rect x="18" y="16" width="2" height="2" fill="#789262"/>
+                </svg>
+              </span>
+              <span class="option-title">Professionnel</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+      </section>
+      <section class="question-block">
+        <h2>La construction de ce Batiment date de:</h2>
+        <p class="question-subtext">(Cela nous permet de vérifier votre éligibilité aux différentes aides.)</p>
+        <div class="card-group">
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="date_construction" value="moins2">
+              <span class="icon-placeholder">🏡</span>
+              <span class="option-title">Moins de 2 ans</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="date_construction" value="2a15">
+              <span class="icon-placeholder">🏡</span>
+              <span class="option-title">Entre 2 et 15 ans</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="date_construction" value="plus15">
+              <span class="icon-placeholder">🏡</span>
+              <span class="option-title">plus de 15 ans</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+      </section>
+      <section class="question-block">
+        <h2>Quelle est la surface habitable approximative de votre Batiment ?</h2>
+        <label for="surface" class="question-subtext">Surface en m²</label>
+        <input type="number" id="surface" name="surface" class="surface-input" placeholder="0">
+        <div class="error-message" style="display:none"></div>
+      </section>
+      <button type="submit" class="continue-btn">Continue</button>
+    </form>
+    <section class="question-block professionnel-section" style="display:none;">
+      <form class="questionnaire-form professionnel-form">
+        <h2 style="font-size:1.6rem;text-align:center;font-weight:700;margin-bottom:12px;">Informations sur votre entreprise</h2>
+        <!-- Place your questions here -->
+        <div class="card-group">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Quel est votre secteur d'activité&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="secteur" value="batiment">
+              <span class="icon-placeholder">🏗️</span>
+              <span class="option-title">Bâtiment</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="secteur" value="commerce">
+              <span class="icon-placeholder">🛒</span>
+              <span class="option-title">Commerce</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="secteur" value="industrie">
+              <span class="icon-placeholder">🏭</span>
+              <span class="option-title">Industrie</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="secteur" value="services">
+              <span class="icon-placeholder">💼</span>
+              <span class="option-title">Services</span>
+            </label>
+            <label class="option-card" id="secteur-autre-card">
+              <input type="radio" name="secteur" value="autre">
+              <span class="icon-placeholder">🔎</span>
+              <span class="option-title">Autre</span>
+            </label>
+          </div>
+          <input type="text" id="secteur-autre-input" name="secteur_autre" class="surface-input" placeholder="Précisez votre secteur..." style="display:none;margin-top:16px;max-width:400px;" autocomplete="off">
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:24px;">
+          <button type="button" class="previous-btn">Précédent</button>
+          <button type="submit" class="continue-btn">Continue</button>
+        </div>
+      </form>
+    </section>
+    <section class="question-block professionnel-section-2" style="display:none;">
+      <form class="questionnaire-form professionnel-form-2">
+        <h2 style="font-size:1.6rem;text-align:center;font-weight:700;margin-bottom:12px;">Informations complémentaires</h2>
+        <!-- Place your next questions here -->
+        <div class="card-group">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Comment le/les bâtiments sont chauffés&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="chauffage_pro" value="fioul">
+              <span class="icon-placeholder"><img src="Chauffage au fioul.png" alt="Chauffage au fioul" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Fioul</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage_pro" value="electrique">
+              <span class="icon-placeholder"><svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="24,6 12,26 22,26 20,38 32,18 22,18" fill="#FFD600" stroke="#FFC107" stroke-width="2"/></svg></span>
+              <span class="option-title">Électrique</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage_pro" value="gaz">
+              <span class="icon-placeholder"><img src="Chauffage au gaz.png" alt="Chauffage au gaz" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Gaz</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage_pro" value="bois">
+              <span class="icon-placeholder"><img src="Chauffage au bois.png" alt="Chauffage au bois" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Bois</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage_pro" value="pompe">
+              <span class="icon-placeholder"><img src="Pompe a chaleur.png" alt="Pompe à chaleur" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Pompe à chaleur</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage_pro" value="charbon">
+              <span class="icon-placeholder"><img src="Chauffage au charbon.png" alt="Chauffage au charbon" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Charbon</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div class="card-group">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Avez-vous des radiateurs&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="radiateurs" value="oui">
+              <span class="icon-placeholder">✔️</span>
+              <span class="option-title">Oui</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="radiateurs" value="non">
+              <span class="icon-placeholder">❌</span>
+              <span class="option-title">Non</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div class="card-group" id="type-radiateur-group" style="display:none;">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Quel type de radiateur avez-vous&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="type_radiateur" value="fonte">
+              <span class="icon-placeholder">🟫</span>
+              <span class="option-title">Fonte</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="type_radiateur" value="acier">
+              <span class="icon-placeholder">⬛</span>
+              <span class="option-title">Acier</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="type_radiateur" value="aluminium">
+              <span class="icon-placeholder">⬜</span>
+              <span class="option-title">Aluminium</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="type_radiateur" value="autre">
+              <span class="icon-placeholder">🔎</span>
+              <span class="option-title">Autre</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:24px;">
+          <button type="button" class="previous-btn">Précédent</button>
+          <button type="submit" class="continue-btn">Continue</button>
+        </div>
+      </form>
+    </section>
+    <section class="question-block professionnel-section-3" style="display:none;">
+      <form class="questionnaire-form professionnel-form-3">
+        <h2 style="font-size:1.6rem;text-align:center;font-weight:700;margin-bottom:12px;">Informations sur votre projet</h2>
+        <!-- Place your next questions here -->
+        <div class="professionnel-3-questions-placeholder" style="margin-bottom:32px;"></div>
+        <div class="card-group">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Quels types de luminaires avez vous&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="luminaire" value="neons">
+              <span class="icon-placeholder"><img src="néons.png" alt="Néons" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Néons</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="luminaire" value="halogene">
+              <span class="icon-placeholder"><img src="Hallogene.png" alt="Halogène" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Halogène</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="luminaire" value="leds">
+              <span class="icon-placeholder"><img src="LED.png" alt="LEDs" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">LEDs</span>
+            </label>
+            <label class="option-card" id="luminaire-autre-card">
+              <input type="radio" name="luminaire" value="autre">
+              <span class="icon-placeholder">🔎</span>
+              <span class="option-title">Autre</span>
+            </label>
+          </div>
+          <input type="text" id="luminaire-autre-input" name="luminaire_autre" class="surface-input" placeholder="Précisez le type de luminaire..." style="display:none;margin-top:16px;max-width:400px;" autocomplete="off">
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:24px;">
+          <button type="button" class="previous-btn">Précédent</button>
+          <button type="submit" class="continue-btn">Continue</button>
+        </div>
+      </form>
+    </section>
+    <section class="question-block professionnel-section-4" style="display:none;">
+      <form class="questionnaire-form professionnel-form-4">
+        <h2 style="font-size:1.6rem;text-align:center;font-weight:700;margin-bottom:12px;">Informations complémentaires</h2>
+        <!-- Place your next questions here -->
+        <div class="professionnel-4-questions-placeholder" style="margin-bottom:32px;"></div>
+        <div class="card-group">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Souhaitez vous une étude pour vérifiez que vous payez le juste prix du gaz et de l'électricité&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="etude_prix" value="oui">
+              <span class="icon-placeholder">✔️</span>
+              <span class="option-title">Oui</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="etude_prix" value="non">
+              <span class="icon-placeholder">❌</span>
+              <span class="option-title">Non</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div class="card-group">
+          <h3 style="font-size:1.15rem;font-weight:600;margin-bottom:18px;text-align:center;">Etes vous interessé par les opérations <b>CEE</b> à 1euro ci dessous&nbsp;?</h3>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="operation_cee" value="desembouage">
+              <span class="icon-placeholder"><img src="Désembouage.png" alt="Désembouage" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Desembouage</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="operation_cee" value="pompe">
+              <span class="icon-placeholder"><img src="Pompe a chaleur.png" alt="Pompe à chaleur" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Pompe à chaleur</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="operation_cee" value="leds">
+              <span class="icon-placeholder"><img src="LED.png" alt="LEDs intérieur" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">LEDs intérieur</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="operation_cee" value="destratificateur">
+              <span class="icon-placeholder"><img src="Déstratifiicateur d'air.png" alt="Destratificateur d'air" style="width:48px;height:48px;object-fit:contain;display:block;" /></span>
+              <span class="option-title">Destratificateur d'air</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="operation_cee" value="non-interesse">
+              <span class="icon-placeholder">🚫</span>
+              <span class="option-title">Je ne suis pas interessé(e)</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:24px;">
+          <button type="button" class="previous-btn">Précédent</button>
+          <button type="submit" class="continue-btn">Continue</button>
+        </div>
+      </form>
+    </section>
+    <section class="question-block professionnel-section-5" style="display:none;">
+      <form class="questionnaire-form professionnel-form-5">
+        <button type="button" class="previous-btn">Précédent</button>
+        <div style="display:flex;justify-content:center;margin-top:24px;margin-bottom:16px;">
+          <img src="Logo-UMOD-removebg-preview.png" alt="UMOD Logo" style="height:90px;width:auto;display:block;" />
+        </div>
+        <h2 style="font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:32px;">Laissez nous vos coordonnées pour être rappelé par un conseiller</h2>
+        <div class="card-group" style="display:flex;gap:24px;justify-content:center;margin-bottom:24px;">
+          <label class="option-card" style="flex:1 1 200px;max-width:320px;text-align:center;">
+            <input type="radio" name="civilite_pro" value="monsieur">
+            <span class="option-title" style="font-size:1.1rem;font-weight:700;">MONSIEUR</span>
+          </label>
+          <label class="option-card" style="flex:1 1 200px;max-width:320px;text-align:center;">
+            <input type="radio" name="civilite_pro" value="madame">
+            <span class="option-title" style="font-size:1.1rem;font-weight:700;">MADAME</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:16px;margin-bottom:16px;">
+          <input type="text" name="prenom_pro" class="surface-input" placeholder="Prenom" style="flex:1;">
+          <input type="text" name="nom_pro" class="surface-input" placeholder="Nom" style="flex:1;">
+        </div>
+        <input type="email" name="email_pro" class="surface-input" placeholder="email@example.com" style="margin-bottom:16px;">
+        <input type="tel" name="telephone_pro" class="surface-input" placeholder="Numéro de téléphone" style="margin-bottom:24px;">
+        <button type="submit" class="continue-btn">Envoyer</button>
+        <div id="thank-you-message-pro" style="display:none;text-align:center;margin-top:32px;font-size:1.25rem;font-weight:600;color:#2bbfa3;">
+          Merci ! Votre demande a bien été envoyée. Un conseiller vous contactera prochainement.
+        </div>
+      </form>
+    </section>
+    <section class="question-block particulier-section" style="display:none;">
+      <form class="questionnaire-form particulier-form">
+        <h2 style="font-size:1.6rem;text-align:center;font-weight:700;margin-bottom:12px;">Aujourd’hui, quel est votre mode de chauffage pour ce logement&nbsp;?</h2>
+        <p class="question-subtext" style="text-align:center;">Si vous avez plusieurs modes de chauffage, indiquez celui que vous utilisez le plus.</p>
+        <div class="card-group">
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="chauffage" value="fioul">
+              <span class="icon-placeholder" style="font-size:2.5rem;">
+                <img src="Chauffage au fioul.png" alt="Chauffage au fioul" style="width:64px;height:64px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Chauffage<br>au fioul</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage" value="electrique">
+              <span class="icon-placeholder" style="font-size:2.5rem;">
+                <!-- Keep SVG or use a placeholder for electric if no image provided -->
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="24,6 12,26 22,26 20,38 32,18 22,18" fill="#FFD600" stroke="#FFC107" stroke-width="2"/>
+                </svg>
+              </span>
+              <span class="option-title">Radiateur<br>électrique</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage" value="gaz">
+              <span class="icon-placeholder" style="font-size:2.5rem;">
+                <img src="Chauffage au gaz.png" alt="Chauffage au gaz" style="width:64px;height:64px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Chauffage<br>au gaz</span>
+            </label>
+          </div>
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="chauffage" value="bois">
+              <span class="icon-placeholder" style="font-size:2.5rem;">
+                <img src="Chauffage au bois.png" alt="Chauffage au bois" style="width:64px;height:64px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Chauffage<br>au bois</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage" value="pompe">
+              <span class="icon-placeholder" style="font-size:2.5rem;">
+                <img src="Pompe a chaleur.png" alt="Pompe à chaleur" style="width:64px;height:64px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Pompe à<br>Chaleur</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="chauffage" value="charbon">
+              <span class="icon-placeholder" style="font-size:2.5rem;">
+                <img src="Chauffage au charbon.png" alt="Chauffage au charbon" style="width:64px;height:64px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Chauffage<br>au charbon</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:24px;">
+          <button type="button" class="previous-btn">Précédent</button>
+          <button type="submit" class="continue-btn">Continue</button>
+        </div>
+      </form>
+    </section>
+    <section class="question-block third-section" style="display:none;">
+      <form class="questionnaire-form third-form">
+        <button type="button" class="previous-btn">Précédent</button>
+        <h2 style="font-size:1.3rem;font-weight:700;text-align:center;margin-top:56px;">Quel est le système de chauffage au gaz installé&nbsp;?</h2>
+        <p class="question-subtext" style="text-align:center;margin-bottom:24px;">( <span style="font-weight:600;">Pas toujours évident de connaître la différence !</span> Choisissez <span style="font-weight:700;">"Je ne sais pas"</span> et vous pourrez identifier votre système actuel avec l’aide d’un conseiller. )</p>
+        <div class="card-group">
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="gaz_systeme" value="condensation">
+              <span class="icon-placeholder" style="font-size:2.2rem;">
+                <img src="Chaudière a condensation.png" alt="Chaudière à condensation" style="width:56px;height:56px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Chaudière à<br>condensation</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="gaz_systeme" value="poele">
+              <span class="icon-placeholder" style="font-size:2.2rem;">
+                <img src="Poèle.png" alt="Poêle" style="width:56px;height:56px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Poêle</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="gaz_systeme" value="classique">
+              <span class="icon-placeholder" style="font-size:2.2rem;">
+                <img src="Chaudière classique.png" alt="Chaudière classique" style="width:56px;height:56px;object-fit:contain;display:block;" />
+              </span>
+              <span class="option-title">Chaudière<br>classique</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="gaz_systeme" value="unknown">
+              <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><text x="10" y="26" font-size="24" font-weight="bold" fill="#43a047">?</text></svg></span>
+              <span class="option-title">Je ne sais pas</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <h2 style="font-size:1.3rem;font-weight:700;text-align:center;margin-top:40px;">Quel est votre DPE&nbsp;?</h2>
+        <p class="question-subtext" style="text-align:center;margin-bottom:24px;">(Saviez-vous <span style="font-weight:600;">qu’un propriétaire sur deux ne connaît pas le DPE de son logement&nbsp;?</span> Nous sommes là pour vous aider.)</p>
+        <div class="card-group">
+          <div class="options-row" style="flex-wrap:wrap;gap:18px;">
+            <label class="option-card"><input type="radio" name="dpe" value="A"><span class="icon-placeholder" style="font-size:2.2rem;color:#388e3c;font-weight:700;">A</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="B"><span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;font-weight:700;">B</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="C"><span class="icon-placeholder" style="font-size:2.2rem;color:#cddc39;font-weight:700;">C</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="D"><span class="icon-placeholder" style="font-size:2.2rem;color:#ffeb3b;font-weight:700;">D</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="E"><span class="icon-placeholder" style="font-size:2.2rem;color:#ffd600;font-weight:700;">E</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="F"><span class="icon-placeholder" style="font-size:2.2rem;color:#ff9800;font-weight:700;">F</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="G"><span class="icon-placeholder" style="font-size:2.2rem;color:#f44336;font-weight:700;">G</span></label>
+            <label class="option-card"><input type="radio" name="dpe" value="unknown"><span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;font-weight:700;">?</span><span class="option-title">Je ne sais pas</span></label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <button type="submit" class="continue-btn">Continue</button>
+      </form>
+    </section>
+    <section class="question-block fourth-section" style="display:none;">
+      <form class="questionnaire-form fourth-form">
+        <button type="button" class="previous-btn">Précédent</button>
+        <h2 style="font-size:1.4rem;font-weight:700;text-align:center;margin-top:56px;">Quels travaux envisagez-vous de réaliser&nbsp;?</h2>
+        <p class="question-subtext" style="text-align:center;margin-bottom:32px;">Cela nous permet de vérifier l'éligibilité aux différentes aides.</p>
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:12px;">Isolation</h3>
+          <div class="card-group">
+            <div class="options-row" style="flex-wrap:wrap;gap:18px;">
+              <label class="option-card">
+                <input type="radio" name="isolation" value="combles">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;"><svg width="40" height="40" viewBox="0 0 40 40"><polygon points="20,8 36,24 32,24 32,32 8,32 8,24 4,24" fill="#43a047"/><rect x="12" y="24" width="16" height="8" fill="#b2dfdb"/></svg></span>
+                <span class="option-title">Isolation des Combles</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="isolation" value="murs">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="16" width="24" height="16" fill="#43a047"/><rect x="12" y="20" width="16" height="8" fill="#b2dfdb"/></svg></span>
+                <span class="option-title">Isolation des Murs</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="isolation" value="sol">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="28" width="24" height="4" fill="#43a047"/><rect x="12" y="24" width="16" height="4" fill="#b2dfdb"/></svg></span>
+                <span class="option-title">Isolation du Sol</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="isolation" value="fenetres">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="16" fill="#b2dfdb"/><rect x="8" y="12" width="24" height="16" stroke="#43a047" stroke-width="2" fill="none"/><rect x="18" y="12" width="4" height="16" fill="#43a047"/></svg></span>
+                <span class="option-title">Fenêtres / Porte-fenêtres</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="isolation" value="vmc">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;">☀️</span>
+                <span class="option-title">VMC double flux</span>
+              </label>
+            </div>
+            <div class="error-message" style="display:none"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:12px;">Pompe à Chaleur et Climatisation</h3>
+          <div class="card-group">
+            <div class="options-row" style="flex-wrap:wrap;gap:18px;">
+              <label class="option-card">
+                <input type="radio" name="pompe" value="air-eau">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;">🌀</span>
+                <span class="option-title">Pompe à Chaleur Air/Eau</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="pompe" value="air-air">
+                <span class="icon-placeholder" style="font-size:2.2rem;color:#43a047;">❄️</span>
+                <span class="option-title">Une pompe à chaleur Air/Air avec clim réversible</span>
+              </label>
+            </div>
+            <div class="error-message" style="display:none"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:12px;">chauffage d'appoint</h3>
+          <div class="card-group">
+            <div class="options-row" style="flex-wrap:wrap;gap:18px;">
+              <label class="option-card">
+                <input type="radio" name="appoint" value="chaudiere-bois">
+                <span class="icon-placeholder" style="font-size:2.2rem;"><img src="Chaudière a bois(granulés ou buches).png" alt="Chaudière à bois (granulés ou bûches)" style="width:56px;height:56px;object-fit:contain;display:block;" /></span>
+                <span class="option-title">Chaudière à bois (granulés ou bûches)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="appoint" value="poele-bois">
+                <span class="icon-placeholder" style="font-size:2.2rem;"><img src="Poele a bois(granulés ou buches).png" alt="Poêle à bois (granulés ou bûches)" style="width:56px;height:56px;object-fit:contain;display:block;" /></span>
+                <span class="option-title">Poêle à bois (granulés ou bûches)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="appoint" value="insert-cheminee">
+                <span class="icon-placeholder" style="font-size:2.2rem;"><img src="Insert cheminée.png" alt="Insert cheminée" style="width:56px;height:56px;object-fit:contain;display:block;" /></span>
+                <span class="option-title">Insert cheminée</span>
+              </label>
+            </div>
+            <div class="error-message" style="display:none"></div>
+          </div>
+        </div>
+        <button type="submit" class="continue-btn">Continue</button>
+      </form>
+    </section>
+    <section class="question-block fifth-section" style="display:none;">
+      <form class="questionnaire-form fifth-form">
+        <button type="button" class="previous-btn">Précédent</button>
+        <h2 style="font-size:1.3rem;font-weight:700;text-align:center;margin-top:56px;">Où en êtes-vous dans votre projet&nbsp;?</h2>
+        <div class="card-group">
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="projet_etape" value="reflexion">
+              <span class="icon-placeholder" style="font-size:2.2rem;">💡</span>
+              <span class="option-title">Je réfléchis à mes<br>travaux</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="projet_etape" value="artisan">
+              <span class="icon-placeholder" style="font-size:2.2rem;">👷</span>
+              <span class="option-title">Je recherche un<br>artisan RGE</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="projet_etape" value="signer">
+              <span class="icon-placeholder" style="font-size:2.2rem;">📝</span>
+              <span class="option-title">Je vais signer<br>mon devis</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="projet_etape" value="deja-signe">
+              <span class="icon-placeholder" style="font-size:2.2rem;">✍️</span>
+              <span class="option-title">J’ai déjà signé<br>mon devis</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <h2 style="font-size:1.2rem;font-weight:700;margin-top:40px;">Où se situe le Batiment concerné par votre projet&nbsp;?</h2>
+        <p class="question-subtext">Pour estimer vos aides, nous devons connaître votre localisation.</p>
+        <input type="text" name="adresse" id="adresse-autocomplete" class="surface-input" placeholder="Adresse" autocomplete="off">
+        <ul id="adresse-suggestions" class="adresse-suggestions" style="display:none;"></ul>
+        <div class="error-message" style="display:none"></div>
+        <h2 style="font-size:1.2rem;font-weight:700;margin-top:40px;">Dans ce logement, vous êtes&nbsp;:</h2>
+        <div class="card-group">
+          <div class="options-row">
+            <label class="option-card">
+              <input type="radio" name="statut_logement" value="occupant">
+              <span class="icon-placeholder" style="font-size:2.2rem;">🏡</span>
+              <span class="option-title">Propriétaire<br>occupant</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="statut_logement" value="secondaire">
+              <span class="icon-placeholder" style="font-size:2.2rem;">🏠</span>
+              <span class="option-title">Propriétaire d’une<br>résidence secondaire</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="statut_logement" value="bailleur">
+              <span class="icon-placeholder" style="font-size:2.2rem;">📝</span>
+              <span class="option-title">Propriétaire<br>bailleur</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="statut_logement" value="locataire">
+              <span class="icon-placeholder" style="font-size:2.2rem;">🔑</span>
+              <span class="option-title">Locataire</span>
+            </label>
+          </div>
+          <div class="error-message" style="display:none"></div>
+        </div>
+        <h2 style="font-size:1.2rem;font-weight:700;margin-top:40px;">Combien de personnes composent votre foyer, y compris vous-même&nbsp;?</h2>
+        <p class="question-subtext">(Cette information nous permet de vous fournir une estimation plus précise de vos aides.)</p>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:24px;">
+          <button type="button" id="decrement-foyer" class="surface-input" style="width:48px;max-width:48px;padding:0 0 0 0;font-size:1.5rem;">-</button>
+          <input type="number" id="foyer-nb" name="foyer_nb" class="surface-input" value="1" min="1" style="width:80px;text-align:center;">
+          <button type="button" id="increment-foyer" class="surface-input" style="width:48px;max-width:48px;padding:0 0 0 0;font-size:1.5rem;">+</button>
+        </div>
+        <button type="submit" class="continue-btn">Continue</button>
+      </form>
+    </section>
+    <section class="question-block sixth-section" style="display:none;">
+      <form class="questionnaire-form sixth-form">
+        <button type="button" class="previous-btn">Précédent</button>
+        <div style="display:flex;justify-content:center;margin-top:24px;margin-bottom:16px;">
+          <img src="Logo-UMOD-removebg-preview.png" alt="UMOD Logo" style="height:90px;width:auto;display:block;" />
+        </div>
+        <h2 style="font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:32px;">Laissez nous vos coordonnées pour être rappelé par un conseiller</h2>
+        <div class="card-group" style="display:flex;gap:24px;justify-content:center;margin-bottom:24px;">
+          <label class="option-card" style="flex:1 1 200px;max-width:320px;text-align:center;">
+            <input type="radio" name="civilite" value="monsieur">
+            <span class="option-title" style="font-size:1.1rem;font-weight:700;">MONSIEUR</span>
+          </label>
+          <label class="option-card" style="flex:1 1 200px;max-width:320px;text-align:center;">
+            <input type="radio" name="civilite" value="madame">
+            <span class="option-title" style="font-size:1.1rem;font-weight:700;">MADAME</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:16px;margin-bottom:16px;">
+          <input type="text" name="prenom" class="surface-input" placeholder="Prenom" style="flex:1;">
+          <input type="text" name="nom" class="surface-input" placeholder="Nom" style="flex:1;">
+        </div>
+        <input type="email" name="email" class="surface-input" placeholder="email@example.com" style="margin-bottom:16px;">
+        <input type="tel" name="telephone" class="surface-input" placeholder="Numéro de téléphone" style="margin-bottom:24px;">
+        <button type="submit" class="continue-btn">Envoyer</button>
+        <div id="thank-you-message" style="display:none;text-align:center;margin-top:32px;font-size:1.25rem;font-weight:600;color:#2bbfa3;">
+          Merci ! Votre demande a bien été envoyée. Un conseiller vous contactera prochainement.
+        </div>
+      </form>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <img src="umod-logo-blanc.png" alt="UMOD Logo" class="logo-image">
+        </div>
+      </div>
+      
+      <div class="footer-center">
+        <div class="contact-info">
+          <div class="contact-title">Nos coordonnées :</div>
+          <div class="contact-email">contact@umod.fr</div>
+          <div class="contact-phone">01 87 46 88 88</div>
+        </div>
+      </div>
+      
+      <div class="footer-right">
+        <div class="question-text">Vous avez une question ?</div>
+        <button class="footer-contact-btn">
+          <span class="btn-text">Nous contacter</span>
+          <span class="btn-icon">></span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="copyright">
+        COPYRIGHT © 2023 UMOD – <a href="#" class="legal-link">MENTIONS LÉGALES</a>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="app.js"></script>
+  <script src="Calculateur_d'aides.js"></script>
+</body>
+</html>
