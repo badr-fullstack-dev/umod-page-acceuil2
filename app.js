@@ -18,61 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Loading screen functionality
-    const loadingScreen = document.getElementById('loading-screen');
-    
-    console.log('App.js loaded, loading screen element:', loadingScreen);
-    
-    // Show loading screen immediately
-    if (loadingScreen) {
-        loadingScreen.style.display = 'flex';
-        loadingScreen.classList.remove('hidden');
-        loadingScreen.style.opacity = '1';
-        loadingScreen.style.visibility = 'visible';
-        console.log('Loading screen shown immediately');
-    } else {
-        console.error('Loading screen element not found!');
-    }
-    
-    // Track if page is still loading
-    let pageStillLoading = true;
-    
-    // Hide loading screen function
-    const hideLoadingScreen = () => {
-        if (loadingScreen) {
-            console.log('Hiding loading screen');
-            loadingScreen.classList.add('hidden');
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
-        }
-    };
-    
-    // Set minimum time of 1 second
-    const minTime = setTimeout(() => {
-        if (!pageStillLoading) {
-            hideLoadingScreen();
-        }
-    }, 1000);
-    
-    // Wait for page to be fully loaded
-    window.addEventListener('load', () => {
-        console.log('Page fully loaded');
-        pageStillLoading = false;
-        // If minimum time has passed, hide immediately
-        if (Date.now() - performance.timing.navigationStart > 1000) {
-            hideLoadingScreen();
-        }
-    });
-    
-    // Also hide after 1 second if page load event doesn't fire
-    setTimeout(() => {
-        if (pageStillLoading) {
-            console.log('Page still loading after 1s, hiding anyway');
-            pageStillLoading = false;
-            hideLoadingScreen();
-        }
-    }, 1000);
+    // Removed all loading screen related JavaScript
     
     // Header functionality
     const mainHeader = document.querySelector('.header');
