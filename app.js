@@ -1646,4 +1646,93 @@ function setupProjectGalleryAnimations() {
     });
 }
 
+// Custom validation for contact form
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+    const civilite = document.getElementById('civilite');
+    const nom = document.getElementById('nom');
+    const prenom = document.getElementById('prenom');
+    const email = document.getElementById('email');
+    const telephone = document.getElementById('telephone');
+    const message = document.getElementById('message');
+    const successMsg = document.getElementById('contact-success-message');
+    let errorMsg = document.getElementById('contact-error-message');
+    if (!errorMsg) {
+        errorMsg = document.createElement('div');
+        errorMsg.id = 'contact-error-message';
+        errorMsg.style.display = 'none';
+        errorMsg.style.marginTop = '1rem';
+        errorMsg.style.background = 'rgba(255, 80, 80, 0.12)';
+        errorMsg.style.color = '#ff4d4f';
+        errorMsg.style.fontWeight = '600';
+        errorMsg.style.borderRadius = '18px';
+        errorMsg.style.padding = '1.2rem 1rem';
+        errorMsg.style.textAlign = 'center';
+        errorMsg.style.fontSize = '1.05rem';
+        errorMsg.style.animation = 'fadeInUp 0.7s cubic-bezier(.4,1.7,.6,.97)';
+        contactForm.appendChild(errorMsg);
+    }
+    function highlightField(field, error) {
+        if (error) {
+            field.style.borderColor = '#ff4d4f';
+            field.style.boxShadow = '0 0 0 2px #ff4d4f44';
+        } else {
+            field.style.borderColor = '';
+            field.style.boxShadow = '';
+        }
+    }
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let valid = true;
+        errorMsg.style.display = 'none';
+        successMsg.style.display = 'none';
+        // Validate each field
+        [civilite, nom, prenom, email, telephone, message].forEach(field => {
+            if (!field.value.trim()) {
+                highlightField(field, true);
+                valid = false;
+            } else {
+                highlightField(field, false);
+            }
+        });
+        if (!valid) {
+            errorMsg.textContent = 'Veuillez remplir tous les champs du formulaire.';
+            errorMsg.style.display = 'block';
+            return;
+        }
+        // Email format validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value.trim())) {
+            highlightField(email, true);
+            errorMsg.textContent = 'Veuillez entrer une adresse email valide.';
+            errorMsg.style.display = 'block';
+            return;
+        }
+        // Phone format validation (basic)
+        const phonePattern = /^[0-9\s\-\+\.]{8,}$/;
+        if (!phonePattern.test(telephone.value.trim())) {
+            highlightField(telephone, true);
+            errorMsg.textContent = 'Veuillez entrer un numéro de téléphone valide.';
+            errorMsg.style.display = 'block';
+            return;
+        }
+        // If all valid
+        errorMsg.style.display = 'none';
+        successMsg.style.display = 'block';
+        contactForm.reset();
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+        }, 4000);
+    });
+    // Remove error highlight on input/change
+    [civilite, nom, prenom, email, telephone, message].forEach(field => {
+        field.addEventListener('input', function() {
+            highlightField(field, false);
+        });
+        field.addEventListener('change', function() {
+            highlightField(field, false);
+        });
+    });
+}
+
 
