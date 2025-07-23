@@ -1,4 +1,36 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Page Loading Animation Control
+    const pageLoader = document.getElementById('page-loader');
+    const body = document.body;
+    
+    // Add loading class to body initially
+    body.classList.add('loading');
+    
+    // Hide loader when page is fully loaded
+    function hideLoader() {
+        if (pageLoader) {
+            pageLoader.classList.add('hidden');
+            body.classList.remove('loading');
+            
+            // Remove loader from DOM after animation
+            setTimeout(() => {
+                if (pageLoader && pageLoader.parentNode) {
+                    pageLoader.parentNode.removeChild(pageLoader);
+                }
+            }, 1000);
+        }
+    }
+    
+    // Hide loader when page is fully loaded
+    if (document.readyState === 'complete') {
+        hideLoader();
+    } else {
+        window.addEventListener('load', hideLoader);
+    }
+    
+    // Fallback: Hide loader after 3 seconds maximum
+    setTimeout(hideLoader, 3000);
+
     // Mobile detection
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
