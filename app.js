@@ -1810,6 +1810,80 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+    // Mobile Navigation and Submenu Toggle
+    function setupMobileNavigation() {
+        const mobileToggle = document.querySelector('.header-mobile-toggle');
+        const headerNav = document.querySelector('.header-nav');
+        const navItems = document.querySelectorAll('.nav-item.has-submenu');
+        
+        // Mobile menu toggle
+        if (mobileToggle && headerNav) {
+            mobileToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                headerNav.classList.toggle('active');
+                document.body.classList.toggle('modal-open');
+            });
+        }
+        
+        // Submenu toggle for mobile
+        navItems.forEach(item => {
+            const link = item.querySelector('.nav-link');
+            const submenu = item.querySelector('.submenu');
+            
+            if (link && submenu) {
+                link.addEventListener('click', function(e) {
+                    // Only handle submenu toggle on mobile
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        
+                        // Close other open submenus
+                        navItems.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                otherItem.classList.remove('active');
+                            }
+                        });
+                        
+                        // Toggle current submenu
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                if (!headerNav.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    mobileToggle.classList.remove('active');
+                    headerNav.classList.remove('active');
+                    document.body.classList.remove('modal-open');
+                    
+                    // Close all submenus
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            }
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                mobileToggle.classList.remove('active');
+                headerNav.classList.remove('active');
+                document.body.classList.remove('modal-open');
+                
+                // Close all submenus on desktop
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+    }
+
+    // Initialize mobile navigation
+    setupMobileNavigation();
+
 
 
 
