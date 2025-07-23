@@ -4900,7 +4900,7 @@ a:focus {
 }
 
 .company-logos-section, .process-timeline-section {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important;
+    background: none !important;
 }
 
 .main-gradient-bg {
@@ -5774,6 +5774,12 @@ a:focus {
   border-radius: 0 !important;
   box-shadow: none !important;
   outline: none !important;
+}
+
+.company-logo[src*="unnamed-removebg-preview_pqasi8.png"] {
+    width: 170px !important;
+    height: auto !important;
+    max-width: none !important;
 }
 
 
