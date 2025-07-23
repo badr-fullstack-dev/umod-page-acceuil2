@@ -76,23 +76,33 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
             
-            // Allow external links to work normally
+            // Handle .html links - let them navigate normally
             if (href.includes('.html') || href.startsWith('http')) {
-                return; // Don't prevent default for external links
+                // For .html links, ensure they navigate properly
+                if (href.includes('.html')) {
+                    // Use window.location for reliable navigation on Netlify
+                    window.location.href = href;
+                    return;
+                }
+                // For external links, let them work normally
+                return;
             }
             
-            e.preventDefault();
-            const targetId = href.substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                const headerHeight = mainHeader.offsetHeight;
-                const targetPosition = targetElement.offsetTop - headerHeight;
+            // Handle anchor links for smooth scrolling
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
                 
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
+                if (targetElement) {
+                    const headerHeight = mainHeader.offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
             }
         });
     });
@@ -1798,24 +1808,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', function(e) {
-    const href = this.getAttribute('href');
 
-    if(href.includes('.html') || href.startWith('http')) {
-
-      window.location.href = href;
-      return;
-    }
-
-    e.preventDefault();
-
-    const target = document.querySelector(href);
-    if(target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
 
 
 
