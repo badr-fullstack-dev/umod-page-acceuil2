@@ -1798,6 +1798,24 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+
+    if(href.includes('.html') || href.startWith('http')) {
+
+      window.location.href = href;
+      return;
+    }
+
+    e.preventDefault();
+
+    const target = document.querySelector(href);
+    if(target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
 
 
 
