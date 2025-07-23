@@ -1735,4 +1735,69 @@ if (contactForm) {
     });
 }
 
+// --- Timeline Grid Progress Animation (CSS Variable Fix) ---
+document.addEventListener('DOMContentLoaded', function() {
+  const timelineGrid = document.querySelector('.timeline-grid');
+  if (!timelineGrid) return;
+  const dots = timelineGrid.querySelectorAll('.timeline-dot');
+  const labels = timelineGrid.querySelectorAll('.timeline-label');
+  const icons = timelineGrid.querySelectorAll('.timeline-icon');
+  const steps = dots.length;
+  
+  function setProgress(idx) {
+    const percent = ((idx + 1) / steps) * 100;
+    timelineGrid.classList.add('progress-active');
+    timelineGrid.style.setProperty('--progress-width', percent + '%');
+    
+    // Add active class to all elements of this step and previous steps
+    dots.forEach((dot, i) => dot.classList.toggle('active', i <= idx));
+    labels.forEach((label, i) => label.classList.toggle('active', i <= idx));
+    icons.forEach((icon, i) => icon.classList.toggle('active', i <= idx));
+  }
+  
+  function resetProgress() {
+    timelineGrid.classList.remove('progress-active');
+    timelineGrid.style.setProperty('--progress-width', '0%');
+    dots.forEach(dot => dot.classList.remove('active'));
+    labels.forEach(label => label.classList.remove('active'));
+    icons.forEach(icon => icon.classList.remove('active'));
+  }
+  
+  // Add event listeners to dots, labels, and icons
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('mouseenter', () => setProgress(idx));
+    dot.addEventListener('focus', () => setProgress(idx));
+    dot.addEventListener('mouseleave', resetProgress);
+    dot.addEventListener('blur', resetProgress);
+    dot.addEventListener('click', () => {
+      setProgress(idx);
+      setTimeout(resetProgress, 1800);
+    });
+  });
+  
+  labels.forEach((label, idx) => {
+    label.addEventListener('mouseenter', () => setProgress(idx));
+    label.addEventListener('focus', () => setProgress(idx));
+    label.addEventListener('mouseleave', resetProgress);
+    label.addEventListener('blur', resetProgress);
+    label.addEventListener('click', () => {
+      setProgress(idx);
+      setTimeout(resetProgress, 1800);
+    });
+  });
+  
+  icons.forEach((icon, idx) => {
+    icon.addEventListener('mouseenter', () => setProgress(idx));
+    icon.addEventListener('focus', () => setProgress(idx));
+    icon.addEventListener('mouseleave', resetProgress);
+    icon.addEventListener('blur', resetProgress);
+    icon.addEventListener('click', () => {
+      setProgress(idx);
+      setTimeout(resetProgress, 1800);
+    });
+  });
+});
+
+
+
 

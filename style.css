@@ -3691,7 +3691,7 @@ a:focus {
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  padding-top: 70px;
+  padding-top: 20px;
 }
 
 .modern-reviews-bg {
@@ -4874,50 +4874,6 @@ a:focus {
     }
 }
 
-/* Process Timeline Section */
-.process-timeline-section {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
-    padding: 6rem 4vw;
-    position: relative;
-    overflow: hidden;
-}
-
-.process-timeline-section::before {
-    content: none !important;
-}
-
-.timeline-container {
-    position: relative;
-    z-index: 2;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-.timeline-header {
-    text-align: center;
-    margin-bottom: 4rem;
-    color: white;
-}
-
-.timeline-title {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, #ffffff 0%, #50c878 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 30px rgba(80, 200, 120, 0.3);
-}
-
-.timeline-subtitle {
-    font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 500;
-}
-
-
-
 .submenu-column p {
     color: #ffffff;
     font-size: 1rem;
@@ -4953,8 +4909,7 @@ a:focus {
 }
 
 .hero-section,
-.company-logos-section,
-.process-timeline-section {
+.company-logos-section {
     background: none !important;
 }
 
@@ -5303,287 +5258,522 @@ a:focus {
     color: #fff;
 }
 
-/* Timeline Styling */
-.timeline {
-    position: relative;
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 80px 0 60px 0;
+/* --- Grid Timeline Section --- */
+.process-timeline-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  padding: 6rem 4vw 1rem 4vw;
+  position: relative;
+  overflow: hidden;
+}
+.timeline-header {
+  text-align: center;
+  margin-bottom: 4.5rem;
+  color: #fff;
+}
+.timeline-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  background: linear-gradient(135deg, #ffffff 0%, #25eba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(80, 200, 120, 0.3);
+}
+.timeline-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: auto 70px auto;
+  gap: 0 0;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 340px;
 }
 
-.timeline-bar {
-    position: relative;
-    width: 100%;
-    height: 4px;
-    background: rgba(37, 235, 162, 0.2);
-    border-radius: 2px;
-    box-shadow: 
-        inset 0 1px 3px rgba(0, 0, 0, 0.3),
-        0 0 8px rgba(37, 235, 162, 0.1);
-    overflow: hidden;
-
+/* Grid placement for steps */
+.timeline-label {
+  grid-row: 1;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(37,235,162,0.08);
+  backdrop-filter: blur(6px);
+  max-width: 200px;
+  margin: 0 auto 0 auto;
+  z-index: 2;
+}
+.timeline-dot-group {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+  min-height: 70px;
+}
+.timeline-dot {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(145deg, #0F1B2D 60%, #25eba2 100%);
+  border: 4px solid #25eba2;
+  border-radius: 50%;
+  box-shadow: 0 6px 24px 0 #25eba244, 0 2px 8px 0 #1e293b99, 0 0 0 2px #fff2 inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #25eba2;
+  text-shadow: 0 0 8px #25eba2cc, 0 2px 4px #1e293b;
+  letter-spacing: 1px;
+  margin: 0 0 0 0;
+  z-index: 4;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.timeline-dot span {
+  font-family: inherit;
+}
+.timeline-dot-group .timeline-connector {
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(to bottom, transparent, #25eba2 60%, transparent);
+  margin: 0 auto;
+  border-radius: 2px;
+  opacity: 0.7;
+  position: relative;
+  transition: all 0.4s cubic-bezier(.4,1.7,.6,.97);
 }
 
-.timeline-progress {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #25EBA2 0%, #1BCF8A 100%);
-    border-radius: 2px;
-    box-shadow: 0 0 12px rgba(37, 235, 162, 0.6);
-    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+/* --- Advanced Connector Animation Effects --- */
+.timeline-dot-group .timeline-connector::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  border-radius: 2px;
+  transition: height 0.8s cubic-bezier(.4,1.7,.6,.97);
+  z-index: 1;
+  animation: connectorPulse 2s ease-in-out infinite;
 }
 
-.timeline-steps {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+.timeline-dot-group .timeline-connector::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 10px;
+  height: 0%;
+  background: linear-gradient(180deg, #25eba2 0%, transparent 100%);
+  border-radius: 5px;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(.4,1.7,.6,.97);
+  z-index: 0;
+  filter: blur(1px);
 }
 
-.timeline-step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    min-width: 120px;
-    pointer-events: auto;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* --- Advanced Hover Effects for Connectors --- */
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector::before,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector::before,
+.timeline-dot:hover ~ .timeline-connector::before,
+.timeline-dot-group:hover .timeline-connector::before {
+  height: 100%;
+  animation: connectorFlow 1.5s ease-in-out infinite, connectorPulse 1s ease-in-out infinite;
 }
 
-.timeline-step:hover {
-    transform: translateY(-2px);
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector::after,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector::after,
+.timeline-dot:hover ~ .timeline-connector::after,
+.timeline-dot-group:hover .timeline-connector::after {
+  height: 100%;
+  opacity: 0.8;
+  animation: connectorGlow 2s ease-in-out infinite;
 }
 
-.step-dot {
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(145deg, #0F1B2D, #1A2A3D);
-    border: 3px solid #25EBA2;
-    border-radius: 50%;
-    position: relative;
-    z-index: 10;
-    box-shadow: 
-        0 4px 12px rgba(37, 235, 162, 0.3),
-        inset 0 2px 4px rgba(255, 255, 255, 0.1),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    transform: translateY(-16px);
+/* --- Active State for Connectors --- */
+.timeline-label.active ~ .timeline-dot-group .timeline-connector::before,
+.timeline-icon.active ~ .timeline-dot-group .timeline-connector::before,
+.timeline-dot.active ~ .timeline-connector::before {
+  height: 100%;
+  animation: connectorFlow 1.5s ease-in-out infinite, connectorPulse 1s ease-in-out infinite;
 }
 
-.timeline-step:hover .step-dot {
-    transform: translateY(-16px) scale(1.1);
-    box-shadow: 
-        0 6px 20px rgba(37, 235, 162, 0.5),
-        inset 0 2px 4px rgba(255, 255, 255, 0.1),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
-    border-color: #25EBA2;
+.timeline-label.active ~ .timeline-dot-group .timeline-connector::after,
+.timeline-icon.active ~ .timeline-dot-group .timeline-connector::after,
+.timeline-dot.active ~ .timeline-connector::after {
+  height: 100%;
+  opacity: 0.8;
+  animation: connectorGlow 2s ease-in-out infinite;
 }
 
-.step-number {
-    font-size: 14px;
-    font-weight: 700;
-    color: #25EBA2;
-    text-shadow: 0 0 8px rgba(37, 235, 162, 0.5);
+/* --- Advanced Connector Animations --- */
+@keyframes connectorFlow {
+  0% {
+    background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  }
+  25% {
+    background: linear-gradient(180deg, #50c878 0%, #25eba2 50%, #50c878 100%);
+  }
+  50% {
+    background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  }
+  75% {
+    background: linear-gradient(180deg, #50c878 0%, #25eba2 50%, #50c878 100%);
+  }
+  100% {
+    background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  }
 }
 
-.step-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #ffffff;
-    text-align: center;
-    margin: 12px 0;
-    max-width: 140px;
-    line-height: 1.3;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background: rgba(255, 255, 255, 0.1);
-    padding: 8px 12px;
-    border-radius: 6px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+@keyframes connectorPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px 2px #25eba2cc;
+  }
+  50% {
+    box-shadow: 0 0 16px 4px #25eba2ff, 0 0 24px 6px #50c87888;
+  }
 }
 
-.timeline-step:hover .step-label {
-    color: #25EBA2;
-    text-shadow: 0 0 8px rgba(37, 235, 162, 0.3);
-    background: rgba(37, 235, 162, 0.15);
-    border-color: rgba(37, 235, 162, 0.4);
-}
-
-.step-connector {
-    width: 2px;
-    background: linear-gradient(to bottom, transparent, #25EBA2, transparent);
-    flex: 1;
-    min-height: 20px;
-    max-height: 40px;
-    opacity: 0.6;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.timeline-step:hover .step-connector {
+@keyframes connectorGlow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+  50% {
     opacity: 1;
-    background: linear-gradient(to bottom, transparent, #25EBA2, transparent);
-    box-shadow: 0 0 8px rgba(37, 235, 162, 0.4);
+    transform: scaleX(1.2);
+  }
 }
 
-.step-icon {
-    width: 64px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 12px 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+/* --- Advanced Particle Effects for Connectors --- */
+.timeline-dot-group .timeline-connector {
+  position: relative;
+  overflow: visible;
 }
 
-.step-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* --- Floating Particles Around Connectors --- */
+.timeline-dot-group .timeline-connector::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  border-radius: 2px;
+  transition: height 0.8s cubic-bezier(.4,1.7,.6,.97);
+  z-index: 1;
+  animation: connectorPulse 2s ease-in-out infinite;
 }
 
-.timeline-step:hover .step-icon {
-    transform: scale(1.1);
-    filter: drop-shadow(0 6px 16px rgba(37, 235, 162, 0.3));
+/* --- Energy Wave Effect --- */
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector,
+.timeline-dot:hover ~ .timeline-connector,
+.timeline-dot-group:hover .timeline-connector {
+  animation: energyWave 3s ease-in-out infinite;
 }
 
-.timeline-step:hover .step-icon img {
-    filter: brightness(1.1) contrast(1.1);
+/* --- Additional Glow Layers --- */
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector::before,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector::before,
+.timeline-dot:hover ~ .timeline-connector::before,
+.timeline-dot-group:hover .timeline-connector::before {
+  height: 100%;
+  animation: connectorFlow 1.5s ease-in-out infinite, connectorPulse 1s ease-in-out infinite, energyFlow 2s ease-in-out infinite;
 }
 
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector::after,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector::after,
+.timeline-dot:hover ~ .timeline-connector::after,
+.timeline-dot-group:hover .timeline-connector::after {
+  height: 100%;
+  opacity: 0.8;
+  animation: connectorGlow 2s ease-in-out infinite, energyPulse 1.5s ease-in-out infinite;
+}
+
+/* --- Advanced Animation Keyframes --- */
+@keyframes energyWave {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  25% {
+    transform: scaleY(1.1);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+  75% {
+    transform: scaleY(1.15);
+  }
+}
+
+@keyframes energyFlow {
+  0% {
+    background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  }
+  33% {
+    background: linear-gradient(180deg, #50c878 0%, #25eba2 50%, #50c878 100%);
+  }
+  66% {
+    background: linear-gradient(180deg, #25eba2 0%, #50c878 50%, #25eba2 100%);
+  }
+  100% {
+    background: linear-gradient(180deg, #50c878 0%, #25eba2 50%, #50c878 100%);
+  }
+}
+
+@keyframes energyPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scaleX(1.1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleX(1.3);
+  }
+  75% {
+    opacity: 1;
+    transform: scaleX(1.1);
+  }
+}
+
+/* --- Hover Effects for Connectors --- */
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector::before,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector::before,
+.timeline-dot:hover ~ .timeline-connector::before,
+.timeline-dot-group:hover .timeline-connector::before {
+  height: 100%;
+}
+
+.timeline-label:hover ~ .timeline-dot-group .timeline-connector::after,
+.timeline-icon:hover ~ .timeline-dot-group .timeline-connector::after,
+.timeline-dot:hover ~ .timeline-connector::after,
+.timeline-dot-group:hover .timeline-connector::after {
+  height: 100%;
+  opacity: 0.6;
+}
+
+/* --- Active State for Connectors --- */
+.timeline-label.active ~ .timeline-dot-group .timeline-connector::before,
+.timeline-icon.active ~ .timeline-dot-group .timeline-connector::before,
+.timeline-dot.active ~ .timeline-connector::before {
+  height: 100%;
+}
+
+.timeline-label.active ~ .timeline-dot-group .timeline-connector::after,
+.timeline-icon.active ~ .timeline-dot-group .timeline-connector::after,
+.timeline-dot.active ~ .timeline-connector::after {
+  height: 100%;
+  opacity: 0.6;
+}
+.timeline-icon {
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  width: 60px;
+  height: 60px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: box-shadow 0.3s, transform 0.3s;
+  perspective: 400px;
+}
+.timeline-icon img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px #25eba288);
+  transition: filter 0.3s, transform 0.3s;
+}
+/* Alternate even steps: icon above, label below */
+.timeline-grid > .timeline-icon:nth-child(4),
+.timeline-grid > .timeline-icon:nth-child(10) {
+  grid-row: 1;
+}
+.timeline-grid > .timeline-label:nth-child(6),
+.timeline-grid > .timeline-label:nth-child(12) {
+  grid-row: 3;
+}
 /* Responsive Design */
-@media (max-width: 1200px) {
-    .timeline {
-        width: 95%;
-        padding: 60px 0 40px 0;
-    }
-    
-    .timeline-step {
-        min-width: 100px;
-    }
-    
-    .step-label {
-        font-size: 13px;
-        max-width: 120px;
-    }
-    
-    .step-icon {
-        width: 56px;
-        height: 56px;
-    }
+@media (max-width: 900px) {
+  .timeline-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(15, auto);
+    gap: 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  .timeline-label, .timeline-dot-group, .timeline-icon {
+    grid-column: 1;
+    margin: 0 auto;
+  }
+  .timeline-label, .timeline-icon {
+    max-width: 90vw;
+  }
+  .timeline-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+  .timeline-dot-group {
+    min-height: 40px;
+  }
 }
 
-@media (max-width: 768px) {
-    .timeline {
-        width: 98%;
-        padding: 40px 0 30px 0;
-    }
-    
-    .timeline-steps {
-        flex-direction: column;
-        gap: 20px;
-    }
-    
-    .timeline-step {
-        min-width: auto;
-        width: 100%;
-    }
-    
-    .step-content {
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 15px;
-    }
-    
-    .step-label {
-        font-size: 14px;
-        max-width: none;
-        margin: 0;
-        order: 1;
-    }
-    
-    .step-dot {
-        order: 2;
-    }
-    
-    .step-icon {
-        order: 3;
-        width: 48px;
-        height: 48px;
-        margin: 0;
-    }
-    
-    .step-connector {
-        display: none;
-    }
-    
-    .timeline-bar {
-        display: none;
-    }
+/* --- Timeline Progress Highlight & Icon Polish --- */
+.timeline-grid {
+  position: relative;
+}
+/* Progress highlight bar */
+
+.timeline-dot {
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.timeline-dot:hover {
+  box-shadow: 0 0 24px 8px #25eba2cc, 0 2px 12px 0 #1e293b99;
+  transform: scale(1.12);
+  z-index: 10;
+}
+.timeline-icon {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.timeline-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px #25eba288);
 }
 
-@media (max-width: 480px) {
-    .timeline {
-        padding: 30px 0 20px 0;
-    }
-    
-    .step-content {
-        gap: 12px;
-    }
-    
-    .step-label {
-        font-size: 12px;
-    }
-    
-    .step-dot {
-        width: 28px;
-        height: 28px;
-    }
-    
-    .step-number {
-        font-size: 12px;
-    }
-    
-    .step-icon {
-        width: 40px;
-        height: 40px;
-    }
+.timeline-dot.active {
+  box-shadow: 0 0 24px 8px #25eba2cc, 0 2px 12px 0 #1e293b99;
+  border-color: #50c878;
+  background: linear-gradient(145deg, #25eba2 60%, #0F1B2D 100%);
+  color: #fff;
+  z-index: 10;
+}
+.timeline-dot:hover {
+  box-shadow: 0 0 32px 12px #25eba2cc, 0 2px 12px 0 #1e293b99;
+  transform: scale(1.15);
+  border-color: #50c878;
+  background: linear-gradient(145deg, #25eba2 60%, #0F1B2D 100%);
+  color: #fff;
+  z-index: 10;
 }
 
-/* Animation for progress bar */
-@keyframes progressGlow {
-    0%, 100% {
-        box-shadow: 0 0 12px rgba(37, 235, 162, 0.6);
-    }
-    50% {
-        box-shadow: 0 0 20px rgba(37, 235, 162, 0.8);
-    }
+.timeline-dot {
+  border: 4px solid #25eba2;
+  z-index: 2;
 }
 
-.timeline-progress.animate {
-    animation: progressGlow 2s ease-in-out infinite;
+/* --- Timeline Bar with Inner Progress Animation --- */
+.timeline-grid {
+  position: relative;
 }
 
-/* Hover effect for timeline bar */
-.timeline-bar:hover {
-    box-shadow: 
-        inset 0 1px 3px rgba(0, 0, 0, 0.3),
-        0 0 12px rgba(37, 235, 162, 0.2);
+/* --- FINAL TIMELINE PROGRESS BAR STYLES --- */
+.timeline-grid::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    width: 100%;
+    height: 8px;
+    background: #334155;
+    border-radius: 4px;
+    box-shadow: none;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .timeline-grid::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    height: 8px;
+    width: 0%;
+    background: linear-gradient(90deg, #25eba2 0%, #50c878 100%);
+    border-radius: 4px;
+    box-shadow: none;
+    transform: translateY(-50%);
+    z-index: 2;
+    transition: width 0.7s cubic-bezier(.4,1.7,.6,.97);
+    pointer-events: none;
+    opacity: 1;
+  }
+  .timeline-grid.progress-active::after {
+    width: var(--progress-width, 0%);
+  }
+
+/* --- Timeline Label & Icon Hover/Active Effects --- */
+.timeline-label.active,
+.timeline-label:hover {
+  background: linear-gradient(135deg, #25eba2 0%, #50c878 100%);
+  color: #fff;
+  box-shadow: 0 0 24px 8px #25eba2cc, 0 2px 12px 0 #1e293b99;
+  transform: scale(1.08) translateY(-4px);
+  transition: all 0.3s cubic-bezier(.4,1.7,.6,.97);
+  z-index: 10;
 }
+.timeline-icon.active,
+.timeline-icon:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: scale(1.12) rotateX(8deg) translateY(-6px);
+  transition: all 0.3s cubic-bezier(.4,1.7,.6,.97);
+  z-index: 10;
+}
+.timeline-icon.active img,
+.timeline-icon:hover img {
+  transform: scale(1.05);
+  transition: all 0.3s cubic-bezier(.4,1.7,.6,.97);
+}
+
+/* --- FORCE COMPLETELY TRANSPARENT ICON CONTAINERS --- */
+.timeline-icon,
+.timeline-icon:hover,
+.timeline-icon:active,
+.timeline-icon:focus,
+.timeline-icon.active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 
