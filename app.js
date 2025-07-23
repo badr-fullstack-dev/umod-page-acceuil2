@@ -1693,7 +1693,7 @@ if (contactForm) {
             field.style.boxShadow = '';
         }
     }
-    contactForm.addEventListener('submit', function(e) {
+    contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         let valid = true;
         errorMsg.style.display = 'none';
@@ -1728,13 +1728,50 @@ if (contactForm) {
             errorMsg.style.display = 'block';
             return;
         }
-        // If all valid
-        errorMsg.style.display = 'none';
-        successMsg.style.display = 'block';
-        contactForm.reset();
-        setTimeout(() => {
-            successMsg.style.display = 'none';
-        }, 4000);
+        // If all valid, submit to backend
+        const submitBtn = contactForm.querySelector('.contact-submit-btn');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Envoi en cours...';
+        submitBtn.disabled = true;
+        
+        const formData = {
+            civilite: civilite.value,
+            nom: nom.value.trim(),
+            prenom: prenom.value.trim(),
+            email: email.value.trim(),
+            telephone: telephone.value.trim(),
+            message: message.value.trim()
+        };
+        
+        try {
+            const response = await fetch('http://localhost:3001/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok && result.success) {
+                errorMsg.style.display = 'none';
+                successMsg.style.display = 'block';
+                contactForm.reset();
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            } else {
+                throw new Error(result.error || 'Erreur lors de l\'envoi');
+            }
+        } catch (error) {
+            console.error('Contact form submission error:', error);
+            errorMsg.textContent = error.message || 'Erreur lors de l\'envoi du message. Veuillez réessayer.';
+            errorMsg.style.display = 'block';
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
     });
     // Remove error highlight on input/change
     [civilite, nom, prenom, email, telephone, message].forEach(field => {
@@ -1809,80 +1846,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
-
-    // Mobile Navigation and Submenu Toggle
-    function setupMobileNavigation() {
-        const mobileToggle = document.querySelector('.header-mobile-toggle');
-        const headerNav = document.querySelector('.header-nav');
-        const navItems = document.querySelectorAll('.nav-item.has-submenu');
-        
-        // Mobile menu toggle
-        if (mobileToggle && headerNav) {
-            mobileToggle.addEventListener('click', function() {
-                this.classList.toggle('active');
-                headerNav.classList.toggle('active');
-                document.body.classList.toggle('modal-open');
-            });
-        }
-        
-        // Submenu toggle for mobile
-        navItems.forEach(item => {
-            const link = item.querySelector('.nav-link');
-            const submenu = item.querySelector('.submenu');
-            
-            if (link && submenu) {
-                link.addEventListener('click', function(e) {
-                    // Only handle submenu toggle on mobile
-                    if (window.innerWidth <= 768) {
-                        e.preventDefault();
-                        
-                        // Close other open submenus
-                        navItems.forEach(otherItem => {
-                            if (otherItem !== item) {
-                                otherItem.classList.remove('active');
-                            }
-                        });
-                        
-                        // Toggle current submenu
-                        item.classList.toggle('active');
-                    }
-                });
-            }
-        });
-        
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 768) {
-                if (!headerNav.contains(e.target) && !mobileToggle.contains(e.target)) {
-                    mobileToggle.classList.remove('active');
-                    headerNav.classList.remove('active');
-                    document.body.classList.remove('modal-open');
-                    
-                    // Close all submenus
-                    navItems.forEach(item => {
-                        item.classList.remove('active');
-                    });
-                }
-            }
-        });
-        
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            if (window.innerWidth > 768) {
-                mobileToggle.classList.remove('active');
-                headerNav.classList.remove('active');
-                document.body.classList.remove('modal-open');
-                
-                // Close all submenus on desktop
-                navItems.forEach(item => {
-                    item.classList.remove('active');
-                });
-            }
-        });
-    }
-
-    // Initialize mobile navigation
-    setupMobileNavigation();
 
 
 
