@@ -295,17 +295,7 @@ body {
   }
 }
 
-@media (max-width: 1200px) and (min-width: 901px) {
-  .submenu {
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    right: auto !important;
-  }
-  .submenu-content {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 2rem !important;
-  }
-}
+/* Removed duplicate media query - consolidated with the one below */
 
 /* Réalisations Page Styles */
 .page-header {
@@ -5882,6 +5872,24 @@ a:focus {
     left: 50% !important;
     transform: translateX(-50%) !important;
     right: auto !important;
+    max-width: 90vw !important; /* Ensure it doesn't exceed viewport width */
+    width: 90vw !important; /* Set explicit width */
+  }
+  
+  /* Ensure submenu content doesn't overflow */
+  .submenu-content {
+    grid-template-columns: 1fr 1fr !important; /* Two columns for better fit */
+    gap: 2rem !important;
+    padding: 1.5rem !important;
+  }
+  
+  /* Specific fix for Particulier submenu */
+  .particulier-submenu {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
+    max-width: 90vw !important;
+    width: 90vw !important;
   }
 }
 
