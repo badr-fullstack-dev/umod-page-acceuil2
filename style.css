@@ -5957,10 +5957,14 @@ a:focus {
     width: 100% !important;
     max-width: 400px !important;
     display: block !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
   }
   .modern-reviews-content {
     flex-direction: column !important;
     align-items: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 }
 
@@ -6086,6 +6090,16 @@ a:focus {
   .particulier-submenu::before,
   .particulier-submenu::after {
     display: none !important;
+  }
+}
+
+@media (min-width: 1201px) {
+  .modern-trustpilot-widget {
+    margin-left: clamp(24px, 4vw, 60px) !important;
+    margin-right: 0 !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10) !important;
+    background: rgba(255,255,255,0.10) !important;
   }
 }
 
