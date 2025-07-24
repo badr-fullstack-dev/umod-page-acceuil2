@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (index === 0) reviewCard.classList.add('featured');
       
       const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-      const photoUrl = review.photo_url ? `http://localhost:3001${review.photo_url}` : null;
+      const photoUrl = review.photo_url ? (review.photo_url.startsWith('http') ? review.photo_url : `http://localhost:3001${review.photo_url}`) : null;
       
       reviewCard.innerHTML = `
         ${index === 0 ? '<span class="review-badge">Avis vérifié</span>' : ''}

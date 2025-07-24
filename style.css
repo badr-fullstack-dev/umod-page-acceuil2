@@ -280,6 +280,36 @@ body {
     }
 }
 
+@media (max-width: 900px) {
+  .submenu {
+    min-width: unset !important;
+    width: 100vw !important;
+    left: 0 !important;
+    transform: none !important;
+    border-radius: 0 !important;
+    padding: 1.5rem 0.5rem !important;
+  }
+  .submenu-content {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .submenu {
+    min-width: unset !important;
+    width: 90vw !important;
+    left: 5vw !important;
+    transform: none !important;
+    border-radius: 12px !important;
+    padding: 2rem 1rem !important;
+  }
+  .submenu-content {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+}
+
 /* Réalisations Page Styles */
 .page-header {
     background: linear-gradient(135deg, #0a0f1a 0%, #1a2332 25%, #2d3748 50%, #4a5568 75%, #718096 100%);
@@ -775,7 +805,7 @@ body {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
     color: #fff;
     margin: 0;
-    margin-top: 115px !important;
+    margin-top: clamp(60px, 12vw, 115px) !important;
     padding-top: 140px;
     padding-bottom: 8rem !important;
     box-sizing: border-box;
@@ -5787,5 +5817,75 @@ a:focus {
 .btn-text a {
     text-decoration: none;
     color: #ffffff;
+}
+
+/* Responsive section spacing for main homepage sections */
+.hero-section,
+.faq-section,
+.video-section,
+.comparision-section,
+.modern-reviews-section,
+.company-logos-section,
+.process-timeline-section {
+    padding-top: clamp(40px, 8vw, 120px) !important;
+    padding-bottom: clamp(40px, 8vw, 120px) !important;
+}
+
+/* Remove/override any previous fixed paddings for these sections to avoid double spacing */
+.hero-section {
+    padding-top: clamp(40px, 8vw, 120px) !important;
+    padding-bottom: clamp(40px, 8vw, 120px) !important;
+}
+.faq-section {
+    padding: 0 4vw;
+}
+.video-section {
+    padding: 0 4vw;
+}
+.comparision-section {
+    padding: 0 4vw;
+}
+.modern-reviews-section {
+    padding: 0 4vw;
+}
+.company-logos-section {
+    padding: 0 4vw;
+}
+.process-timeline-section {
+    padding: 0 4vw;
+}
+
+@media (max-width: 768px) {
+  .timeline-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2rem !important;
+  }
+  .timeline-label,
+  .timeline-dot-group,
+  .timeline-icon {
+    width: 100% !important;
+    max-width: 300px;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+  .timeline-dot-group {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .timeline-dot {
+    margin: 0.5rem 0 !important;
+  }
+  .timeline-dot-group .timeline-connector {
+    width: 4px !important;
+    height: 40px !important;
+    margin: 0 auto !important;
+    background: linear-gradient(180deg, #50c878 0%, #379da9 100%);
+  }
+  /* Hide horizontal connectors/arrows if any */
+  .timeline-dot-group .timeline-connector.horizontal {
+    display: none !important;
+  }
 }
 
