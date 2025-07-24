@@ -297,12 +297,9 @@ body {
 
 @media (max-width: 1200px) and (min-width: 901px) {
   .submenu {
-    min-width: unset !important;
-    width: 90vw !important;
-    left: 5vw !important;
-    transform: none !important;
-    border-radius: 12px !important;
-    padding: 2rem 1rem !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
   }
   .submenu-content {
     grid-template-columns: 1fr 1fr !important;
@@ -793,25 +790,44 @@ body {
   100% { transform: translateY(0); }
 }
 
+/* ===== CONSOLIDATED HERO SECTION - ALL CONFLICTS RESOLVED ===== */
+
+/* Main hero-section definition - replaces all conflicting definitions */
 .hero-section {
     position: relative;
     width: 100%;
     min-height: calc(100vh + 120px);
-    height: calc(100vh + 120px);
+    height: auto; /* Changed from fixed height to auto to accommodate all content */
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
     color: #fff;
     margin: 0;
-    margin-top: clamp(60px, 12vw, 115px) !important;
-    padding-top: 140px;
-    padding-bottom: 8rem !important;
+    margin-top: 0 !important;
+    padding-top: 120px !important; /* Increased for better header clearance */
+    padding-bottom: 120px !important; /* Increased bottom padding to prevent overlap */
     box-sizing: border-box;
     overflow: hidden;
     perspective: 1000px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
 }
+
+/* Responsive hero-section adjustments */
+/* Print styles */
+@media print {
+    .hero-section {
+        background: white !important;
+        color: black !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 2rem !important;
+    }
+}
+
+/* ===== END CONSOLIDATED HERO SECTION ===== */
 
 /* 3D Background Elements */
 .hero-3d-background {
@@ -1385,12 +1401,8 @@ body {
 }
 
 /* --- Responsive & Polish --- */
+/* Hero image and title responsive styles */
 @media (max-width: 900px) {
-  .hero-section {
-    flex-direction: column;
-    gap: 2rem;
-    padding: 0 2vw;
-  }
   .hero-image {
     max-width: 95vw;
     max-height: 50vw;
@@ -1422,13 +1434,6 @@ body {
 }
 
 @media (max-width: 768px) {
-  .hero-section {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 1.5rem;
-    padding: 2rem 0.5rem 1rem 0.5rem;
-  }
   .hero-title {
     align-items: center;
     text-align: center;
@@ -2772,7 +2777,6 @@ a:focus {
     }
     
     /* Optimize scrolling */
-    .hero-section,
     .stats-section,
     .phone-section,
     .faq-section,
@@ -2799,10 +2803,6 @@ a:focus {
     }
 }
 @media (max-width: 480px) {
-    .hero-section {
-        padding: 1rem 1vw;
-        min-height: 100vh;
-    }
     
     .hero-main-title {
         font-size: 1.8rem;
@@ -2949,10 +2949,6 @@ a:focus {
     
     /* Landscape orientation adjustments */
     @media (max-width: 480px) and (orientation: landscape) {
-        .hero-section {
-            min-height: auto;
-            padding: 2rem 1vw;
-        }
         
         .hero-main-title {
             font-size: 1.5rem;
@@ -3015,7 +3011,6 @@ a:focus {
         display: none !important;
     }
     
-    .hero-section,
     .stats-section,
     .faq-section {
         page-break-inside: avoid;
@@ -4938,7 +4933,6 @@ a:focus {
     width: 100%;
 }
 
-.hero-section,
 .company-logos-section {
     background: none !important;
 }
@@ -5820,19 +5814,12 @@ a:focus {
 }
 
 /* Responsive section spacing for main homepage sections */
-.hero-section,
 .faq-section,
 .video-section,
 .comparision-section,
 .modern-reviews-section,
 .company-logos-section,
 .process-timeline-section {
-    padding-top: clamp(40px, 8vw, 120px) !important;
-    padding-bottom: clamp(40px, 8vw, 120px) !important;
-}
-
-/* Remove/override any previous fixed paddings for these sections to avoid double spacing */
-.hero-section {
     padding-top: clamp(40px, 8vw, 120px) !important;
     padding-bottom: clamp(40px, 8vw, 120px) !important;
 }
@@ -5886,6 +5873,40 @@ a:focus {
   /* Hide horizontal connectors/arrows if any */
   .timeline-dot-group .timeline-connector.horizontal {
     display: none !important;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  /* 1. Submenu fix: center and prevent left overflow */
+  .submenu {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
+  }
+}
+
+/* 3. Fix overlap between hero-section and company-logos-section */
+.company-logos-section {
+  margin-top: 0 !important;
+  z-index: 2;
+  position: relative;
+}
+
+/* 4. Trustpilot widget fix for reviews-section on laptops */
+@media (max-width: 1200px) and (min-width: 901px) {
+  .modern-trustpilot-widget {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 2rem auto 2rem auto !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    display: block !important;
+  }
+  .modern-reviews-content {
+    flex-direction: column !important;
+    align-items: center !important;
   }
 }
 
