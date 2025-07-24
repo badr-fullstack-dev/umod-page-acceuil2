@@ -5883,6 +5883,11 @@ a:focus {
     z-index: 10000 !important; /* Ensure it's above everything */
   }
   
+  /* Override hover state transform */
+  .nav-item.has-submenu:hover .submenu {
+    transform: none !important; /* Remove centering transform on hover */
+  }
+  
   /* Ensure submenu content doesn't overflow */
   .submenu-content {
     grid-template-columns: 1fr 1fr !important; /* Two columns for better fit */
@@ -5900,6 +5905,11 @@ a:focus {
     max-width: 90vw !important;
     width: 90vw !important;
     z-index: 10000 !important; /* Ensure it's above everything */
+  }
+  
+  /* Override hover state for Particulier submenu */
+  .nav-item.has-submenu:hover .particulier-submenu {
+    transform: none !important; /* Remove centering transform on hover */
   }
 }
 
