@@ -802,12 +802,12 @@ body {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    background: none !important;
     color: #fff;
     margin: 0;
     margin-top: 0 !important;
     padding-top: 120px !important; /* Increased for better header clearance */
-    padding-bottom: 120px !important; /* Increased bottom padding to prevent overlap */
+    padding-bottom: 60px !important; /* Reduced bottom padding to bring sections closer */
     box-sizing: border-box;
     overflow: hidden;
     perspective: 1000px;
@@ -1222,19 +1222,19 @@ body {
 
 .floating-card.card-1 {
     top: 10%;
-    right: -20%;
+    right: 5%;
     animation-delay: 0s;
 }
 
 .floating-card.card-2 {
     top: 40%;
-    left: -15%;
+    left: 5%;
     animation-delay: -2s;
 }
 
 .floating-card.card-3 {
     bottom: 20%;
-    right: -10%;
+    right: 5%;
     animation-delay: -4s;
 }
 
@@ -5820,7 +5820,7 @@ a:focus {
 .modern-reviews-section,
 .company-logos-section,
 .process-timeline-section {
-    padding-top: clamp(40px, 8vw, 120px) !important;
+    padding-top: clamp(10px, 2vw, 30px) !important; /* Further reduced top padding to bring sections much closer */
     padding-bottom: clamp(40px, 8vw, 120px) !important;
 }
 .faq-section {
@@ -5887,9 +5887,10 @@ a:focus {
 
 /* 3. Fix overlap between hero-section and company-logos-section */
 .company-logos-section {
-  margin-top: 0 !important;
-  z-index: 2;
-  position: relative;
+    margin-top: 0 !important;
+    padding-bottom: 20px !important; /* Further reduced bottom padding to bring reviews section much closer */
+    z-index: 2;
+    position: relative;
 }
 
 /* 4. Trustpilot widget fix for reviews-section on laptops */
