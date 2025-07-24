@@ -5911,6 +5911,31 @@ a:focus {
   .nav-item.has-submenu:hover .particulier-submenu {
     transform: none !important; /* Remove centering transform on hover */
   }
+  
+  /* Additional specific selector for maximum specificity */
+  .nav-item.has-submenu .particulier-submenu {
+    position: fixed !important;
+    top: 80px !important;
+    left: 0 !important;
+    transform: none !important;
+    right: auto !important;
+    max-width: 90vw !important;
+    width: 90vw !important;
+    z-index: 10000 !important;
+  }
+  
+  /* Override the main submenu definition completely for this screen size */
+  .nav-item.has-submenu .submenu {
+    position: fixed !important;
+    top: 80px !important;
+    left: 0 !important;
+    transform: none !important;
+    right: auto !important;
+    max-width: 90vw !important;
+    width: 90vw !important;
+    z-index: 10000 !important;
+    min-width: unset !important;
+  }
 }
 
 /* 3. Fix overlap between hero-section and company-logos-section */
@@ -5936,6 +5961,103 @@ a:focus {
   .modern-reviews-content {
     flex-direction: column !important;
     align-items: center !important;
+  }
+}
+
+/* ULTIMATE FIX FOR PARTICULIER SUBMENU ON LAPTOP SCREENS */
+@media (max-width: 1200px) and (min-width: 901px) {
+  .nav-item.has-submenu .particulier-submenu {
+    position: fixed !important;
+    top: 80px !important;
+    left: 0 !important;
+    transform: none !important;
+    right: auto !important;
+    max-width: 90vw !important;
+    width: 90vw !important;
+    z-index: 99999 !important;
+    min-width: unset !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .nav-item.has-submenu:hover .particulier-submenu {
+    transform: none !important;
+  }
+  
+  /* Adaptive submenu content layout */
+  .particulier-submenu .submenu-content {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 1.5rem !important;
+    padding: 1.5rem !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ADAPTIVE POSITIONING SYSTEM */
+@media (max-width: 1200px) and (min-width: 901px) {
+  /* Adaptive positioning based on viewport width */
+  .nav-item.has-submenu .particulier-submenu {
+    /* Base positioning */
+    position: fixed !important;
+    top: 80px !important;
+    z-index: 99999 !important;
+    transform: none !important;
+    transition: all 0.3s ease !important;
+    
+    /* Adaptive width and positioning */
+    width: clamp(500px, 85vw, 800px) !important;
+    max-width: 85vw !important;
+    min-width: 500px !important;
+  }
+  
+  /* Specific width breakpoints for better adaptation */
+  @media (max-width: 1100px) {
+    .nav-item.has-submenu .particulier-submenu {
+      width: clamp(450px, 80vw, 700px) !important;
+      max-width: 80vw !important;
+      min-width: 450px !important;
+    }
+  }
+  
+  @media (max-width: 1000px) {
+    .nav-item.has-submenu .particulier-submenu {
+      width: clamp(400px, 75vw, 600px) !important;
+      max-width: 75vw !important;
+      min-width: 400px !important;
+    }
+  }
+  
+  @media (max-width: 950px) {
+    .nav-item.has-submenu .particulier-submenu {
+      width: clamp(350px, 70vw, 550px) !important;
+      max-width: 70vw !important;
+      min-width: 350px !important;
+    }
+  }
+  
+  /* Smart positioning that adapts to available space */
+  .nav-item.has-submenu .particulier-submenu {
+    left: max(10px, min(calc(50vw - 300px), calc(100vw - 600px - 20px))) !important;
+    right: auto !important;
+  }
+  
+  /* Ensure content fits properly */
+  .particulier-submenu .submenu-content {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+    gap: 1rem !important;
+    padding: 1.2rem !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  
+  /* Responsive grid adjustments */
+  @media (max-width: 1000px) {
+    .particulier-submenu .submenu-content {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+      gap: 0.8rem !important;
+      padding: 1rem !important;
+    }
   }
 }
 
