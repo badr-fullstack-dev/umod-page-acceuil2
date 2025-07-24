@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('beforeunload', cleanupEventListeners);
     
 
+    
+
 
     // Header scroll effect
     window.addEventListener('scroll', () => {

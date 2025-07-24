@@ -5993,71 +5993,55 @@ a:focus {
   }
 }
 
-/* ADAPTIVE POSITIONING SYSTEM */
+/* FORCE FIX FOR PARTICULIER SUBMENU - ULTIMATE OVERRIDE */
 @media (max-width: 1200px) and (min-width: 901px) {
-  /* Adaptive positioning based on viewport width */
+  /* Remove all default positioning */
+  .nav-item.has-submenu {
+    position: static !important;
+  }
+  
+  /* Force the submenu to be visible and properly positioned */
   .nav-item.has-submenu .particulier-submenu {
-    /* Base positioning */
     position: fixed !important;
     top: 80px !important;
-    z-index: 99999 !important;
+    left: 0 !important;
+    right: auto !important;
     transform: none !important;
-    transition: all 0.3s ease !important;
-    
-    /* Adaptive width and positioning */
-    width: clamp(500px, 85vw, 800px) !important;
-    max-width: 85vw !important;
-    min-width: 500px !important;
+    width: 90vw !important;
+    max-width: 90vw !important;
+    min-width: unset !important;
+    z-index: 99999 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin: 0 !important;
+    padding: 2rem !important;
   }
   
-  /* Specific width breakpoints for better adaptation */
-  @media (max-width: 1100px) {
-    .nav-item.has-submenu .particulier-submenu {
-      width: clamp(450px, 80vw, 700px) !important;
-      max-width: 80vw !important;
-      min-width: 450px !important;
-    }
-  }
-  
-  @media (max-width: 1000px) {
-    .nav-item.has-submenu .particulier-submenu {
-      width: clamp(400px, 75vw, 600px) !important;
-      max-width: 75vw !important;
-      min-width: 400px !important;
-    }
-  }
-  
-  @media (max-width: 950px) {
-    .nav-item.has-submenu .particulier-submenu {
-      width: clamp(350px, 70vw, 550px) !important;
-      max-width: 70vw !important;
-      min-width: 350px !important;
-    }
-  }
-  
-  /* Smart positioning that adapts to available space */
-  .nav-item.has-submenu .particulier-submenu {
-    left: max(10px, min(calc(50vw - 300px), calc(100vw - 600px - 20px))) !important;
+  /* Override hover state completely */
+  .nav-item.has-submenu:hover .particulier-submenu {
+    transform: none !important;
+    left: 0 !important;
     right: auto !important;
   }
   
-  /* Ensure content fits properly */
+  /* Force the content to be visible */
   .particulier-submenu .submenu-content {
     display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
-    gap: 1rem !important;
-    padding: 1.2rem !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2rem !important;
+    padding: 0 !important;
     max-width: 100% !important;
-    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   
-  /* Responsive grid adjustments */
-  @media (max-width: 1000px) {
-    .particulier-submenu .submenu-content {
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
-      gap: 0.8rem !important;
-      padding: 1rem !important;
-    }
+  /* Remove any pseudo-elements that might interfere */
+  .particulier-submenu::before {
+    display: none !important;
+  }
+  
+  .particulier-submenu::after {
+    display: none !important;
   }
 }
 
