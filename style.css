@@ -3773,14 +3773,15 @@ a:focus {
 
 .modern-reviews-cards {
   display: flex;
-  gap: 2.5rem;
+  gap: 2rem;
   justify-content: center;
   align-items: stretch;
   margin-bottom: 2.5rem;
   width: 100%;
   max-width: 1200px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  flex-wrap: wrap;
 }
 
 .modern-review-card {
@@ -3790,9 +3791,9 @@ a:focus {
   backdrop-filter: blur(18px) saturate(1.2);
   border: 1.5px solid rgba(255,255,255,0.18);
   padding: 2.5rem 2rem 2rem 2rem;
-  min-width: 320px;
+  min-width: 280px;
   max-width: 350px;
-  flex: 0 0 320px;
+  flex: 1 1 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3800,9 +3801,9 @@ a:focus {
   position: relative;
   cursor: pointer;
   will-change: transform, box-shadow, opacity;
-  opacity: 0;
-  transform: translateX(100px) scale(0.9);
-  pointer-events: none;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: all;
 }
 
 .modern-review-card.visible {
@@ -3815,20 +3816,6 @@ a:focus {
   opacity: 0;
   transform: translateX(100px) scale(0.9);
   pointer-events: none;
-}
-
-
-
-.modern-review-card.hidden {
-  opacity: 0;
-  transform: translateX(100px) scale(0.9);
-  pointer-events: none;
-}
-
-.modern-review-card.visible {
-  opacity: 1;
-  transform: translateX(0) scale(1);
-  pointer-events: all;
 }
 
 /* Navigation Arrows */
@@ -4591,25 +4578,21 @@ a:focus {
   background: rgba(255,255,255,0.1);
   backdrop-filter: blur(20px);
   border-radius: 1.5rem;
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 1.5rem;
   border: 1px solid rgba(255,255,255,0.2);
   box-shadow: 0 8px 32px rgba(0,0,0,0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 2rem;
   width: 250px;
-  position: absolute;
-  left: -240px;
-  top: 50%;
-  transform: translateY(-50%);
   transition: all 0.3s cubic-bezier(.4,1.7,.6,.97);
 }
 
 .modern-trustpilot-widget:hover {
   background: rgba(255,255,255,0.15);
-  transform: translateY(-50%) scale(1.02);
+  transform: scale(1.02);
   box-shadow: 0 12px 40px rgba(0,0,0,0.15);
 }
 
@@ -6093,13 +6076,118 @@ a:focus {
   }
 }
 
-@media (min-width: 1201px) {
+
+
+/* Clean Modern Reviews Flex Layout */
+.modern-reviews-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.modern-reviews-flex > .modern-trustpilot-widget {
+  flex: 0 1 300px;
+  min-width: 250px;
+  max-width: 350px;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: auto !important;
+  margin: 0;
+}
+
+.modern-reviews-flex > .modern-reviews-cards {
+  flex: 1 1 400px;
+  min-width: 300px;
+  max-width: 1200px;
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1400px) {
+  .modern-reviews-flex {
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+  }
+  
+  .modern-reviews-flex > .modern-trustpilot-widget,
+  .modern-reviews-flex > .modern-reviews-cards {
+    max-width: none;
+    width: 100%;
+    min-width: 0;
+  }
+  
+  .modern-reviews-cards {
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 1000px;
+  }
+  
+  .modern-review-card {
+    flex: 0 0 auto;
+    width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modern-reviews-flex {
+    gap: 2rem;
+  }
+  
+  .modern-reviews-flex > .modern-trustpilot-widget {
+    min-width: 200px;
+  }
+  
+  .modern-reviews-flex > .modern-reviews-cards {
+    min-width: 250px;
+  }
+  
+  .modern-review-card {
+    min-width: 250px;
+    flex: 0 0 auto;
+    width: 280px;
+  }
+  
+  .modern-reviews-cards {
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-review-card {
+    min-width: 200px;
+    flex: 0 0 auto;
+    width: 250px;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+  }
+  
+  .modern-reviews-cards {
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 800px;
+  }
+  
   .modern-trustpilot-widget {
-    margin-left: clamp(24px, 4vw, 60px) !important;
-    margin-right: 0 !important;
-    border-radius: 1.5rem !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.10) !important;
-    background: rgba(255,255,255,0.10) !important;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
   }
 }
 
