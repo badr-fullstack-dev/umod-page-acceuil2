@@ -5867,13 +5867,20 @@ a:focus {
 }
 
 @media (max-width: 1200px) and (min-width: 901px) {
-  /* 1. Submenu fix: align left edge under menu item */
+  /* 1. Submenu fix: position relative to viewport instead of parent */
+  .nav-item.has-submenu {
+    position: static !important; /* Remove relative positioning */
+  }
+  
   .submenu {
-    left: 0 !important; /* Align left edge under menu item */
+    position: fixed !important; /* Position relative to viewport */
+    top: 80px !important; /* Position below header */
+    left: 0 !important; /* Start from left edge of viewport */
     transform: none !important; /* Remove centering transform */
     right: auto !important;
     max-width: 90vw !important; /* Ensure it doesn't exceed viewport width */
     width: 90vw !important; /* Set explicit width */
+    z-index: 10000 !important; /* Ensure it's above everything */
   }
   
   /* Ensure submenu content doesn't overflow */
@@ -5885,11 +5892,14 @@ a:focus {
   
   /* Specific fix for Particulier submenu */
   .particulier-submenu {
-    left: 0 !important; /* Align left edge under menu item */
+    position: fixed !important; /* Position relative to viewport */
+    top: 80px !important; /* Position below header */
+    left: 0 !important; /* Start from left edge of viewport */
     transform: none !important; /* Remove centering transform */
     right: auto !important;
     max-width: 90vw !important;
     width: 90vw !important;
+    z-index: 10000 !important; /* Ensure it's above everything */
   }
 }
 
