@@ -59,15 +59,219 @@ document.addEventListener('DOMContentLoaded', function() {
     mobileToggle.addEventListener('click', () => {
         mobileToggle.classList.toggle('active');
         navMenu.classList.toggle('active');
+        
+        // Create mobile navigation if it doesn't exist and we're on mobile
+        if (window.innerWidth <= 768 && !document.querySelector('.mobile-menu-container')) {
+            createMobileNavigation();
+        }
+        
+        // Toggle body scroll lock
+        if (navMenu.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none';
+        } else {
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+        }
     });
 
-    // Close mobile menu when clicking on a link
-    headerNavLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileToggle.classList.remove('active');
-            navMenu.classList.remove('active');
+    // Mobile nav close button (will be handled by setupMobileNavigationEvents)
+
+    // Mobile navigation functionality
+    function createMobileNavigation() {
+        if (window.innerWidth > 768) return;
+        
+        // Check if mobile navigation already exists
+        if (document.querySelector('.mobile-menu-container')) return;
+        
+        const headerNav = document.querySelector('.header-nav');
+        
+        // Create mobile menu container
+        const mobileMenuContainer = document.createElement('div');
+        mobileMenuContainer.className = 'mobile-menu-container';
+        
+        // Create mobile menu header
+        const mobileMenuHeader = document.createElement('div');
+        mobileMenuHeader.className = 'mobile-menu-header';
+        mobileMenuHeader.innerHTML = `
+            <div class="mobile-menu-title">La navigation</div>
+            <button class="mobile-menu-close" id="mobile-menu-close">×</button>
+        `;
+        
+        // Create mobile navigation menu
+        const mobileNavMenu = document.createElement('ul');
+        mobileNavMenu.className = 'mobile-nav-menu';
+        mobileNavMenu.innerHTML = `
+            <li class="mobile-nav-item">
+                <a href="#particulier" class="mobile-nav-link" data-submenu="particulier">
+                    Particulier <span class="mobile-nav-arrow">›</span>
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#professionnel" class="mobile-nav-link" data-submenu="professionnel">
+                    Professionnel <span class="mobile-nav-arrow">›</span>
+                </a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="realisations.html" class="mobile-nav-link">Nos réalisations</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="Calculateur_d'aides.html" class="mobile-nav-link">Calculer mes aides</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="nous-contactez.html" class="mobile-nav-link">Contactez-nous</a>
+            </li>
+        `;
+        
+        // Create submenu container
+        const mobileSubmenu = document.createElement('div');
+        mobileSubmenu.className = 'mobile-submenu';
+        mobileSubmenu.innerHTML = `
+            <div class="mobile-submenu-header">
+                <button class="mobile-submenu-back" id="mobile-submenu-back">← Retour</button>
+                <div class="mobile-submenu-title" id="mobile-submenu-title">Particulier</div>
+            </div>
+            <div class="mobile-submenu-content" id="mobile-submenu-content">
+                <!-- Submenu content will be populated dynamically -->
+            </div>
+        `;
+        
+        // Append elements to header nav
+        headerNav.appendChild(mobileMenuHeader);
+        headerNav.appendChild(mobileMenuContainer);
+        mobileMenuContainer.appendChild(mobileNavMenu);
+        mobileMenuContainer.appendChild(mobileSubmenu);
+        
+        // Add event listeners
+        setupMobileNavigationEvents();
+    }
+    
+    function setupMobileNavigationEvents() {
+        // Mobile menu close button
+        const closeButton = document.getElementById('mobile-menu-close');
+        if (closeButton) {
+            closeButton.addEventListener('click', closeMobileMenu);
+        }
+        
+        // Submenu back button
+        const backButton = document.getElementById('mobile-submenu-back');
+        if (backButton) {
+            backButton.addEventListener('click', showMainMenu);
+        }
+        
+        // Navigation links
+        const navLinks = document.querySelectorAll('.mobile-nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const submenuType = link.getAttribute('data-submenu');
+                if (submenuType) {
+                    e.preventDefault();
+                    showSubmenu(submenuType);
+                }
+            });
         });
-    });
+    }
+    
+    function showSubmenu(submenuType) {
+        const mobileNavMenu = document.querySelector('.mobile-nav-menu');
+        const mobileSubmenu = document.querySelector('.mobile-submenu');
+        const submenuTitle = document.getElementById('mobile-submenu-title');
+        const submenuContent = document.getElementById('mobile-submenu-content');
+        
+        if (mobileNavMenu && mobileSubmenu && submenuTitle && submenuContent) {
+            // Hide main menu, show submenu
+            mobileNavMenu.style.display = 'none';
+            mobileSubmenu.classList.add('active');
+            
+            // Update title
+            submenuTitle.textContent = submenuType === 'particulier' ? 'Particulier' : 'Professionnel';
+            
+            // Populate submenu content
+            if (submenuType === 'particulier') {
+                submenuContent.innerHTML = `
+                    <div class="mobile-submenu-column">
+                        <h3>Isolation</h3>
+                        <ul class="mobile-submenu-list">
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏠 Combles</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🧱 Sous-sol</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏚️ ITE</a></li>
+                        </ul>
+                    </div>
+                    <div class="mobile-submenu-column">
+                        <h3>Chauffage</h3>
+                        <ul class="mobile-submenu-list">
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🔥 Pompe à chaleur</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">♨️ Chaudière</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">❄️ Climatisation</a></li>
+                        </ul>
+                    </div>
+                    <div class="mobile-submenu-column">
+                        <h3>Eau Chaude</h3>
+                        <ul class="mobile-submenu-list">
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">💧 Ballon Thermodynamique</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🔋 Ballon électrique</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">☀️ Système solaire combiné</a></li>
+                        </ul>
+                    </div>
+                    <div class="mobile-submenu-column">
+                        <h3>Rénovation globale</h3>
+                        <ul class="mobile-submenu-list">
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🛠️ Rénovation d'ampleur</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏡 PAC + Ballon électrique</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏗️ PAC + SSC</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏘️ PAC + BTD</a></li>
+                        </ul>
+                    </div>
+                `;
+            } else if (submenuType === 'professionnel') {
+                submenuContent.innerHTML = `
+                    <div class="mobile-submenu-column">
+                        <h3>Résidentiel</h3>
+                        <ul class="mobile-submenu-list">
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏢 Syndic de copropriété</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">👥 Bailleur social</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏛️ Mairie</a></li>
+                        </ul>
+                    </div>
+                    <div class="mobile-submenu-column">
+                        <h3>Tertiaire</h3>
+                        <ul class="mobile-submenu-list">
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏭 Entrepots</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏬 Usines</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏢 Autres</a></li>
+                        </ul>
+                    </div>
+                    <div class="mobile-submenu-column">
+                        <h3>Optimisez vos coûts énergétiques</h3>
+                        <p>Vous souhaitez réduire vos factures d'énergie ? <br>Monsieur Conso, une entreprise de groupe UMOD vous accompagne dans votre démarche.</p>
+                        <a class="mobile-submenu-link" href="https://monsieur-conso.fr">⚡Cliquez ici</a>
+                    </div>
+                `;
+            }
+        }
+    }
+    
+    function showMainMenu() {
+        const mobileNavMenu = document.querySelector('.mobile-nav-menu');
+        const mobileSubmenu = document.querySelector('.mobile-submenu');
+        
+        if (mobileNavMenu && mobileSubmenu) {
+            mobileNavMenu.style.display = 'block';
+            mobileSubmenu.classList.remove('active');
+        }
+    }
+    
+    function closeMobileMenu() {
+        const navMenu = document.querySelector('.header-nav');
+        const mobileToggle = document.querySelector('.header-mobile-toggle');
+        
+        if (navMenu && mobileToggle) {
+            navMenu.classList.remove('active');
+            mobileToggle.classList.remove('active');
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+        }
+    }
 
     // Active link highlighting
     headerNavLinks.forEach(link => {

@@ -245,7 +245,15 @@ body {
         backdrop-filter: none;
         box-shadow: none;
         border: none;
-        padding: 1rem;
+        padding: 1.5rem 1rem;
+        max-height: none;
+        overflow: visible;
+        display: none;
+    }
+    
+    .submenu-content {
+        display: block;
+        padding: 0;
     }
     
     .professionnel-submenu {
@@ -258,25 +266,47 @@ body {
     
     .submenu-content {
         grid-template-columns: 1fr !important;
-        gap: 1rem;
+        gap: 1.5rem;
+        padding: 0;
     }
     
     .submenu-title {
         color: #50c878;
         border-bottom-color: rgba(80, 200, 120, 0.4);
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
     }
     
     .submenu-link {
         color: #ffffff;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
     }
     
     .submenu-link:hover {
         background: rgba(80, 200, 120, 0.15);
+        transform: translateX(5px);
     }
     
     .submenu-cta {
         background: rgba(80, 200, 120, 0.2);
         border: 1px solid rgba(80, 200, 120, 0.4);
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 8px;
+    }
+    
+    .submenu-list {
+        margin-bottom: 1.5rem;
+    }
+    
+    .submenu-list:last-child {
+        margin-bottom: 0;
     }
 }
 
@@ -714,45 +744,201 @@ body {
 }
 
 @media (max-width: 768px) {
-    .header-nav {
-        position: fixed;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(15, 23, 42, 0.98);
-        backdrop-filter: blur(20px);
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        transform: translateY(-100%);
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.4s cubic-bezier(.4,1.7,.6,.97);
+    /* Hide desktop navigation on mobile */
+    .header-nav > .nav-menu:first-child {
+        display: none;
     }
     
-    .header-nav.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-    }
-    
-    .nav-menu {
-        flex-direction: column;
-        padding: 2rem 0;
-        gap: 1rem;
-    }
-    
-    .nav-link {
-        width: 100%;
-        text-align: center;
-        padding: 1rem 2rem;
-        border-radius: 0;
-    }
-    
+    /* Show mobile toggle */
     .header-mobile-toggle {
         display: flex;
     }
     
-    .header-container {
-        padding: 1rem 2rem;
+    /* Mobile navigation styles */
+    .header-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(20px);
+        transform: translateX(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(.4,1.7,.6,.97);
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .header-nav.active {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Mobile menu container */
+    .mobile-menu-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 2rem;
+    }
+    
+    /* Mobile menu header */
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(15, 23, 42, 0.98);
+    }
+    
+    .mobile-menu-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+    }
+    
+    .mobile-menu-close {
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+    
+    /* Mobile navigation menu */
+    .mobile-nav-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .mobile-nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 2rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-nav-link:hover {
+        background: rgba(80, 200, 120, 0.1);
+        color: #50c878;
+    }
+    
+    .mobile-nav-arrow {
+        color: #50c878;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+    
+    /* Submenu styles */
+    .mobile-submenu {
+        display: none;
+        background: rgba(15, 23, 42, 0.98);
+    }
+    
+    .mobile-submenu.active {
+        display: block;
+    }
+    
+    .mobile-submenu-header {
+        display: flex;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(15, 23, 42, 0.98);
+    }
+    
+    .mobile-submenu-back {
+        background: none;
+        border: none;
+        color: #50c878;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        margin-right: 1rem;
+    }
+    
+    .mobile-submenu-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+    }
+    
+    .mobile-submenu-content {
+        padding: 2rem;
+    }
+    
+    .mobile-submenu-column {
+        margin-bottom: 2rem;
+    }
+    
+    .mobile-submenu-column h3 {
+        color: #50c878;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .mobile-submenu-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .mobile-submenu-item {
+        margin-bottom: 0.5rem;
+    }
+    
+    .mobile-submenu-link {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 0.5rem 0;
+        display: block;
+        transition: color 0.3s ease;
+    }
+    
+    .mobile-submenu-link:hover {
+        color: #50c878;
+    }
+    
+    /* Mobile submenu paragraph and button styling */
+    .mobile-submenu-column p {
+        color: #ffffff;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+    
+    .mobile-submenu-column .mobile-submenu-link {
+        color: #50c878;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.75rem 1.5rem;
+        background: rgba(80, 200, 120, 0.1);
+        border: 1px solid #50c878;
+        border-radius: 8px;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-submenu-column .mobile-submenu-link:hover {
+        background: rgba(80, 200, 120, 0.2);
+        color: #ffffff;
+        transform: translateY(-2px);
     }
 }
 
@@ -1201,46 +1387,59 @@ body {
     background: rgba(255,255,255,0.95);
     backdrop-filter: blur(10px);
     padding: 0.4rem 0.6rem;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
     display: flex;
     align-items: center;
     gap: 0.3rem;
     animation: floatCard 6s ease-in-out infinite;
     border: 1px solid rgba(255,255,255,0.2);
+    max-width: 120px;
+    z-index: 10;
 }
 
 .floating-card.card-1 {
-    top: 10%;
-    right: 5%;
+    top: 8%;
+    right: 3%;
     animation-delay: 0s;
+    --rotation: -1deg;
 }
 
 .floating-card.card-2 {
-    top: 40%;
-    left: 5%;
+    top: 50%;
+    left: 3%;
     animation-delay: -2s;
+    --rotation: 1deg;
 }
 
 .floating-card.card-3 {
-    bottom: 20%;
+    bottom: 15%;
     right: 5%;
     animation-delay: -4s;
+    --rotation: 1deg;
 }
 
 @keyframes floatCard {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(2deg); }
+    0%, 100% { 
+        transform: translateY(0px) rotate(var(--rotation, 0deg)); 
+    }
+    50% { 
+        transform: translateY(-12px) rotate(calc(var(--rotation, 0deg) + 1deg)); 
+    }
 }
 
 .card-icon {
     font-size: 0.6rem;
+    color: #50c878;
+    flex-shrink: 0;
 }
 
 .card-text {
-    font-size: 0.8rem;
+    font-size: 0.65rem;
     font-weight: 600;
     color: #333;
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
 /* Benefits Grid */
@@ -1285,7 +1484,25 @@ body {
     }
     
     .floating-card {
-        display: none;
+        display: none; /* Hide on mobile for cleaner look */
+    }
+    
+    .floating-card.card-1 {
+        top: 5%;
+        left: 2%;
+        transform: rotate(-1deg);
+    }
+    
+    .floating-card.card-2 {
+        top: 60%;
+        right: 2%;
+        transform: rotate(1deg);
+    }
+    
+    .floating-card.card-3 {
+        bottom: 8%;
+        left: 5%;
+        transform: rotate(1deg);
     }
     
     .video-section {
@@ -2738,84 +2955,710 @@ a:focus {
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
+/* --- Enhanced Responsive Design --- */
 
+/* Mobile-specific touch improvements */
 @media (max-width: 768px) {
+    /* Improved hero section mobile layout */
+    .hero-section {
+        padding: 2rem 1rem 4rem 1rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .hero-content {
+        flex-direction: column;
+        gap: 2.5rem;
+        text-align: center;
+        padding: 0 1rem;
+    }
+    
+    .hero-title {
+        order: 1;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .hero-visual {
+        order: 2;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+    
     .hero-main-title {
-        font-size: 2.2rem;
+        font-size: 2.4rem;
         line-height: 1.2;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+    
+    .title-line {
+        display: block;
+        margin-bottom: 0.5rem;
     }
     
     .hero-description {
-        font-size: 1rem;
-        line-height: 1.5;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, 0.9);
     }
     
     .hero-cta-group {
         flex-direction: column;
         align-items: center;
         gap: 1rem;
+        margin-top: 2rem;
     }
     
-    .hero-benefits {
+    .btn-hero-primary,
+    .btn-hero-secondary {
+        width: auto;
+        min-width: 200px;
+        max-width: 260px;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .btn-hero-primary {
+        background: linear-gradient(135deg, #50c878, #32a852);
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+    }
+    
+    .btn-hero-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Enhanced hero image for mobile */
+    .hero-image-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        position: relative;
+    }
+    
+    .hero-main-image {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Improved floating cards for mobile */
+    .floating-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    
+    /* Enhanced stats section for mobile */
+    .stats-cards {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+        margin-top: 3rem;
+    }
+    
+    .stat-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+    
+    .stat-card-text strong {
+        font-size: 2.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .stat-card-text p {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-top: 0.5rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Improved company logos section */
+    .company-logos-section {
+        padding: 3rem 1rem;
+    }
+    
+    .logos-section-title {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .logos-container {
+        overflow: hidden;
+        padding: 1rem 0;
+    }
+    
+    .logo-item {
+        padding: 1rem;
+        min-width: 120px;
+    }
+    
+    .company-logo {
+        max-width: 100px;
+        max-height: 60px;
+        filter: grayscale(100%) brightness(0.8);
+        transition: all 0.3s ease;
+    }
+    
+    .logo-item:hover .company-logo {
+        filter: grayscale(0%) brightness(1);
+        transform: scale(1.1);
+    }
+    
+    /* Enhanced modern reviews section */
+    .modern-reviews-section {
+        padding: 4rem 1rem;
+    }
+    
+    .modern-reviews-title {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    
+    .modern-reviews-subtitle {
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .modern-reviews-flex {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .modern-trustpilot-widget {
+        order: 2;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 2rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .modern-reviews-cards {
+        order: 1;
+        display: flex;
         gap: 1rem;
-        padding: 0 2vw;
+        overflow-x: auto;
+        padding: 1rem 0;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
     }
     
-    .floating-card {
-        display: none;
+    .modern-review-card {
+        flex: 0 0 280px;
+        scroll-snap-align: start;
+        padding: 1.5rem;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
     }
     
+    .modern-review-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+    
+    .modern-review-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+    
+    .modern-review-name {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .modern-review-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Enhanced navigation arrows */
+    .modern-reviews-navigation {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .modern-reviews-arrow {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .modern-reviews-arrow:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.1);
+    }
+    
+    /* Enhanced timeline section */
+    .process-timeline-section {
+        padding: 4rem 1rem;
+    }
+    
+    .timeline-title {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .timeline-subtitle {
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .timeline-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        align-items: center;
+    }
+    
+    .timeline-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-align: center;
+        order: 1;
+    }
+    
+    .timeline-dot-group {
+        order: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .timeline-dot {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: white;
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+    }
+    
+    .timeline-icon {
+        order: 3;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .timeline-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    
+    /* Enhanced video section */
     .video-section {
-        padding: 4rem 2vw;
+        padding: 4rem 1rem;
     }
     
     .video-title {
         font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 1rem;
     }
     
     .video-subtitle {
-        font-size: 1rem;
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 3rem;
     }
     
     .video-player-container {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
         gap: 2rem;
     }
     
     .video-container-inner {
         height: 250px;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .play-button svg {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .video-info {
+        text-align: center;
+    }
+    
+    .video-features {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .video-watch-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 16px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+    }
+    
+    /* Enhanced comparison section */
+    .comparision-section {
+        padding: 4rem 1rem;
+    }
+    
+    .comparison-header h2 {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .comparison-subtitle {
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 3rem;
     }
     
     .comparison-cards {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
         gap: 2rem;
     }
     
-    .stats-cards {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
+    .comparison-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
     }
     
-    .stat-card {
-        padding: 1.5rem;
+    .comparison-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
     }
     
-    .modern-review-card {
+    .card-header h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .service-item {
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .savings-highlight {
         padding: 1.5rem;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(80, 200, 120, 0.2), rgba(50, 168, 82, 0.2));
+        border: 1px solid rgba(80, 200, 120, 0.3);
+        margin: 1.5rem 0;
+        text-align: center;
+    }
+    
+    .savings-amount {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #50c878;
+    }
+    
+    .card-cta {
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+        margin-top: 1.5rem;
+    }
+    
+    /* Enhanced FAQ section */
+    .faq-section {
+        padding: 4rem 1rem;
+    }
+    
+    .faq-section h1 {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .faq-question {
+        margin-bottom: 1rem;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        overflow: hidden;
     }
     
     .faq-question-header {
         padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
     }
     
     .faq-title {
         font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.4;
     }
     
+    .faq-toggle-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: 700;
+        transition: all 0.3s ease;
+    }
+    
+    .faq-answer-wrapper {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+    
+    .faq-answer {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .faq-btn {
+        text-align: center;
+        margin-top: 3rem;
+    }
+    
+    .faq-btn-cta {
+        padding: 16px 32px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+    }
+    
+    /* Enhanced footer */
     .footer-content {
+        display: flex;
         flex-direction: column;
         gap: 2rem;
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+    
+    .footer-logo img {
+        max-width: 150px;
+        margin: 0 auto;
+    }
+    
+    .contact-info {
+        text-align: center;
+    }
+    
+    .contact-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-email,
+    .question-text {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .footer-contact-btn {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+    }
+    
+    /* Enhanced review modal */
+    .review-modal-content {
+        width: 95vw;
+        max-width: 400px;
+        padding: 2rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+    }
+    
+    .review-modal-content h2 {
+        font-size: 1.8rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .review-form input,
+    .review-form textarea {
+        padding: 16px;
+        border-radius: 12px;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.8);
+    }
+    
+    .review-stars {
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+    
+    .review-stars .star {
+        font-size: 2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .review-form .btn-3d {
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #50c878, #32a852);
+        box-shadow: 0 8px 32px rgba(80, 200, 120, 0.3);
+    }
+    
+    /* Disable hover effects on touch devices */
+    .btn-hero-primary:hover,
+    .btn-hero-secondary:hover,
+    .phone-text-btn:hover,
+    .faq-toggle-btn:hover,
+    .modern-leave-review-btn:hover,
+    .card-cta:hover,
+    .video-watch-btn:hover {
+        transform: none;
+    }
+    
+    /* Optimize scrolling */
+    .stats-section,
+    .phone-section,
+    .faq-section,
+    .video-section,
+    .comparision-section,
+    .modern-reviews-section {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    
+    /* Reduce animations for better performance */
+    .floating-shapes,
+    .particle-system {
+        animation-duration: 30s;
+    }
+    
+    /* Optimize backdrop filters */
+    .stat-card,
+    .comparison-card,
+    .modern-review-card,
+    .faq-question {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
     }
 }
 @media (max-width: 480px) {
@@ -2854,13 +3697,59 @@ a:focus {
     
     .btn-hero-primary,
     .btn-hero-secondary {
-        width: 100%;
-        max-width: 260px;
-        padding: 14px 20px;
-        font-size: 0.95rem;
+        width: auto;
+        min-width: 180px;
+        max-width: 240px;
+        padding: 10px 16px;
+        font-size: 0.9rem;
         font-weight: 600;
         border-radius: 14px;
-        min-height: 48px;
+        min-height: 44px;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Mobile navigation improvements for small screens */
+    .header-nav {
+        height: 100vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .nav-menu {
+        padding: 1.5rem 0;
+        gap: 0.75rem;
+    }
+    
+    .nav-link {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .submenu {
+        padding: 1rem 0.75rem;
+    }
+    
+    .submenu-content {
+        gap: 1.25rem;
+    }
+    
+    .submenu-title {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .submenu-link {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.9rem;
+        gap: 0.5rem;
+    }
+    
+    .submenu-cta {
+        padding: 0.875rem;
+        font-size: 0.9rem;
     }
     
     /* Optimized hero image for small screens */
@@ -2875,25 +3764,7 @@ a:focus {
     }
     
     /* Compact floating cards */
-    .floating-card {
-        padding: 0.6rem 0.8rem;
-        font-size: 0.75rem;
-        max-width: 120px;
-    }
-    
-    .floating-card.card-1 {
-        top: -15px;
-        left: -8px;
-    }
-    
-    .floating-card.card-2 {
-        bottom: -10px;
-        right: -3px;
-    }
-    
-    .floating-card.card-3 {
-        right: -15px;
-    }
+
     
     /* Enhanced stats section for small screens */
     .stats-cards {
@@ -3263,9 +4134,17 @@ a:focus {
         
         .btn-hero-primary,
         .btn-hero-secondary {
-            padding: 12px 18px;
-            font-size: 0.9rem;
-            max-width: 200px;
+            width: auto;
+            min-width: 140px;
+            max-width: 180px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-radius: 10px;
+            min-height: 36px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .hero-image-container {
@@ -3327,10 +4206,17 @@ a:focus {
         
         .btn-hero-primary,
         .btn-hero-secondary {
-            padding: 12px 16px;
-            font-size: 0.9rem;
-            max-width: 240px;
+            width: auto;
+            min-width: 160px;
+            max-width: 220px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
             border-radius: 12px;
+            min-height: 40px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .hero-image-container {
@@ -3338,9 +4224,9 @@ a:focus {
         }
         
         .floating-card {
-            padding: 0.5rem 0.6rem;
-            font-size: 0.7rem;
-            max-width: 100px;
+            padding: 0.4rem 0.5rem;
+            font-size: 0.65rem;
+            max-width: 80px;
         }
         
         .stats-cards {
@@ -4237,14 +5123,15 @@ a:focus {
 
 .modern-reviews-cards {
   display: flex;
-  gap: 2.5rem;
+  gap: 2rem;
   justify-content: center;
   align-items: stretch;
   margin-bottom: 2.5rem;
   width: 100%;
   max-width: 1200px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  flex-wrap: wrap;
 }
 
 .modern-review-card {
@@ -4254,9 +5141,9 @@ a:focus {
   backdrop-filter: blur(18px) saturate(1.2);
   border: 1.5px solid rgba(255,255,255,0.18);
   padding: 2.5rem 2rem 2rem 2rem;
-  min-width: 320px;
+  min-width: 280px;
   max-width: 350px;
-  flex: 0 0 320px;
+  flex: 1 1 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4264,9 +5151,9 @@ a:focus {
   position: relative;
   cursor: pointer;
   will-change: transform, box-shadow, opacity;
-  opacity: 0;
-  transform: translateX(100px) scale(0.9);
-  pointer-events: none;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: all;
 }
 
 .modern-review-card.visible {
@@ -4279,20 +5166,6 @@ a:focus {
   opacity: 0;
   transform: translateX(100px) scale(0.9);
   pointer-events: none;
-}
-
-
-
-.modern-review-card.hidden {
-  opacity: 0;
-  transform: translateX(100px) scale(0.9);
-  pointer-events: none;
-}
-
-.modern-review-card.visible {
-  opacity: 1;
-  transform: translateX(0) scale(1);
-  pointer-events: all;
 }
 
 /* Navigation Arrows */
@@ -4928,6 +5801,7 @@ a:focus {
 @media (max-width: 1100px) {
   .modern-reviews-cards {
     gap: 1.2rem;
+    order: 1;
   }
   .modern-review-card {
     min-width: 240px;
@@ -4943,8 +5817,29 @@ a:focus {
   .modern-trustpilot-widget {
     gap: 1.2rem;
     padding: 1.5rem 1.2rem;
-    left: -220px;
-    width: 220px;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 auto !important;
+    order: 2;
+  }
+  
+  .modern-reviews-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  
+  .modern-reviews-navigation {
+    order: 3;
+  }
+  
+  .modern-reviews-footer {
+    order: 4;
   }
 }
 @media (max-width: 900px) {
@@ -4954,34 +5849,29 @@ a:focus {
   .modern-reviews-title {
     font-size: 2.2rem;
   }
+  
+  .modern-reviews-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  
   .modern-reviews-cards {
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
+    order: 1;
+    width: 100%;
+    max-width: 400px;
   }
+  
   .modern-review-card {
     min-width: 0;
     width: 100%;
     max-width: 400px;
   }
-  .modern-reviews-navigation {
-    position: relative;
-    margin-top: 2rem;
-  }
-  .modern-reviews-arrow-left {
-    position: relative;
-    left: 0;
-    transform: none;
-  }
-  .modern-reviews-arrow-right {
-    position: relative;
-    right: 0;
-    transform: none;
-  }
-  .modern-reviews-arrow {
-    width: 50px;
-    height: 50px;
-  }
+  
   .modern-trustpilot-widget {
     flex-direction: column;
     gap: 1rem;
@@ -4991,8 +5881,37 @@ a:focus {
     top: 0;
     transform: none;
     width: 100%;
-    max-width: 400px;
-    margin: 2rem auto 0;
+    max-width: 350px;
+    margin: 0 auto;
+    order: 2;
+  }
+  
+  .modern-reviews-navigation {
+    position: relative;
+    margin-top: 2rem;
+    order: 3;
+  }
+  
+  .modern-reviews-arrow-left {
+    position: relative;
+    left: 0;
+    transform: none;
+  }
+  
+  .modern-reviews-arrow-right {
+    position: relative;
+    right: 0;
+    transform: none;
+  }
+  
+  .modern-reviews-arrow {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .modern-reviews-footer {
+    order: 4;
+    margin-top: 2rem;
   }
 }
 @media (max-width: 600px) {
@@ -5055,25 +5974,21 @@ a:focus {
   background: rgba(255,255,255,0.1);
   backdrop-filter: blur(20px);
   border-radius: 1.5rem;
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 1.5rem;
   border: 1px solid rgba(255,255,255,0.2);
   box-shadow: 0 8px 32px rgba(0,0,0,0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 2rem;
   width: 250px;
-  position: absolute;
-  left: -240px;
-  top: 50%;
-  transform: translateY(-50%);
   transition: all 0.3s cubic-bezier(.4,1.7,.6,.97);
 }
 
 .modern-trustpilot-widget:hover {
   background: rgba(255,255,255,0.15);
-  transform: translateY(-50%) scale(1.02);
+  transform: scale(1.02);
   box-shadow: 0 12px 40px rgba(0,0,0,0.15);
 }
 
@@ -6423,12 +7338,43 @@ a:focus {
     display: block !important;
     overflow-x: auto !important;
     box-sizing: border-box !important;
+    padding: 2rem 1.5rem !important;
   }
+  
   .modern-reviews-content {
     flex-direction: column !important;
     align-items: center !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
+    gap: 2rem !important;
+  }
+  
+  .modern-reviews-cards {
+    width: 100% !important;
+    max-width: 900px !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+    order: 1 !important;
+  }
+  
+  .modern-review-card {
+    flex: 0 0 auto !important;
+    width: 280px !important;
+    min-width: 250px !important;
+  }
+  
+  .modern-trustpilot-widget {
+    order: 2 !important;
+  }
+  
+  .modern-reviews-navigation {
+    order: 3 !important;
+    margin-top: 1rem !important;
+  }
+  
+  .modern-reviews-footer {
+    order: 4 !important;
+    margin-top: 2rem !important;
   }
 }
 
@@ -6557,13 +7503,153 @@ a:focus {
   }
 }
 
-@media (min-width: 1201px) {
+
+
+/* Clean Modern Reviews Flex Layout */
+.modern-reviews-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.modern-reviews-flex > .modern-trustpilot-widget {
+  flex: 0 1 300px;
+  min-width: 250px;
+  max-width: 350px;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: auto !important;
+  margin: 0;
+}
+
+.modern-reviews-flex > .modern-reviews-cards {
+  flex: 1 1 400px;
+  min-width: 300px;
+  max-width: 1200px;
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+/* Responsive breakpoints for laptop screens */
+@media (max-width: 1400px) {
+  .modern-reviews-flex {
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+  }
+  
+  .modern-reviews-flex > .modern-trustpilot-widget,
+  .modern-reviews-flex > .modern-reviews-cards {
+    max-width: none;
+    width: 100%;
+    min-width: 0;
+  }
+  
+  .modern-reviews-cards {
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 1000px;
+  }
+  
+  .modern-review-card {
+    flex: 0 0 auto;
+    width: 320px;
+  }
+}
+
+/* Enhanced laptop screen optimization - Trustpilot widget moves under cards */
+@media (max-width: 1200px) {
+  .modern-reviews-section .modern-reviews-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+  
+  .modern-reviews-cards {
+    order: 1;
+    width: 100%;
+    max-width: 1000px;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
   .modern-trustpilot-widget {
-    margin-left: clamp(24px, 4vw, 60px) !important;
-    margin-right: 0 !important;
-    border-radius: 1.5rem !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.10) !important;
-    background: rgba(255,255,255,0.10) !important;
+    order: 2;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .modern-reviews-navigation {
+    order: 3;
+    margin-top: 1rem;
+  }
+  
+  .modern-reviews-footer {
+    order: 4;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .modern-reviews-flex {
+    gap: 2rem;
+  }
+  
+  .modern-reviews-flex > .modern-trustpilot-widget {
+    min-width: 200px;
+  }
+  
+  .modern-reviews-flex > .modern-reviews-cards {
+    min-width: 250px;
+  }
+  
+  .modern-review-card {
+    min-width: 250px;
+    flex: 0 0 auto;
+    width: 280px;
+  }
+  
+  .modern-reviews-cards {
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-review-card {
+    min-width: 200px;
+    flex: 0 0 auto;
+    width: 250px;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+  }
+  
+  .modern-reviews-cards {
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 800px;
+  }
+  
+  .modern-trustpilot-widget {
+    padding: 2rem 1rem;
+    gap: 1.5rem;
   }
 }
 
