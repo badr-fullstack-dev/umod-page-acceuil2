@@ -1724,6 +1724,12 @@ function createMobileTimeline() {
         return;
     }
     
+    // Only create mobile timeline on the homepage (index.html)
+    if (window.location.pathname !== '/' && !window.location.pathname.includes('index.html')) {
+        console.log('Not on homepage, skipping mobile timeline creation');
+        return;
+    }
+    
     // Check if mobile timeline already exists
     if (document.querySelector('.mobile-timeline-section')) {
         console.log('Mobile timeline already exists, skipping');
