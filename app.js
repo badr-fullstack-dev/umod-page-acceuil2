@@ -171,6 +171,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
         });
+        
+        // Mobile submenu links with Netlify navigation fix
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('mobile-submenu-link')) {
+                const href = e.target.getAttribute('href');
+                
+                // Handle .html links - let them navigate properly
+                if (href && (href.includes('.html') || href.startsWith('http'))) {
+                    // For .html links, ensure they navigate properly on Netlify
+                    if (href.includes('.html')) {
+                        e.preventDefault();
+                        window.location.href = href;
+                        return;
+                    }
+                    // For external links, let them work normally
+                    return;
+                }
+            }
+        });
     }
     
     function showSubmenu(submenuType) {
@@ -193,15 +212,15 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="mobile-submenu-column">
                         <h3>Isolation</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏠 Combles</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🧱 Sous-sol</a></li>
+                            <li class="mobile-submenu-item"><a href="combles.html" class="mobile-submenu-link">🏠 Combles</a></li>
+                            <li class="mobile-submenu-item"><a href="sous-sol.html" class="mobile-submenu-link">🧱 Sous-sol</a></li>
                             <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏚️ ITE</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Chauffage</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🔥 Pompe à chaleur</a></li>
+                            <li class="mobile-submenu-item"><a href="pompe-a-chaleur.html" class="mobile-submenu-link">🔥 Pompe à chaleur</a></li>
                             <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">♨️ Chaudière</a></li>
                             <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">❄️ Climatisation</a></li>
                         </ul>
