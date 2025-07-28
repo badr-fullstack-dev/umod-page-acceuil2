@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
     enhanceComparisonAnimations();
     setupVideoPlayer();
     setupTimelineInteractions();
+    createMobileTimeline();
     setupProjectGalleryAnimations();
 
     
@@ -1624,6 +1625,12 @@ function enhanceComparisonAnimations() {
   }
 
 function setupTimelineInteractions() {
+    // Disable timeline interactions on mobile
+    if (window.innerWidth <= 768) {
+        console.log('Timeline interactions disabled on mobile');
+        return;
+    }
+    
     const timelineSteps = document.querySelectorAll('.timeline-step');
     const timelineProgress = document.querySelector('.timeline-progress');
     
@@ -1704,6 +1711,275 @@ function setupTimelineInteractions() {
     });
     
     console.log('Timeline interactions setup complete');
+}
+
+// Mobile Timeline Generation
+function createMobileTimeline() {
+    console.log('createMobileTimeline called');
+    console.log('Window width:', window.innerWidth);
+    
+    // Only create mobile timeline on mobile devices
+    if (window.innerWidth > 768) {
+        console.log('Not mobile device, skipping mobile timeline creation');
+        return;
+    }
+    
+    // Check if mobile timeline already exists
+    if (document.querySelector('.mobile-timeline-section')) {
+        console.log('Mobile timeline already exists, skipping');
+        return;
+    }
+    
+    console.log('Creating mobile timeline...');
+    
+    // Timeline data
+    const timelineData = [
+        {
+            title: "Visite Technique du site",
+            description: "Évaluation complète de votre installation actuelle",
+            icon: "3d-icon/Step 1.png",
+            iconAlt: "Visite Technique",
+            iconTitle: "Visite"
+        },
+        {
+            title: "Audit énergétique",
+            description: "Analyse détaillée de vos consommations",
+            icon: "3d-icon/Step 2.png",
+            iconAlt: "Audit énergétique",
+            iconTitle: "Audit"
+        },
+        {
+            title: "Propositions des scénarios",
+            description: "Solutions personnalisées pour vos besoins",
+            icon: "3d-icon/Step 3.png",
+            iconAlt: "Propositions des scénarios",
+            iconTitle: "Solutions"
+        },
+        {
+            title: "Mise en place du chantier",
+            description: "Organisation et planification des travaux",
+            icon: "3d-icon/Step 4.png",
+            iconAlt: "Mise en place du chantier",
+            iconTitle: "Chantier"
+        },
+        {
+            title: "Réalisation des travaux",
+            description: "Exécution professionnelle de votre projet",
+            icon: "3d-icon/Step 5.png",
+            iconAlt: "Réalisation des travaux",
+            iconTitle: "Réalisation"
+        }
+    ];
+    
+    // Create mobile timeline section
+    const mobileTimelineSection = document.createElement('section');
+    mobileTimelineSection.className = 'mobile-timeline-section';
+    
+    // Create header
+    const header = document.createElement('div');
+    header.className = 'mobile-timeline-header';
+    
+    const title = document.createElement('h2');
+    title.className = 'mobile-timeline-title';
+    title.textContent = 'Comment se déroule un projet de rénovation ?';
+    
+    const subtitle = document.createElement('div');
+    subtitle.className = 'mobile-timeline-subtitle';
+    subtitle.textContent = 'Un processus simple et efficace en 5 étapes';
+    
+    header.appendChild(title);
+    header.appendChild(subtitle);
+    
+    // Create timeline grid
+    const timelineGrid = document.createElement('div');
+    timelineGrid.className = 'mobile-timeline-grid';
+    
+    // Create timeline steps
+    timelineData.forEach((step, index) => {
+        const timelineStep = document.createElement('div');
+        timelineStep.className = 'mobile-timeline-step';
+        timelineStep.dataset.step = index + 1;
+        
+        // Create label
+        const label = document.createElement('div');
+        label.className = 'mobile-timeline-label';
+        
+        const labelTitle = document.createElement('h3');
+        labelTitle.textContent = step.title;
+        
+        const labelDescription = document.createElement('p');
+        labelDescription.textContent = step.description;
+        
+        label.appendChild(labelTitle);
+        label.appendChild(labelDescription);
+        
+        // Create dot
+        const dot = document.createElement('div');
+        dot.className = 'mobile-timeline-dot';
+        
+        const stepNumber = document.createElement('span');
+        stepNumber.className = 'mobile-timeline-step-number';
+        stepNumber.textContent = index + 1;
+        
+        dot.appendChild(stepNumber);
+        
+        // Create icon
+        const icon = document.createElement('div');
+        icon.className = 'mobile-timeline-icon';
+        
+        const iconImg = document.createElement('img');
+        iconImg.src = step.icon;
+        iconImg.alt = step.iconAlt;
+        
+        const iconTitle = document.createElement('h4');
+        iconTitle.textContent = step.iconTitle;
+        
+        icon.appendChild(iconImg);
+        icon.appendChild(iconTitle);
+        
+        // Assemble step
+        timelineStep.appendChild(label);
+        timelineStep.appendChild(dot);
+        timelineStep.appendChild(icon);
+        
+
+        
+        // Add hover effects to individual elements (label, dot, icon)
+        const labelElement = timelineStep.querySelector('.mobile-timeline-label');
+        const dotElement = timelineStep.querySelector('.mobile-timeline-dot');
+        const iconElement = timelineStep.querySelector('.mobile-timeline-icon');
+        
+        // Function to activate hover effects for this step
+        const activateHoverEffects = () => {
+            const stepNumber = index + 1;
+            const totalSteps = timelineData.length;
+            
+            // Update progress bar on hover
+            const timelineGrid = document.querySelector('.mobile-timeline-grid');
+            if (timelineGrid) {
+                const progressPercentage = (stepNumber / totalSteps) * 100;
+                timelineGrid.style.setProperty('--progress-height', `${progressPercentage}%`);
+                timelineGrid.classList.add('progress-active');
+            }
+            
+            // Add active class to current and previous steps
+            document.querySelectorAll('.mobile-timeline-step').forEach((s, i) => {
+                if (i < stepNumber) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+        };
+        
+        // Function to deactivate hover effects
+        const deactivateHoverEffects = () => {
+            // Remove progress and active states
+            const timelineGrid = document.querySelector('.mobile-timeline-grid');
+            if (timelineGrid) {
+                timelineGrid.classList.remove('progress-active');
+            }
+            
+            document.querySelectorAll('.mobile-timeline-step').forEach(s => {
+                s.classList.remove('active');
+            });
+        };
+        
+        // Function to handle click events (persistent activation)
+        const handleClick = () => {
+            console.log(`Step ${index + 1} clicked!`);
+            const stepNumber = index + 1;
+            const totalSteps = timelineData.length;
+            
+            // Update progress bar
+            const timelineGrid = document.querySelector('.mobile-timeline-grid');
+            if (timelineGrid) {
+                const progressPercentage = (stepNumber / totalSteps) * 100;
+                timelineGrid.style.setProperty('--progress-height', `${progressPercentage}%`);
+                timelineGrid.classList.add('progress-active');
+                console.log(`Progress bar updated to ${progressPercentage}%`);
+            }
+            
+            // Add active class to current and previous steps
+            document.querySelectorAll('.mobile-timeline-step').forEach((s, i) => {
+                if (i < stepNumber) {
+                    s.classList.add('active');
+                    
+                    // Add active class to individual elements
+                    const label = s.querySelector('.mobile-timeline-label');
+                    const dot = s.querySelector('.mobile-timeline-dot');
+                    const icon = s.querySelector('.mobile-timeline-icon');
+                    
+                    if (label) label.classList.add('active');
+                    if (dot) dot.classList.add('active');
+                    if (icon) icon.classList.add('active');
+                    
+                    console.log(`Step ${i + 1} activated`);
+                    
+                    // Debug: Check if the active class was actually added
+                    setTimeout(() => {
+                        const hasActiveClass = s.classList.contains('active');
+                        console.log(`Step ${i + 1} has active class: ${hasActiveClass}`);
+                        
+                        if (label) console.log(`Step ${i + 1} label has active class: ${label.classList.contains('active')}`);
+                        if (dot) console.log(`Step ${i + 1} dot has active class: ${dot.classList.contains('active')}`);
+                        if (icon) console.log(`Step ${i + 1} icon has active class: ${icon.classList.contains('active')}`);
+                    }, 100);
+                } else {
+                    s.classList.remove('active');
+                    
+                    // Remove active class from individual elements
+                    const label = s.querySelector('.mobile-timeline-label');
+                    const dot = s.querySelector('.mobile-timeline-dot');
+                    const icon = s.querySelector('.mobile-timeline-icon');
+                    
+                    if (label) label.classList.remove('active');
+                    if (dot) dot.classList.remove('active');
+                    if (icon) icon.classList.remove('active');
+                }
+            });
+            
+            // Remove active state after 3 seconds
+            setTimeout(() => {
+                const timelineGrid = document.querySelector('.mobile-timeline-grid');
+                if (timelineGrid) {
+                    timelineGrid.classList.remove('progress-active');
+                }
+                
+                document.querySelectorAll('.mobile-timeline-step').forEach(s => {
+                    s.classList.remove('active');
+                });
+                console.log('Active states removed after 3 seconds');
+            }, 3000);
+        };
+        
+        [labelElement, dotElement, iconElement].forEach(element => {
+            if (element) {
+                element.addEventListener('mouseenter', activateHoverEffects);
+                element.addEventListener('mouseleave', deactivateHoverEffects);
+                element.addEventListener('click', handleClick);
+                console.log(`Click event added to ${element.className} for step ${index + 1}`);
+            }
+        });
+        
+        timelineGrid.appendChild(timelineStep);
+    });
+    
+    // Assemble section
+    mobileTimelineSection.appendChild(header);
+    mobileTimelineSection.appendChild(timelineGrid);
+    
+    // Insert after the original timeline section
+    const originalTimelineSection = document.querySelector('.process-timeline-section');
+    if (originalTimelineSection) {
+        originalTimelineSection.parentNode.insertBefore(mobileTimelineSection, originalTimelineSection.nextSibling);
+    } else {
+        // If no original timeline found, insert at the end of the body
+        document.body.appendChild(mobileTimelineSection);
+    }
+    
+    console.log('✅ Mobile timeline created successfully');
+    console.log('Mobile timeline elements found:', document.querySelectorAll('.mobile-timeline-step').length);
 }
 
 function setupProjectGalleryAnimations() {
