@@ -212,34 +212,33 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="mobile-submenu-column">
                         <h3>Isolation</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="combles.html" class="mobile-submenu-link">🏠 Combles</a></li>
-                            <li class="mobile-submenu-item"><a href="sous-sol.html" class="mobile-submenu-link">🧱 Sous-sol</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏚️ ITE</a></li>
+                            <li class="mobile-submenu-item"><a href="combles.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753781832/ChatGPT_Image_29_juil._2025_11_37_03_opnzoc.png" alt="Combles" class="submenu-icon"> Combles</a></li>
+                            <li class="mobile-submenu-item"><a href="sous-sol.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782620/29_juil._2025_11_50_08_lausn6.png" alt="Sous-sol" class="submenu-icon"> Sous-sol</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782764/ChatGPT_Image_29_juil._2025_11_52_38_kzt3o0.png" alt="ITE" class="submenu-icon"> ITE</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Chauffage</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="pompe-a-chaleur.html" class="mobile-submenu-link">🔥 Pompe à chaleur</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">♨️ Chaudière</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">❄️ Climatisation</a></li>
+                            <li class="mobile-submenu-item"><a href="pompe-a-chaleur.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782934/ChatGPT_Image_29_juil._2025_11_55_28_cp7aiv.png" alt="Pompe à chaleur" class="submenu-icon"> Pompe à chaleur</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783094/ChatGPT_Image_29_juil._2025_11_58_08_fvicuw.png" alt="Chaudière" class="submenu-icon"> Chaudière</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753779627/ChatGPT_Image_29_juil._2025_11_00_19_rmsr5p.png" alt="Climatisation" class="submenu-icon"> Climatisation</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Eau Chaude</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">💧 Ballon Thermodynamique</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🔋 Ballon électrique</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">☀️ Système solaire combiné</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783582/ChatGPT_Image_29_juil._2025_12_06_11_eov5j5.png" alt="Ballon Thermodynamique" class="submenu-icon"> Ballon Thermodynamique</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783843/ChatGPT_Image_29_juil._2025_12_10_25_tknbhz.png" alt="Ballon électrique" class="submenu-icon"> Ballon électrique</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783980/ChatGPT_Image_29_juil._2025_12_12_55_kqtruy.png" alt="Système solaire combiné" class="submenu-icon"> Système solaire combiné</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Rénovation globale</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🛠️ Rénovation d'ampleur</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏡 PAC + Ballon électrique</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏗️ PAC + SSC</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏘️ PAC + BTD</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784155/ChatGPT_Image_29_juil._2025_12_15_36_rmvord.png" alt="Rénovation d'ampleur" class="submenu-icon"> Rénovation d'ampleur</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784323/ChatGPT_Image_29_juil._2025_12_18_15_ernlzl.png" alt="PAC + Ballon électrique" class="submenu-icon"> PAC + Ballon électrique</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784473/ChatGPT_Image_29_juil._2025_12_21_05_go3scj.png" alt="PAC + SSC" class="submenu-icon"> PAC + SSC</a></li>
                         </ul>
                     </div>
                 `;
@@ -248,17 +247,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="mobile-submenu-column">
                         <h3>Résidentiel</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏢 Syndic de copropriété</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">👥 Bailleur social</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏛️ Mairie</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784851/ChatGPT_Image_29_juil._2025_12_27_10_teofug.png" alt="Syndic de copropriété" class="submenu-icon"> Syndic de copropriété</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785012/ChatGPT_Image_29_juil._2025_12_30_03_kigpow.png" alt="Bailleur social" class="submenu-icon"> Bailleur social</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785274/ChatGPT_Image_29_juil._2025_12_34_24_gk76lg.png" alt="Mairie" class="submenu-icon"> Mairie</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Tertiaire</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏭 Entrepots</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏬 Usines</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link">🏢 Autres</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785960/ChatGPT_Image_29_juil._2025_12_45_48_wjg0zx.png" alt="Entrepots" class="submenu-icon"> Entrepots</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753786203/ChatGPT_Image_29_juil._2025_12_49_49_pasbpt.png" alt="Usines" class="submenu-icon"> Usines</a></li>
+                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753786413/ChatGPT_Image_29_juil._2025_12_53_21_d458re.png" alt="Autres" class="submenu-icon"> Autres</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
@@ -1189,8 +1188,8 @@ function enhanceComparisonAnimations() {
     const cards = document.querySelectorAll('.modern-review-card');
     const leftArrow = document.getElementById('modern-reviews-arrow-left');
     const rightArrow = document.getElementById('modern-reviews-arrow-right');
-    let currentSet = 0; // 0 = cards 1-3, 1 = cards 4-6
-    const cardsPerSet = 3;
+    let currentSet = 0; // 0 = cards 1-2, 1 = cards 3-4, 2 = cards 5-6
+    const cardsPerSet = 2; // Changed from 3 to 2 cards per set
     const totalCards = cards.length;
     const totalSets = Math.ceil(totalCards / cardsPerSet);
 

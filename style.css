@@ -183,7 +183,7 @@ body {
 .submenu-link {
     color: #ffffff;
     text-decoration: none;
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     font-weight: 600;
     padding: 0.75rem 1rem;
     transition: all 0.3s ease;
@@ -196,6 +196,15 @@ body {
     font-size: 1.5em;
     vertical-align: middle;
     margin-right: 0.5em;
+}
+
+.submenu-icon {
+    width: 36px;
+    height: 36px;
+    vertical-align: middle;
+    margin-right: 0.75rem;
+    object-fit: contain;
+    filter: brightness(1.2) contrast(1.1);
 }
 
 .submenu-link:hover {
@@ -291,6 +300,12 @@ body {
     .submenu-link:hover {
         background: rgba(80, 200, 120, 0.15);
         transform: translateX(5px);
+    }
+    
+    .submenu-icon {
+        width: 28px;
+        height: 28px;
+        margin-right: 0.5rem;
     }
     
     .submenu-cta {
@@ -1432,6 +1447,23 @@ body {
     font-size: 0.75rem;
     color: #50c878;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: all 0.3s ease;
+}
+
+.card-icon svg {
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.floating-card:hover .card-icon svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
 }
 
 .card-text {
@@ -1471,6 +1503,13 @@ body {
     
     .card-icon {
         font-size: 0.7rem;
+        width: 35px;
+        height: 35px;
+    }
+    
+    .card-icon svg {
+        width: 100%;
+        height: 100%;
     }
 }
 
@@ -2292,12 +2331,12 @@ body {
 .feature-item {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     margin-bottom: 1.5rem;
-    padding: 1rem;
+    padding: 0.75rem;
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(10px);
-    border-radius: 15px;
+    border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -2310,14 +2349,33 @@ body {
 
 .feature-icon {
     font-size: 1.5rem;
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(80, 200, 120, 0.2), rgba(55, 157, 169, 0.2));
-    border-radius: 50%;
-    border: 1px solid rgba(80, 200, 120, 0.3);
+    background: linear-gradient(135deg, rgba(80, 200, 120, 0.15), rgba(55, 157, 169, 0.15));
+    border-radius: 8px;
+    border: 1px solid rgba(80, 200, 120, 0.2);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.feature-icon svg {
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover .feature-icon {
+    background: linear-gradient(135deg, rgba(80, 200, 120, 0.3), rgba(55, 157, 169, 0.3));
+    border-color: rgba(80, 200, 120, 0.5);
+    transform: scale(1.05);
+}
+
+.feature-item:hover .feature-icon svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 .feature-item span:last-child {
@@ -2431,6 +2489,16 @@ body {
     
     .feature-item {
         padding: 0.8rem;
+    }
+    
+    .feature-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .feature-icon svg {
+        width: 100%;
+        height: 100%;
     }
     
     .video-watch-btn {
@@ -3394,8 +3462,7 @@ a:focus {
         align-items: center;
         gap: 1rem;
         padding: 1rem;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.05);
         border-radius: 12px;
         border: 1px solid rgba(255, 255, 255, 0.2);
     }
@@ -4753,11 +4820,30 @@ a:focus {
     position: relative;
 }
 
-.card-icon {
+.comparison-card .card-icon {
     font-size: 2.5rem;
     margin-bottom: 0.75rem;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     animation: float 6s ease-in-out infinite;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.comparison-card .card-icon img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s ease;
+}
+
+.comparison-card:hover .card-icon img {
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
 }
 
 .card-header h3 {
@@ -4841,7 +4927,7 @@ a:focus {
     color: rgba(255, 255, 255, 0.95);
     font-weight: 600;
     font-size: 1.1rem;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     letter-spacing: 0.2px;
 }
 
@@ -5362,14 +5448,14 @@ a:focus {
 
 .modern-reviews-arrow-left {
   position: absolute;
-  left: -80px;
+  left: 240px;
   top: 50%;
   transform: translateY(-50%);
 }
 
 .modern-reviews-arrow-right {
   position: absolute;
-  right: -80px;
+  right: -60px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -5950,10 +6036,10 @@ a:focus {
     padding: 2rem 1.2rem 1.2rem 1.2rem;
   }
   .modern-reviews-arrow-left {
-    left: -60px;
+    left: 240px;
   }
   .modern-reviews-arrow-right {
-    right: -60px;
+    right: -70px;
   }
   .modern-trustpilot-widget {
     gap: 1.2rem;
@@ -5981,6 +6067,16 @@ a:focus {
   
   .modern-reviews-footer {
     order: 4;
+  }
+}
+
+/* Desktop layout - arrows positioned correctly for horizontal layout */
+@media (min-width: 1201px) {
+  .modern-reviews-arrow-left {
+    left: 240px;
+  }
+  .modern-reviews-arrow-right {
+    right: -70px;
   }
 }
 @media (max-width: 900px) {
@@ -7715,8 +7811,8 @@ a:focus {
     left: 0 !important; /* Start from left edge of viewport */
     transform: none !important; /* Remove centering transform */
     right: auto !important;
-    max-width: 90vw !important;
-    width: 90vw !important;
+    max-width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
+    width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
     z-index: 10000 !important; /* Ensure it's above everything */
   }
   
@@ -7732,8 +7828,8 @@ a:focus {
     left: 0 !important;
     transform: none !important;
     right: auto !important;
-    max-width: 90vw !important;
-    width: 90vw !important;
+    max-width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
+    width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
     z-index: 10000 !important;
   }
   
@@ -7744,10 +7840,10 @@ a:focus {
     left: 0 !important;
     transform: none !important;
     right: auto !important;
-    max-width: 90vw !important;
-    width: 90vw !important;
+    max-width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
+    width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
     z-index: 10000 !important;
-    min-width: unset !important;
+    min-width: 700px !important; /* Set explicit min-width for single-line text */
   }
 }
 
@@ -7904,12 +8000,12 @@ a:focus {
     pointer-events: none !important;
     position: fixed !important;
     top: 80px !important;
-    left: 0 !important;
+    left: 50% !important;
     right: auto !important;
-    transform: none !important;
-    width: 90vw !important;
-    max-width: 90vw !important;
-    min-width: unset !important;
+    transform: translateX(-50%) !important; /* Center the submenu horizontally */
+    width: 700px !important; /* Increased from 600px to 700px for single-line text */
+    max-width: 700px !important; /* Increased from 600px to 700px */
+    min-width: 700px !important; /* Set explicit min-width for single-line text */
     z-index: 99999 !important;
     visibility: visible !important;
     margin: 0 !important;
@@ -7920,6 +8016,11 @@ a:focus {
     display: block !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important; /* Maintain centered positioning on hover */
+    width: 700px !important; /* Maintain increased width on hover for single-line text */
+    max-width: 700px !important;
+    min-width: 700px !important;
     /* All other forceful styles remain */
   }
   .particulier-submenu .submenu-content {
@@ -7977,15 +8078,20 @@ a:focus {
 /* Responsive breakpoints for laptop screens */
 @media (max-width: 1400px) {
   .modern-reviews-flex {
-    flex-direction: column;
+    flex-direction: row; /* Keep horizontal layout */
     gap: 3rem;
-    align-items: center;
+    align-items: flex-start; /* Align to top */
   }
   
-  .modern-reviews-flex > .modern-trustpilot-widget,
+  .modern-reviews-flex > .modern-trustpilot-widget {
+    flex: 0 0 300px; /* Fixed width for Trustpilot widget */
+    max-width: 300px;
+    min-width: 250px;
+  }
+  
   .modern-reviews-flex > .modern-reviews-cards {
+    flex: 1;
     max-width: none;
-    width: 100%;
     min-width: 0;
   }
   
@@ -8002,28 +8108,27 @@ a:focus {
   }
 }
 
-/* Enhanced laptop screen optimization - Trustpilot widget moves under cards */
+/* Enhanced laptop screen optimization - Keep Trustpilot widget on left */
 @media (max-width: 1200px) {
-  .modern-reviews-section .modern-reviews-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .modern-reviews-flex {
+    flex-direction: row; /* Keep horizontal layout */
+    align-items: flex-start;
     gap: 3rem;
   }
   
-  .modern-reviews-cards {
-    order: 1;
+  .modern-reviews-flex > .modern-reviews-cards {
+    order: 2; /* Cards on the right */
     width: 100%;
     max-width: 1000px;
     justify-content: center;
     gap: 2rem;
   }
   
-  .modern-trustpilot-widget {
-    order: 2;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
+  .modern-reviews-flex > .modern-trustpilot-widget {
+    order: 1; /* Trustpilot widget on the left */
+    width: 300px;
+    max-width: 300px;
+    margin: 0;
   }
   
   .modern-reviews-navigation {
@@ -8040,28 +8145,38 @@ a:focus {
 @media (max-width: 768px) {
   .modern-reviews-flex {
     gap: 2rem;
+    flex-direction: column;
+    align-items: center;
   }
   
   .modern-reviews-flex > .modern-trustpilot-widget {
     min-width: 200px;
+    width: 100%;
+    max-width: 400px;
   }
   
   .modern-reviews-flex > .modern-reviews-cards {
     min-width: 250px;
+    width: 100%;
+    max-width: 400px;
   }
   
   .modern-review-card {
     min-width: 250px;
     flex: 0 0 auto;
-    width: 280px;
+    width: 100%;
+    max-width: 350px;
   }
   
   .modern-reviews-cards {
     gap: 1.5rem;
     justify-content: center;
     align-items: center;
-    width: auto;
-    max-width: 900px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
   }
 }
 
@@ -8069,7 +8184,8 @@ a:focus {
   .modern-review-card {
     min-width: 200px;
     flex: 0 0 auto;
-    width: 250px;
+    width: 100%;
+    max-width: 300px;
     padding: 2rem 1.5rem 1.5rem 1.5rem;
   }
   
@@ -8077,13 +8193,18 @@ a:focus {
     gap: 1rem;
     justify-content: center;
     align-items: center;
-    width: auto;
-    max-width: 800px;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
   }
   
   .modern-trustpilot-widget {
     padding: 2rem 1rem;
     gap: 1.5rem;
+    width: 100%;
+    max-width: 350px;
   }
 }
 
