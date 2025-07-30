@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <ul class="mobile-submenu-list">
                             <li class="mobile-submenu-item"><a href="combles.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753781832/ChatGPT_Image_29_juil._2025_11_37_03_opnzoc.png" alt="Combles" class="submenu-icon"> Combles</a></li>
                             <li class="mobile-submenu-item"><a href="sous-sol.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782620/29_juil._2025_11_50_08_lausn6.png" alt="Sous-sol" class="submenu-icon"> Sous-sol</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782764/ChatGPT_Image_29_juil._2025_11_52_38_kzt3o0.png" alt="ITE" class="submenu-icon"> ITE</a></li>
+                            <li class="mobile-submenu-item"><a href="ite.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782764/ChatGPT_Image_29_juil._2025_11_52_38_kzt3o0.png" alt="ITE" class="submenu-icon"> ITE</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
@@ -1186,79 +1186,58 @@ function enhanceComparisonAnimations() {
   // Carousel functionality for modern reviews
   function initializeModernReviewsCarousel() {
     const cards = document.querySelectorAll('.modern-review-card');
+    const trustpilotWidget = document.querySelector('.modern-trustpilot-widget');
     const leftArrow = document.getElementById('modern-reviews-arrow-left');
     const rightArrow = document.getElementById('modern-reviews-arrow-right');
-    let currentSet = 0; // 0 = cards 1-2, 1 = cards 3-4, 2 = cards 5-6
-    const cardsPerSet = 2; // Changed from 3 to 2 cards per set
+    let currentSet = 0; // 0 = trustpilot + cards 1-2, 1 = trustpilot + cards 3-4, etc.
+    const cardsPerSet = 2; // 2 review cards + 1 trustpilot widget per set
     const totalCards = cards.length;
     const totalSets = Math.ceil(totalCards / cardsPerSet);
 
     function updateCarousel() {
-      console.log('Updating carousel, currentSet:', currentSet);
-      
+      // Always show the trustpilot widget
+      if (trustpilotWidget) {
+        trustpilotWidget.style.display = 'flex';
+        trustpilotWidget.style.opacity = '1';
+        trustpilotWidget.style.transform = 'translateX(0) scale(1)';
+        trustpilotWidget.style.pointerEvents = 'all';
+      }
       cards.forEach((card, index) => {
-        // Calculate which set this card belongs to
-        const cardSet = Math.floor(index / cardsPerSet);
-        
-        if (cardSet === currentSet) {
-          // Show cards from current set
+        const setStart = currentSet * cardsPerSet;
+        const setEnd = setStart + cardsPerSet;
+        if (index >= setStart && index < setEnd) {
           card.style.display = 'flex';
           card.style.opacity = '1';
           card.style.transform = 'translateX(0) scale(1)';
           card.style.pointerEvents = 'all';
         } else {
-          // Hide cards from other sets
           card.style.display = 'none';
           card.style.opacity = '0';
-          card.style.transform = 'translateX(100px) scale(0.9)';
+          card.style.transform = 'translateX(40px) scale(0.95)';
           card.style.pointerEvents = 'none';
         }
       });
-
-      // Update arrow states
-      if (leftArrow) {
-        leftArrow.disabled = currentSet === 0;
-        leftArrow.style.opacity = currentSet === 0 ? '0.3' : '1';
-      }
-      if (rightArrow) {
-        rightArrow.disabled = currentSet >= totalSets - 1;
-        rightArrow.style.opacity = currentSet >= totalSets - 1 ? '0.3' : '1';
-      }
+      // Update arrows
+      if (leftArrow) leftArrow.disabled = currentSet === 0;
+      if (rightArrow) rightArrow.disabled = currentSet === totalSets - 1;
     }
 
-    function showNextSet() {
-      console.log('Next set clicked, currentSet:', currentSet, 'totalSets:', totalSets);
-      if (currentSet < totalSets - 1) {
-        currentSet++;
-        updateCarousel();
-      }
-    }
-
-    function showPrevSet() {
-      console.log('Prev set clicked, currentSet:', currentSet);
-      if (currentSet > 0) {
-        currentSet--;
-        updateCarousel();
-      }
-    }
-
-    // Add event listeners
     if (leftArrow) {
-      leftArrow.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        showPrevSet();
+      leftArrow.addEventListener('click', () => {
+        if (currentSet > 0) {
+          currentSet--;
+          updateCarousel();
+        }
       });
     }
     if (rightArrow) {
-      rightArrow.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        showNextSet();
+      rightArrow.addEventListener('click', () => {
+        if (currentSet < totalSets - 1) {
+          currentSet++;
+          updateCarousel();
+        }
       });
     }
-
-    // Initialize carousel
     updateCarousel();
   }
 
@@ -2007,18 +1986,40 @@ function createMobileTimeline() {
 }
 
 function setupProjectGalleryAnimations() {
-    // Only run on the realisations page
-    if (!window.location.pathname.includes('realisations.html')) {
+    // Run on the realisations page and submenu pages (combles, sous-sol, ite)
+    const isRealisationsPage = window.location.pathname.includes('realisations.html');
+    const isSubmenuPage = window.location.pathname.includes('combles.html') || 
+                         window.location.pathname.includes('sous-sol.html') || 
+                         window.location.pathname.includes('ite.html');
+    
+    if (!isRealisationsPage && !isSubmenuPage) {
         return;
     }
 
+    // Handle both gallery containers (realisations page) and media-placeholder containers (submenu pages)
     const galleryContainers = document.querySelectorAll('.gallery-container');
+    const mediaPlaceholders = document.querySelectorAll('.media-placeholder');
     const intervals = new Map(); // Store intervals to clear them later
+    const galleryStates = new Map(); // Store gallery state for each container
     
+    // Process gallery containers (realisations page)
     galleryContainers.forEach((container, containerIndex) => {
         const images = container.querySelectorAll('.gallery-image');
+        const prevBtn = container.parentElement.querySelector('.gallery-prev');
+        const nextBtn = container.parentElement.querySelector('.gallery-next');
+        const thumbnails = container.parentElement.querySelectorAll('.thumbnail-item');
+        
+        // Set the data-image-count attribute based on the number of images
+        container.setAttribute('data-image-count', images.length.toString());
+        
         let currentImageIndex = 0;
         let isAnimating = false;
+        
+        // Store gallery state
+        galleryStates.set(container, {
+            currentIndex: 0,
+            isAnimating: false
+        });
         
         // Reset all images to hidden state
         images.forEach(img => {
@@ -2027,10 +2028,15 @@ function setupProjectGalleryAnimations() {
             img.style.visibility = 'hidden';
         });
         
-        // Function to show next image
-        function showNextImage() {
+        // Function to show image by index
+        function showImage(index) {
             if (isAnimating) return; // Prevent overlapping animations
             isAnimating = true;
+            
+            // Update gallery state
+            const state = galleryStates.get(container);
+            state.currentIndex = index;
+            state.isAnimating = true;
             
             // Hide all images
             images.forEach(img => {
@@ -2039,8 +2045,13 @@ function setupProjectGalleryAnimations() {
                 img.style.visibility = 'hidden';
             });
             
+            // Update thumbnails
+            thumbnails.forEach((thumb, thumbIndex) => {
+                thumb.classList.toggle('active', thumbIndex === index);
+            });
+            
             // Show current image
-            const currentImage = images[currentImageIndex];
+            const currentImage = images[index];
             if (!currentImage) {
                 isAnimating = false;
                 return;
@@ -2063,107 +2074,330 @@ function setupProjectGalleryAnimations() {
                 }
             }, 800);
             
-            // Move to next image
-            currentImageIndex = (currentImageIndex + 1) % images.length;
-            
             // Reset animation flag after transition
             setTimeout(() => {
                 isAnimating = false;
+                state.isAnimating = false;
             }, 1000);
         }
         
-        // Start the slideshow
-        showNextImage();
+        // Function to show next image
+        function showNextImage() {
+            const state = galleryStates.get(container);
+            const nextIndex = (state.currentIndex + 1) % images.length;
+            showImage(nextIndex);
+        }
         
-        // Set up automatic slideshow with 5s delay
-        const interval = setInterval(showNextImage, 5000);
-        intervals.set(container, interval);
+        // Function to show previous image
+        function showPrevImage() {
+            const state = galleryStates.get(container);
+            const prevIndex = (state.currentIndex - 1 + images.length) % images.length;
+            showImage(prevIndex);
+        }
+        
+        // Navigation button event listeners
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                showPrevImage();
+            });
+        }
+        
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                showNextImage();
+            });
+        }
+        
+        // Thumbnail click event listeners
+        thumbnails.forEach((thumbnail, thumbIndex) => {
+            thumbnail.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                showImage(thumbIndex);
+            });
+        });
+        
+
+        
+        // Start the slideshow with first image
+        showImage(0);
     });
     
-    // Re-trigger animations when scrolling into view
-    const observerOptions = {
-        threshold: 0.3,
-        rootMargin: '0px 0px -100px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const container = entry.target;
-                const images = container.querySelectorAll('.gallery-image');
-                let currentImageIndex = 0;
-                let isAnimating = false;
-                
-                // Clear existing interval for this container
-                if (intervals.has(container)) {
-                    clearInterval(intervals.get(container));
-                }
-                
-                // Reset all images
-                images.forEach(img => {
-                    img.style.opacity = '0';
-                    img.style.transform = 'scale(0.8)';
-                    img.style.visibility = 'hidden';
-                });
-                
-                // Function to show next image
-                function showNextImage() {
-                    if (isAnimating) return; // Prevent overlapping animations
-                    isAnimating = true;
-                    
-                    // Hide all images
-                    images.forEach(img => {
-                        img.style.opacity = '0';
-                        img.style.transform = 'scale(0.8)';
-                        img.style.visibility = 'hidden';
-                    });
-                    
-                    // Show current image
-                    const currentImage = images[currentImageIndex];
-                    if (!currentImage) {
-                        isAnimating = false;
-                        return;
-                    }
-                    
-                    currentImage.style.visibility = 'visible';
-                    currentImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
-                    currentImage.style.opacity = '1';
-                    currentImage.style.transform = 'scale(1)';
-                    
-                    // Add bounce effect
+    // Process media-placeholder containers (submenu pages)
+    mediaPlaceholders.forEach((placeholder, placeholderIndex) => {
+        // Convert media-placeholder to gallery structure
+        const presentationMedia = placeholder.closest('.presentation-media');
+        if (!presentationMedia) return;
+        
+        // Create gallery container
+        const galleryContainer = document.createElement('div');
+        galleryContainer.className = 'gallery-container';
+        galleryContainer.style.position = 'relative';
+        galleryContainer.style.width = '100%';
+        galleryContainer.style.borderRadius = '20px';
+        galleryContainer.style.overflow = 'hidden';
+        galleryContainer.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))';
+        galleryContainer.style.backdropFilter = 'blur(10px)';
+        galleryContainer.style.border = '1px solid rgba(255,255,255,0.2)';
+        
+        // Create sample images (you can replace these with actual images)
+        const currentPage = window.location.pathname;
+
+        let sampleImages = [];
+        if(currentPage.includes('combles.html')) {
+          sampleImages = [
+            '',
+            '',
+            '',
+            ''
+          ];
+        } else if(currentPage.includes('sous-sol.html')) {
+          sampleImages = [
+            '',
+            '',
+            '',
+            ''
+          ];
+        } else if(currentPage.includes('ite.html')) {
+          sampleImages = [
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_916e9840_ssgfnx.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_1e3d6814_wklpva.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_cdf0e549_zibiag.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_8359bcfd_ntkj40.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.48_8388e648_ec4mcj.jpg'
+          ];
+        }
+
+        // Set the data-image-count attribute based on the number of images
+        galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
+
+        // Create gallery images
+        sampleImages.forEach((src, index) => {
+            const galleryImage = document.createElement('div');
+            galleryImage.className = 'gallery-image';
+            galleryImage.style.position = 'absolute';
+            galleryImage.style.top = '0';
+            galleryImage.style.left = '0';
+            galleryImage.style.width = '100%';
+            galleryImage.style.height = '100%';
+            galleryImage.style.opacity = index === 0 ? '1' : '0';
+            galleryImage.style.transform = index === 0 ? 'scale(1)' : 'scale(0.8)';
+            galleryImage.style.visibility = index === 0 ? 'visible' : 'hidden';
+            galleryImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
+            galleryImage.style.backgroundImage = `url(${src})`;
+            galleryImage.style.backgroundSize = 'cover';
+            galleryImage.style.backgroundPosition = 'center';
+            galleryImage.style.borderRadius = '20px';
+            
+            galleryContainer.appendChild(galleryImage);
+        });
+        
+        // Create navigation buttons
+        const navigationContainer = document.createElement('div');
+        navigationContainer.className = 'gallery-navigation';
+        navigationContainer.style.position = 'absolute';
+        navigationContainer.style.top = '50%';
+        navigationContainer.style.left = '0';
+        navigationContainer.style.right = '0';
+        navigationContainer.style.transform = 'translateY(-50%)';
+        navigationContainer.style.display = 'flex';
+        navigationContainer.style.justifyContent = 'space-between';
+        navigationContainer.style.padding = '0 20px';
+        navigationContainer.style.pointerEvents = 'none';
+        navigationContainer.style.zIndex = '10';
+        
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'gallery-nav-btn gallery-prev';
+        prevBtn.innerHTML = '‹';
+        prevBtn.style.pointerEvents = 'auto';
+        prevBtn.style.background = 'rgba(255,255,255,0.9)';
+        prevBtn.style.border = 'none';
+        prevBtn.style.borderRadius = '50%';
+        prevBtn.style.width = '50px';
+        prevBtn.style.height = '50px';
+        prevBtn.style.fontSize = '24px';
+        prevBtn.style.fontWeight = 'bold';
+        prevBtn.style.color = '#333';
+        prevBtn.style.cursor = 'pointer';
+        prevBtn.style.transition = 'all 0.3s ease';
+        prevBtn.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+        
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'gallery-nav-btn gallery-next';
+        nextBtn.innerHTML = '›';
+        nextBtn.style.pointerEvents = 'auto';
+        nextBtn.style.background = 'rgba(255,255,255,0.9)';
+        nextBtn.style.border = 'none';
+        nextBtn.style.borderRadius = '50%';
+        nextBtn.style.width = '50px';
+        nextBtn.style.height = '50px';
+        nextBtn.style.fontSize = '24px';
+        nextBtn.style.fontWeight = 'bold';
+        nextBtn.style.color = '#333';
+        nextBtn.style.cursor = 'pointer';
+        nextBtn.style.transition = 'all 0.3s ease';
+        nextBtn.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+        
+        navigationContainer.appendChild(prevBtn);
+        navigationContainer.appendChild(nextBtn);
+        galleryContainer.appendChild(navigationContainer);
+        
+        // Create thumbnails
+        const thumbnailsContainer = document.createElement('div');
+        thumbnailsContainer.className = 'gallery-thumbnails';
+        thumbnailsContainer.style.position = 'absolute';
+        thumbnailsContainer.style.bottom = '20px';
+        thumbnailsContainer.style.left = '50%';
+        thumbnailsContainer.style.transform = 'translateX(-50%)';
+        thumbnailsContainer.style.display = 'flex';
+        thumbnailsContainer.style.gap = '10px';
+        thumbnailsContainer.style.zIndex = '10';
+        
+        const thumbnailTrack = document.createElement('div');
+        thumbnailTrack.className = 'thumbnail-track';
+        thumbnailTrack.style.display = 'flex';
+        thumbnailTrack.style.gap = '10px';
+        
+        sampleImages.forEach((src, index) => {
+            const thumbnailItem = document.createElement('div');
+            thumbnailItem.className = 'thumbnail-item';
+            thumbnailItem.style.width = '60px';
+            thumbnailItem.style.height = '40px';
+            thumbnailItem.style.borderRadius = '8px';
+            thumbnailItem.style.backgroundImage = `url(${src})`;
+            thumbnailItem.style.backgroundSize = 'cover';
+            thumbnailItem.style.backgroundPosition = 'center';
+            thumbnailItem.style.cursor = 'pointer';
+            thumbnailItem.style.transition = 'all 0.3s ease';
+            thumbnailItem.style.border = index === 0 ? '3px solid #fff' : '3px solid transparent';
+            thumbnailItem.style.opacity = index === 0 ? '1' : '0.7';
+            thumbnailItem.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)';
+            
+            thumbnailTrack.appendChild(thumbnailItem);
+        });
+        
+        thumbnailsContainer.appendChild(thumbnailTrack);
+        galleryContainer.appendChild(thumbnailsContainer);
+        
+        // Replace placeholder with gallery
+        placeholder.replaceWith(galleryContainer);
+        
+        // Initialize gallery functionality
+        const images = galleryContainer.querySelectorAll('.gallery-image');
+        const thumbnails = galleryContainer.querySelectorAll('.thumbnail-item');
+        
+        let currentImageIndex = 0;
+        let isAnimating = false;
+        
+        // Store gallery state
+        galleryStates.set(galleryContainer, {
+            currentIndex: 0,
+            isAnimating: false
+        });
+        
+        // Function to show image by index
+        function showImage(index) {
+            if (isAnimating) return;
+            isAnimating = true;
+            
+            const state = galleryStates.get(galleryContainer);
+            state.currentIndex = index;
+            state.isAnimating = true;
+            
+            // Hide all images
+            images.forEach(img => {
+                img.style.opacity = '0';
+                img.style.transform = 'scale(0.8)';
+                img.style.visibility = 'hidden';
+            });
+            
+            // Update thumbnails
+            thumbnails.forEach((thumb, thumbIndex) => {
+                thumb.style.border = thumbIndex === index ? '3px solid #fff' : '3px solid transparent';
+                thumb.style.opacity = thumbIndex === index ? '1' : '0.7';
+            });
+            
+            // Show current image
+            const currentImage = images[index];
+            if (!currentImage) {
+                isAnimating = false;
+                return;
+            }
+            
+            currentImage.style.visibility = 'visible';
+            currentImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
+            currentImage.style.opacity = '1';
+            currentImage.style.transform = 'scale(1)';
+            
+            // Add bounce effect
+            setTimeout(() => {
+                if (currentImage) {
+                    currentImage.style.transform = 'scale(1.05)';
                     setTimeout(() => {
                         if (currentImage) {
-                            currentImage.style.transform = 'scale(1.05)';
-                            setTimeout(() => {
-                                if (currentImage) {
-                                    currentImage.style.transform = 'scale(1)';
-                                }
-                            }, 150);
+                            currentImage.style.transform = 'scale(1)';
                         }
-                    }, 800);
-                    
-                    // Move to next image
-                    currentImageIndex = (currentImageIndex + 1) % images.length;
-                    
-                    // Reset animation flag after transition
-                    setTimeout(() => {
-                        isAnimating = false;
-                    }, 1000);
+                    }, 150);
                 }
-                
-                // Start the slideshow
-                showNextImage();
-                
-                // Set up automatic slideshow with 5s delay
-                const interval = setInterval(showNextImage, 5000);
-                intervals.set(container, interval);
-            }
+            }, 800);
+            
+            // Reset animation flag
+            setTimeout(() => {
+                isAnimating = false;
+                state.isAnimating = false;
+            }, 1000);
+        }
+        
+        // Function to show next image
+        function showNextImage() {
+            const state = galleryStates.get(galleryContainer);
+            const nextIndex = (state.currentIndex + 1) % images.length;
+            showImage(nextIndex);
+        }
+        
+        // Function to show previous image
+        function showPrevImage() {
+            const state = galleryStates.get(galleryContainer);
+            const prevIndex = (state.currentIndex - 1 + images.length) % images.length;
+            showImage(prevIndex);
+        }
+        
+        // Navigation button event listeners
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            showPrevImage();
         });
-    }, observerOptions);
-    
-    galleryContainers.forEach(container => {
-        observer.observe(container);
+        
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            showNextImage();
+        });
+        
+        // Thumbnail click event listeners
+        thumbnails.forEach((thumbnail, thumbIndex) => {
+            thumbnail.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                showImage(thumbIndex);
+            });
+        });
+        
+        // Start with first image
+        showImage(0);
     });
+    
+
+    
+    // Cleanup function
+    return () => {
+        galleryStates.clear();
+    };
 }
 
 // Custom validation for contact form
