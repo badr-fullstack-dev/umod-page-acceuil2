@@ -221,24 +221,24 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h3>Chauffage</h3>
                         <ul class="mobile-submenu-list">
                             <li class="mobile-submenu-item"><a href="pompe-a-chaleur.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753782934/ChatGPT_Image_29_juil._2025_11_55_28_cp7aiv.png" alt="Pompe à chaleur" class="submenu-icon"> Pompe à chaleur</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783094/ChatGPT_Image_29_juil._2025_11_58_08_fvicuw.png" alt="Chaudière" class="submenu-icon"> Chaudière</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753779627/ChatGPT_Image_29_juil._2025_11_00_19_rmsr5p.png" alt="Climatisation" class="submenu-icon"> Climatisation</a></li>
+                            <li class="mobile-submenu-item"><a href="chaudiere.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783094/ChatGPT_Image_29_juil._2025_11_58_08_fvicuw.png" alt="Chaudière" class="submenu-icon"> Chaudière</a></li>
+                            <li class="mobile-submenu-item"><a href="climatisation.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753779627/ChatGPT_Image_29_juil._2025_11_00_19_rmsr5p.png" alt="Climatisation" class="submenu-icon"> Climatisation</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Eau Chaude</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783582/ChatGPT_Image_29_juil._2025_12_06_11_eov5j5.png" alt="Ballon Thermodynamique" class="submenu-icon"> Ballon Thermodynamique</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783843/ChatGPT_Image_29_juil._2025_12_10_25_tknbhz.png" alt="Ballon électrique" class="submenu-icon"> Ballon électrique</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783980/ChatGPT_Image_29_juil._2025_12_12_55_kqtruy.png" alt="Système solaire combiné" class="submenu-icon"> Système solaire combiné</a></li>
+                            <li class="mobile-submenu-item"><a href="ballon-thermodynamique.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783582/ChatGPT_Image_29_juil._2025_12_06_11_eov5j5.png" alt="Ballon Thermodynamique" class="submenu-icon"> Ballon Thermodynamique</a></li>
+                            <li class="mobile-submenu-item"><a href="ballon-electrique.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783843/ChatGPT_Image_29_juil._2025_12_10_25_tknbhz.png" alt="Ballon électrique" class="submenu-icon"> Ballon électrique</a></li>
+                            <li class="mobile-submenu-item"><a href="systeme-solaire-combine.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753783980/ChatGPT_Image_29_juil._2025_12_12_55_kqtruy.png" alt="Système solaire combiné" class="submenu-icon"> Système solaire combiné</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Rénovation globale</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784155/ChatGPT_Image_29_juil._2025_12_15_36_rmvord.png" alt="Rénovation d'ampleur" class="submenu-icon"> Rénovation d'ampleur</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784323/ChatGPT_Image_29_juil._2025_12_18_15_ernlzl.png" alt="PAC + Ballon électrique" class="submenu-icon"> PAC + Ballon électrique</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784473/ChatGPT_Image_29_juil._2025_12_21_05_go3scj.png" alt="PAC + SSC" class="submenu-icon"> PAC + SSC</a></li>
+                            <li class="mobile-submenu-item"><a href="renovation-dampleur.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784155/ChatGPT_Image_29_juil._2025_12_15_36_rmvord.png" alt="Rénovation d'ampleur" class="submenu-icon"> Rénovation d'ampleur</a></li>
+                            <li class="mobile-submenu-item"><a href="pac-ballon-electrique.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784323/ChatGPT_Image_29_juil._2025_12_18_15_ernlzl.png" alt="PAC + Ballon électrique" class="submenu-icon"> PAC + Ballon électrique</a></li>
+                            <li class="mobile-submenu-item"><a href="pac-ssc.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784473/ChatGPT_Image_29_juil._2025_12_21_05_go3scj.png" alt="PAC + SSC" class="submenu-icon"> PAC + SSC</a></li>
                         </ul>
                     </div>
                 `;
@@ -247,17 +247,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="mobile-submenu-column">
                         <h3>Résidentiel</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784851/ChatGPT_Image_29_juil._2025_12_27_10_teofug.png" alt="Syndic de copropriété" class="submenu-icon"> Syndic de copropriété</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785012/ChatGPT_Image_29_juil._2025_12_30_03_kigpow.png" alt="Bailleur social" class="submenu-icon"> Bailleur social</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785274/ChatGPT_Image_29_juil._2025_12_34_24_gk76lg.png" alt="Mairie" class="submenu-icon"> Mairie</a></li>
+                            <li class="mobile-submenu-item"><a href="syndic-copropriete.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753784851/ChatGPT_Image_29_juil._2025_12_27_10_teofug.png" alt="Syndic de copropriété" class="submenu-icon"> Syndic de copropriété</a></li>
+                            <li class="mobile-submenu-item"><a href="bailleur-social.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785012/ChatGPT_Image_29_juil._2025_12_30_03_kigpow.png" alt="Bailleur social" class="submenu-icon"> Bailleur social</a></li>
+                            <li class="mobile-submenu-item"><a href="mairie.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785274/ChatGPT_Image_29_juil._2025_12_34_24_gk76lg.png" alt="Mairie" class="submenu-icon"> Mairie</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
                         <h3>Tertiaire</h3>
                         <ul class="mobile-submenu-list">
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785960/ChatGPT_Image_29_juil._2025_12_45_48_wjg0zx.png" alt="Entrepots" class="submenu-icon"> Entrepots</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753786203/ChatGPT_Image_29_juil._2025_12_49_49_pasbpt.png" alt="Usines" class="submenu-icon"> Usines</a></li>
-                            <li class="mobile-submenu-item"><a href="#" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753786413/ChatGPT_Image_29_juil._2025_12_53_21_d458re.png" alt="Autres" class="submenu-icon"> Autres</a></li>
+                            <li class="mobile-submenu-item"><a href="entrepots.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753785960/ChatGPT_Image_29_juil._2025_12_45_48_wjg0zx.png" alt="Entrepots" class="submenu-icon"> Entrepots</a></li>
+                            <li class="mobile-submenu-item"><a href="usines.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753786203/ChatGPT_Image_29_juil._2025_12_49_49_pasbpt.png" alt="Usines" class="submenu-icon"> Usines</a></li>
+                            <li class="mobile-submenu-item"><a href="autres.html" class="mobile-submenu-link"><img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753786413/ChatGPT_Image_29_juil._2025_12_53_21_d458re.png" alt="Autres" class="submenu-icon"> Autres</a></li>
                         </ul>
                     </div>
                     <div class="mobile-submenu-column">
@@ -1224,10 +1224,10 @@ function enhanceComparisonAnimations() {
 
     if (leftArrow) {
       leftArrow.addEventListener('click', () => {
-        if (currentSet > 0) {
-          currentSet--;
-          updateCarousel();
-        }
+      if (currentSet > 0) {
+        currentSet--;
+        updateCarousel();
+      }
       });
     }
     if (rightArrow) {
@@ -1986,11 +1986,45 @@ function createMobileTimeline() {
 }
 
 function setupProjectGalleryAnimations() {
-    // Run on the realisations page and submenu pages (combles, sous-sol, ite)
-    const isRealisationsPage = window.location.pathname.includes('realisations.html');
+    // Run on the realisations page and submenu pages (combles, sous-sol, ite, pompe-a-chaleur)
+    const isRealisationsPage = window.location.pathname.includes('realisations.html') || 
+                              window.location.href.includes('realisations.html');
     const isSubmenuPage = window.location.pathname.includes('combles.html') || 
                          window.location.pathname.includes('sous-sol.html') || 
-                         window.location.pathname.includes('ite.html');
+                         window.location.pathname.includes('ite.html') ||
+                         window.location.pathname.includes('pompe-a-chaleur.html') ||
+                         window.location.pathname.includes('chaudiere.html') ||
+                         window.location.pathname.includes('climatisation.html') ||
+                         window.location.pathname.includes('ballon-thermodynamique.html') ||
+                         window.location.pathname.includes('ballon-electrique.html') ||
+                         window.location.pathname.includes('systeme-solaire-combine.html') ||
+                         window.location.pathname.includes('renovation-dampleur.html') ||
+                         window.location.pathname.includes('pac-ballon-electrique.html') ||
+                         window.location.pathname.includes('pac-ssc.html') ||
+                         window.location.pathname.includes('syndic-copropriete.html') ||
+                         window.location.pathname.includes('bailleur-social.html') ||
+                         window.location.pathname.includes('mairie.html') ||
+                         window.location.pathname.includes('entrepots.html') ||
+                         window.location.pathname.includes('usines.html') ||
+                         window.location.pathname.includes('autres.html') ||
+                         window.location.href.includes('combles.html') ||
+                         window.location.href.includes('sous-sol.html') ||
+                         window.location.href.includes('ite.html') ||
+                         window.location.href.includes('pompe-a-chaleur.html') ||
+                         window.location.href.includes('chaudiere.html') ||
+                         window.location.href.includes('climatisation.html') ||
+                         window.location.href.includes('ballon-thermodynamique.html') ||
+                         window.location.href.includes('ballon-electrique.html') ||
+                         window.location.href.includes('systeme-solaire-combine.html') ||
+                         window.location.href.includes('renovation-dampleur.html') ||
+                         window.location.href.includes('pac-ballon-electrique.html') ||
+                         window.location.href.includes('pac-ssc.html') ||
+                         window.location.href.includes('syndic-copropriete.html') ||
+                         window.location.href.includes('bailleur-social.html') ||
+                         window.location.href.includes('mairie.html') ||
+                         window.location.href.includes('entrepots.html') ||
+                         window.location.href.includes('usines.html') ||
+                         window.location.href.includes('autres.html');
     
     if (!isRealisationsPage && !isSubmenuPage) {
         return;
@@ -2001,6 +2035,9 @@ function setupProjectGalleryAnimations() {
     const mediaPlaceholders = document.querySelectorAll('.media-placeholder');
     const intervals = new Map(); // Store intervals to clear them later
     const galleryStates = new Map(); // Store gallery state for each container
+    
+    console.log('🔍 setupProjectGalleryAnimations - Gallery containers found:', galleryContainers.length);
+    console.log('🔍 setupProjectGalleryAnimations - Media placeholders found:', mediaPlaceholders.length);
     
     // Process gallery containers (realisations page)
     galleryContainers.forEach((container, containerIndex) => {
@@ -2108,7 +2145,7 @@ function setupProjectGalleryAnimations() {
             nextBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                showNextImage();
+        showNextImage();
             });
         }
         
@@ -2129,9 +2166,13 @@ function setupProjectGalleryAnimations() {
     
     // Process media-placeholder containers (submenu pages)
     mediaPlaceholders.forEach((placeholder, placeholderIndex) => {
+        console.log('🔍 Processing media placeholder:', placeholderIndex, placeholder);
         // Convert media-placeholder to gallery structure
-        const presentationMedia = placeholder.closest('.presentation-media');
-        if (!presentationMedia) return;
+        const presentationMedia = placeholder.closest('.presentation-media') || placeholder.closest('.example-chantier-media');
+        if (!presentationMedia) {
+            console.log('⚠️ No .presentation-media or .example-chantier-media found for placeholder:', placeholderIndex);
+            return;
+        }
         
         // Create gallery container
         const galleryContainer = document.createElement('div');
@@ -2150,14 +2191,13 @@ function setupProjectGalleryAnimations() {
         let sampleImages = [];
         if(currentPage.includes('combles.html')) {
           sampleImages = [
-            '',
-            '',
-            '',
-            ''
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.48_8388e648_ec4mcj.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_8359bcfd_ntkj40.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_cdf0e549_zibiag.jpg'
           ];
         } else if(currentPage.includes('sous-sol.html')) {
           sampleImages = [
-            '',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753973705/Comment-isoler-le-plafond-dun-sous-sol_c7bse4.webp',
             '',
             '',
             ''
@@ -2165,10 +2205,66 @@ function setupProjectGalleryAnimations() {
         } else if(currentPage.includes('ite.html')) {
           sampleImages = [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_916e9840_ssgfnx.jpg',
-            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_1e3d6814_wklpva.jpg',
-            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_cdf0e549_zibiag.jpg',
-            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_8359bcfd_ntkj40.jpg',
-            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.48_8388e648_ec4mcj.jpg'
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_1e3d6814_wklpva.jpg'
+          ];
+        } else if(currentPage.includes('pompe-a-chaleur.html')) {
+          sampleImages = [
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753975790/335878379_206569228718777_3509608465039208200_n-640w_qv3c8h.webp'
+          ];
+        } else if(currentPage.includes('chaudiere.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('climatisation.html')) {
+          sampleImages = [
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753979245/WhatsApp_Image_2025-07-31_at_18.22.18_0d68770d_qca160.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753979245/WhatsApp_Image_2025-07-31_at_18.22.18_1312820a_vxeqgi.jpg'
+          ];
+        } else if(currentPage.includes('ballon-thermodynamique.html')) {
+          sampleImages = [
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753982476/WhatsApp_Image_2025-07-31_at_19.04.23_b49713f3_hlsjak.jpg'
+          ];
+        } else if(currentPage.includes('ballon-electrique.html')) {
+          sampleImages = [
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753983745/WhatsApp_Image_2025-07-31_at_19.41.25_6331350f_oihryp.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753983746/WhatsApp_Image_2025-07-31_at_19.41.26_3c8fe0ef_gn9qln.jpg'
+          ];
+        } else if(currentPage.includes('systeme-solaire-combine.html')) {
+          sampleImages = [
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753978934/WhatsApp_Image_2025-07-31_at_18.18.04_b0c449ee_qlnntr.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753978934/WhatsApp_Image_2025-07-31_at_18.18.04_ec27026e_kuipvc.jpg'
+          ];
+        } else if(currentPage.includes('renovation-dampleur.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('pac-ballon-electrique.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('pac-ssc.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('syndic-copropriete.html')) {
+          sampleImages = [
+
+          ];
+        } else if(currentPage.includes('bailleur-social.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('mairie.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('entrepots.html')) {
+          sampleImages = [
+            ''
+          ];
+        } else if(currentPage.includes('usines.html')) {
+          sampleImages = [
+            ''
           ];
         }
 
@@ -2302,56 +2398,56 @@ function setupProjectGalleryAnimations() {
         // Function to show image by index
         function showImage(index) {
             if (isAnimating) return;
-            isAnimating = true;
+                    isAnimating = true;
             
             const state = galleryStates.get(galleryContainer);
             state.currentIndex = index;
             state.isAnimating = true;
-            
-            // Hide all images
-            images.forEach(img => {
-                img.style.opacity = '0';
-                img.style.transform = 'scale(0.8)';
-                img.style.visibility = 'hidden';
-            });
+                    
+                    // Hide all images
+                    images.forEach(img => {
+                        img.style.opacity = '0';
+                        img.style.transform = 'scale(0.8)';
+                        img.style.visibility = 'hidden';
+                    });
             
             // Update thumbnails
             thumbnails.forEach((thumb, thumbIndex) => {
                 thumb.style.border = thumbIndex === index ? '3px solid #fff' : '3px solid transparent';
                 thumb.style.opacity = thumbIndex === index ? '1' : '0.7';
-            });
-            
-            // Show current image
+                    });
+                    
+                    // Show current image
             const currentImage = images[index];
-            if (!currentImage) {
-                isAnimating = false;
-                return;
-            }
-            
-            currentImage.style.visibility = 'visible';
-            currentImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
-            currentImage.style.opacity = '1';
-            currentImage.style.transform = 'scale(1)';
-            
-            // Add bounce effect
-            setTimeout(() => {
-                if (currentImage) {
-                    currentImage.style.transform = 'scale(1.05)';
+                    if (!currentImage) {
+                        isAnimating = false;
+                        return;
+                    }
+                    
+                    currentImage.style.visibility = 'visible';
+                    currentImage.style.transition = 'all 0.8s cubic-bezier(.4,1.7,.6,.97)';
+                    currentImage.style.opacity = '1';
+                    currentImage.style.transform = 'scale(1)';
+                    
+                    // Add bounce effect
                     setTimeout(() => {
                         if (currentImage) {
-                            currentImage.style.transform = 'scale(1)';
+                            currentImage.style.transform = 'scale(1.05)';
+                            setTimeout(() => {
+                                if (currentImage) {
+                                    currentImage.style.transform = 'scale(1)';
+                                }
+                            }, 150);
                         }
-                    }, 150);
-                }
-            }, 800);
-            
+                    }, 800);
+                    
             // Reset animation flag
-            setTimeout(() => {
-                isAnimating = false;
+                    setTimeout(() => {
+                        isAnimating = false;
                 state.isAnimating = false;
-            }, 1000);
-        }
-        
+                    }, 1000);
+                }
+                
         // Function to show next image
         function showNextImage() {
             const state = galleryStates.get(galleryContainer);
@@ -2390,6 +2486,7 @@ function setupProjectGalleryAnimations() {
         
         // Start with first image
         showImage(0);
+        console.log('✅ Gallery created successfully for placeholder:', placeholderIndex);
     });
     
 
