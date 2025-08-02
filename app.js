@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
 
 
+
     // Mobile detection
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
@@ -172,9 +173,9 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
         
-        // Mobile submenu links with Netlify navigation fix
+        // Mobile and desktop submenu links with Netlify navigation fix
         document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('mobile-submenu-link')) {
+            if (e.target.classList.contains('mobile-submenu-link') || e.target.classList.contains('submenu-link')) {
                 const href = e.target.getAttribute('href');
                 
                 // Handle .html links - let them navigate properly
@@ -335,6 +336,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+
   const resultDiv = document.getElementById('simulation-result');
   if (resultDiv) {
     resultDiv.style.opacity = 0;
@@ -345,7 +348,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Function to load approved reviews from backend
   async function loadApprovedReviews() {
     try {
-      const response = await fetch('http://localhost:3001/api/reviews');
+      const response = await fetch('https://umod-page-acceuil2-server.onrender.com/api/reviews');
       if (!response.ok) {
         console.log('No approved reviews available yet');
         return;
@@ -375,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (index === 0) reviewCard.classList.add('featured');
       
       const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-      const photoUrl = review.photo_url ? (review.photo_url.startsWith('http') ? review.photo_url : `http://localhost:3001${review.photo_url}`) : null;
+      const photoUrl = review.photo_url ? (review.photo_url.startsWith('http') ? review.photo_url : `https://umod-page-acceuil2-server.onrender.com${review.photo_url}`) : null;
       
       reviewCard.innerHTML = `
         ${index === 0 ? '<span class="review-badge">Avis vérifié</span>' : ''}
@@ -1519,7 +1522,7 @@ function enhanceComparisonAnimations() {
         submitBtn.classList.add('loading');
         
         // Send to backend using FormData (for file upload support)
-        const response = await fetch('http://localhost:3001/api/reviews', {
+        const response = await fetch('https://umod-page-acceuil2-server.onrender.com/api/reviews', {
           method: 'POST',
           body: formData
         });
@@ -2236,7 +2239,16 @@ function setupProjectGalleryAnimations() {
           ];
         } else if(currentPage.includes('renovation-dampleur.html')) {
           sampleImages = [
-            ''
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.52_77fe8a85_hdh9ql.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.52_48c7d112_wzijim.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.53_24a521fe_vvdnxb.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.52_88ad884f_ap7a1w.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_33e96005_k4ji0i.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.52_aea55e7a_bn0oua.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_3add43c8_izm5m6.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_14a6f8bd_scjef8.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_3add43c8_izm5m6.jpg',
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_14a6f8bd_scjef8.jpg'
           ];
         } else if(currentPage.includes('pac-ballon-electrique.html')) {
           sampleImages = [
@@ -2583,7 +2595,7 @@ if (contactForm) {
         };
         
         try {
-            const response = await fetch('http://localhost:3001/api/contact', {
+            const response = await fetch('https://umod-page-acceuil2-server.onrender.com/api/contact', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
