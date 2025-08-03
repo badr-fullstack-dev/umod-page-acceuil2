@@ -1989,47 +1989,25 @@ function createMobileTimeline() {
 }
 
 function setupProjectGalleryAnimations() {
-    // Run on the realisations page and submenu pages (combles, sous-sol, ite, pompe-a-chaleur)
-    const isRealisationsPage = window.location.pathname.includes('realisations.html') || 
-                              window.location.href.includes('realisations.html');
-    const isSubmenuPage = window.location.pathname.includes('combles.html') || 
-                         window.location.pathname.includes('sous-sol.html') || 
-                         window.location.pathname.includes('ite.html') ||
-                         window.location.pathname.includes('pompe-a-chaleur.html') ||
-                         window.location.pathname.includes('chaudiere.html') ||
-                         window.location.pathname.includes('climatisation.html') ||
-                         window.location.pathname.includes('ballon-thermodynamique.html') ||
-                         window.location.pathname.includes('ballon-electrique.html') ||
-                         window.location.pathname.includes('systeme-solaire-combine.html') ||
-                         window.location.pathname.includes('renovation-dampleur.html') ||
-                         window.location.pathname.includes('pac-ballon-electrique.html') ||
-                         window.location.pathname.includes('pac-ssc.html') ||
-                         window.location.pathname.includes('syndic-copropriete.html') ||
-                         window.location.pathname.includes('bailleur-social.html') ||
-                         window.location.pathname.includes('mairie.html') ||
-                         window.location.pathname.includes('entrepots.html') ||
-                         window.location.pathname.includes('usines.html') ||
-                         window.location.pathname.includes('autres.html') ||
-                         window.location.href.includes('combles.html') ||
-                         window.location.href.includes('sous-sol.html') ||
-                         window.location.href.includes('ite.html') ||
-                         window.location.href.includes('pompe-a-chaleur.html') ||
-                         window.location.href.includes('chaudiere.html') ||
-                         window.location.href.includes('climatisation.html') ||
-                         window.location.href.includes('ballon-thermodynamique.html') ||
-                         window.location.href.includes('ballon-electrique.html') ||
-                         window.location.href.includes('systeme-solaire-combine.html') ||
-                         window.location.href.includes('renovation-dampleur.html') ||
-                         window.location.href.includes('pac-ballon-electrique.html') ||
-                         window.location.href.includes('pac-ssc.html') ||
-                         window.location.href.includes('syndic-copropriete.html') ||
-                         window.location.href.includes('bailleur-social.html') ||
-                         window.location.href.includes('mairie.html') ||
-                         window.location.href.includes('entrepots.html') ||
-                         window.location.href.includes('usines.html') ||
-                         window.location.href.includes('autres.html');
+    const currentPage = window.location.pathname;
     
-    if (!isRealisationsPage && !isSubmenuPage) {
+    // Only run on specific pages that need gallery functionality
+    const pagesWithGalleries = [
+        'realisations.html',
+        'combles.html',
+        'sous-sol.html', 
+        'ite.html',
+        'pompe-a-chaleur.html',
+        'climatisation.html',
+        'ballon-thermodynamique.html',
+        'ballon-electrique.html',
+        'systeme-solaire-combine.html',
+        'renovation-dampleur.html',
+        'pac-ssc.html'
+    ];
+    
+    const shouldRun = pagesWithGalleries.some(page => currentPage.includes(page));
+    if (!shouldRun) {
         return;
     }
 
@@ -2042,13 +2020,21 @@ function setupProjectGalleryAnimations() {
     console.log('🔍 setupProjectGalleryAnimations - Gallery containers found:', galleryContainers.length);
     console.log('🔍 setupProjectGalleryAnimations - Media placeholders found:', mediaPlaceholders.length);
     
-    // Process gallery containers (realisations page)
-    galleryContainers.forEach((container, containerIndex) => {
-        const images = container.querySelectorAll('.gallery-image');
-        const projectGallery = container.closest('.project-gallery');
-        const prevBtn = projectGallery ? projectGallery.querySelector('.gallery-prev') : null;
-        const nextBtn = projectGallery ? projectGallery.querySelector('.gallery-next') : null;
-        const thumbnails = projectGallery ? projectGallery.querySelectorAll('.thumbnail-item') : [];
+            // Process gallery containers (realisations page)
+        galleryContainers.forEach((container, containerIndex) => {
+            const images = container.querySelectorAll('.gallery-image');
+            const projectGallery = container.closest('.project-gallery');
+            const prevBtn = projectGallery ? projectGallery.querySelector('.gallery-prev') : null;
+            const nextBtn = projectGallery ? projectGallery.querySelector('.gallery-next') : null;
+            const thumbnails = projectGallery ? projectGallery.querySelectorAll('.thumbnail-item') : [];
+            
+            console.log(`🔍 Gallery ${containerIndex}:`, {
+                imagesCount: images.length,
+                projectGallery: !!projectGallery,
+                prevBtn: !!prevBtn,
+                nextBtn: !!nextBtn,
+                thumbnailsCount: thumbnails.length
+            });
         
         // Set the data-image-count attribute based on the number of images
         container.setAttribute('data-image-count', images.length.toString());
@@ -2071,6 +2057,7 @@ function setupProjectGalleryAnimations() {
         
         // Function to show image by index
         function showImage(index) {
+            console.log(`🔍 showImage called for gallery ${containerIndex}, index: ${index}`);
             if (isAnimating) return; // Prevent overlapping animations
             isAnimating = true;
             
@@ -2138,7 +2125,9 @@ function setupProjectGalleryAnimations() {
         
         // Navigation button event listeners
         if (prevBtn) {
+            console.log(`🔍 Adding prev button listener to gallery ${containerIndex}`);
             prevBtn.addEventListener('click', (e) => {
+                console.log(`🔍 Prev button clicked for gallery ${containerIndex}`);
                 e.preventDefault();
                 e.stopPropagation();
                 showPrevImage();
@@ -2146,10 +2135,12 @@ function setupProjectGalleryAnimations() {
         }
         
         if (nextBtn) {
+            console.log(`🔍 Adding next button listener to gallery ${containerIndex}`);
             nextBtn.addEventListener('click', (e) => {
+                console.log(`🔍 Next button clicked for gallery ${containerIndex}`);
                 e.preventDefault();
                 e.stopPropagation();
-        showNextImage();
+                showNextImage();
             });
         }
         
@@ -2168,61 +2159,41 @@ function setupProjectGalleryAnimations() {
         showImage(0);
     });
     
-    // Process media-placeholder containers (submenu pages)
-    mediaPlaceholders.forEach((placeholder, placeholderIndex) => {
-        console.log('🔍 Processing media placeholder:', placeholderIndex, placeholder);
-        // Convert media-placeholder to gallery structure
-        const presentationMedia = placeholder.closest('.presentation-media') || placeholder.closest('.example-chantier-media');
-        if (!presentationMedia) {
-            console.log('⚠️ No .presentation-media or .example-chantier-media found for placeholder:', placeholderIndex);
-            return;
-        }
-        
-        // Get current page and define images only for pages that should have galleries
-        const currentPage = window.location.pathname;
-        let sampleImages = [];
-        
-        // Only define images for pages that actually have them
-        if(currentPage.includes('combles.html')) {
-          sampleImages = [
+    // Process media-placeholder containers (submenu pages) - ONLY for pages with actual images
+    
+    // Define which pages should have galleries and their images
+    const pageImages = {
+        'combles.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.48_8388e648_ec4mcj.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_8359bcfd_ntkj40.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_cdf0e549_zibiag.jpg'
-          ];
-        } else if(currentPage.includes('sous-sol.html')) {
-          sampleImages = [
+        ],
+        'sous-sol.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753973705/Comment-isoler-le-plafond-dun-sous-sol_c7bse4.webp'
-          ];
-        } else if(currentPage.includes('ite.html')) {
-          sampleImages = [
+        ],
+        'ite.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_916e9840_ssgfnx.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.47_1e3d6814_wklpva.jpg'
-          ];
-        } else if(currentPage.includes('pompe-a-chaleur.html')) {
-          sampleImages = [
+        ],
+        'pompe-a-chaleur.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753975790/335878379_206569228718777_3509608465039208200_n-640w_qv3c8h.webp'
-          ];
-        } else if(currentPage.includes('climatisation.html')) {
-          sampleImages = [
+        ],
+        'climatisation.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753979245/WhatsApp_Image_2025-07-31_at_18.22.18_0d68770d_qca160.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753979245/WhatsApp_Image_2025-07-31_at_18.22.18_1312820a_vxeqgi.jpg'
-          ];
-        } else if(currentPage.includes('ballon-thermodynamique.html')) {
-          sampleImages = [
+        ],
+        'ballon-thermodynamique.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753982476/WhatsApp_Image_2025-07-31_at_19.04.23_b49713f3_hlsjak.jpg'
-          ];
-        } else if(currentPage.includes('ballon-electrique.html')) {
-          sampleImages = [
+        ],
+        'ballon-electrique.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753983745/WhatsApp_Image_2025-07-31_at_19.41.25_6331350f_oihryp.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753983746/WhatsApp_Image_2025-07-31_at_19.41.26_3c8fe0ef_gn9qln.jpg'
-          ];
-        } else if(currentPage.includes('systeme-solaire-combine.html')) {
-          sampleImages = [
+        ],
+        'systeme-solaire-combine.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753978934/WhatsApp_Image_2025-07-31_at_18.18.04_b0c449ee_qlnntr.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753978934/WhatsApp_Image_2025-07-31_at_18.18.04_ec27026e_kuipvc.jpg'
-          ];
-        } else if(currentPage.includes('renovation-dampleur.html')) {
-          sampleImages = [
+        ],
+        'renovation-dampleur.html': [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.52_77fe8a85_hdh9ql.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.52_48c7d112_wzijim.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167166/WhatsApp_Image_2025-08-02_at_19.47.53_24a521fe_vvdnxb.jpg',
@@ -2233,38 +2204,39 @@ function setupProjectGalleryAnimations() {
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_14a6f8bd_scjef8.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_3add43c8_izm5m6.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_14a6f8bd_scjef8.jpg'
-          ];
-        } else if(currentPage.includes('pac-ssc.html')) {
-          // Only PAC + SSC should show "Bientôt disponible"
-          sampleImages = [];
-        } else {
-          // For all other pages, don't process at all
-          return;
-        }
-
-        // If no images, only show "Bientôt disponible" for PAC + SSC page
-        if (sampleImages.length === 0) {
-            if (currentPage.includes('pac-ssc.html')) {
-                return; // Don't create gallery, keep the original "Bientôt disponible" message
-            } else {
-                return; // Don't process other pages with no images
+        ]
+    };
+    
+    // Find the current page key
+    const currentPageKey = Object.keys(pageImages).find(key => currentPage.includes(key));
+    
+    // Only process if this page should have a gallery
+    if (currentPageKey) {
+        const sampleImages = pageImages[currentPageKey];
+        
+        mediaPlaceholders.forEach((placeholder, placeholderIndex) => {
+            console.log('🔍 Processing media placeholder:', placeholderIndex, placeholder);
+            // Convert media-placeholder to gallery structure
+            const presentationMedia = placeholder.closest('.presentation-media') || placeholder.closest('.example-chantier-media');
+            if (!presentationMedia) {
+                console.log('⚠️ No .presentation-media or .example-chantier-media found for placeholder:', placeholderIndex);
+                return;
             }
-        }
-        
-        // Create gallery container only for pages with images
-        const galleryContainer = document.createElement('div');
-        galleryContainer.className = 'gallery-container';
-        galleryContainer.style.position = 'relative';
-        galleryContainer.style.width = '100%';
-        galleryContainer.style.height = '100%';
-        galleryContainer.style.borderRadius = '20px';
-        galleryContainer.style.overflow = 'hidden';
-        galleryContainer.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))';
-        galleryContainer.style.backdropFilter = 'blur(10px)';
-        galleryContainer.style.border = '1px solid rgba(255,255,255,0.2)';
-        
-        // Set the data-image-count attribute based on the number of images
-        galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
+            
+            // Create gallery container
+            const galleryContainer = document.createElement('div');
+            galleryContainer.className = 'gallery-container';
+            galleryContainer.style.position = 'relative';
+            galleryContainer.style.width = '100%';
+            galleryContainer.style.height = '100%';
+            galleryContainer.style.borderRadius = '20px';
+            galleryContainer.style.overflow = 'hidden';
+            galleryContainer.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))';
+            galleryContainer.style.backdropFilter = 'blur(10px)';
+            galleryContainer.style.border = '1px solid rgba(255,255,255,0.2)';
+            
+            // Set the data-image-count attribute based on the number of images
+            galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
 
         // Create gallery images
         sampleImages.forEach((src, index) => {
@@ -2490,6 +2462,7 @@ function setupProjectGalleryAnimations() {
     return () => {
         galleryStates.clear();
     };
+}
 }
 
 // Custom validation for contact form
