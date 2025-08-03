@@ -260,18 +260,35 @@ h1 {
   max-width: 100%;
   display: block;
   margin: 0;
-  padding: 8px 0;
-  background: linear-gradient(90deg, #50c878, #3b82f6, #8b5cf6);
+  padding: 12px 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
   color: #fff;
   font-size: 1.1rem;
   font-weight: 600;
-  border: 2px solid #50c878;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(.4,1.7,.6,.97);
   margin-top: 8px;
   margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.continue-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.continue-btn:hover::before {
+  left: 100%;
 }
 
 @keyframes btn-bounce {
@@ -283,10 +300,8 @@ h1 {
 }
 
 .continue-btn:hover {
-  background: linear-gradient(90deg, #8b5cf6, #3b82f6, #50c878);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3),
-              0 0 0 1px rgba(80, 200, 120, 0.3);
-  border: 2px solid #50c878;
+  background: linear-gradient(135deg, #764ba2 0%, #f093fb 50%, #667eea 100%);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
   animation: btn-bounce 0.4s cubic-bezier(.68,-0.55,.27,1.55);
   transform: translateY(-2px);
 }
@@ -469,6 +484,103 @@ h1 {
 
 #secteur-autre-input {
   font-weight: bold;
+}
+
+/* Fix for black text issues */
+.questionnaire-form * {
+  color: inherit !important;
+}
+
+.questionnaire-form h1,
+.questionnaire-form h2,
+.questionnaire-form h3,
+.questionnaire-form h4,
+.questionnaire-form h5,
+.questionnaire-form h6 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.questionnaire-form p,
+.questionnaire-form span,
+.questionnaire-form div,
+.questionnaire-form label {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.questionnaire-form .question-subtext {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.questionnaire-form .option-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.questionnaire-form .surface-input {
+  color: #ffffff !important;
+}
+
+.questionnaire-form .surface-input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.questionnaire-form .continue-btn,
+.questionnaire-form .previous-btn {
+  color: #ffffff !important;
+}
+
+.questionnaire-form .error-message {
+  color: #ff6b6b !important;
+}
+
+/* Preserve DPE letter colors */
+.questionnaire-form .icon-placeholder[style*="color:"] {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#388e3c"] {
+  color: #388e3c !important;
+  -webkit-text-fill-color: #388e3c !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#43a047"] {
+  color: #43a047 !important;
+  -webkit-text-fill-color: #43a047 !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#cddc39"] {
+  color: #cddc39 !important;
+  -webkit-text-fill-color: #cddc39 !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#ffeb3b"] {
+  color: #ffeb3b !important;
+  -webkit-text-fill-color: #ffeb3b !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#ffd600"] {
+  color: #ffd600 !important;
+  -webkit-text-fill-color: #ffd600 !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#ff9800"] {
+  color: #ff9800 !important;
+  -webkit-text-fill-color: #ff9800 !important;
+}
+
+.questionnaire-form .icon-placeholder[style*="color:#f44336"] {
+  color: #f44336 !important;
+  -webkit-text-fill-color: #f44336 !important;
+}
+
+/* Override any print styles that might affect the calculateur */
+@media screen {
+  .questionnaire-form,
+  .questionnaire-form * {
+    color: inherit !important;
+  }
 }
 
 @media (max-width: 800px) {

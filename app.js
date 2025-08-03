@@ -2283,6 +2283,11 @@ function setupProjectGalleryAnimations() {
         // Set the data-image-count attribute based on the number of images
         galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
 
+        // If no images, keep the original placeholder content
+        if (sampleImages.length === 0 || (sampleImages.length === 1 && sampleImages[0] === '')) {
+            return; // Don't create gallery, keep the original "Bientôt disponible" message
+        }
+
         // Create gallery images
         sampleImages.forEach((src, index) => {
             const galleryImage = document.createElement('div');
