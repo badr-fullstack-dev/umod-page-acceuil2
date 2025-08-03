@@ -1990,7 +1990,7 @@ function createMobileTimeline() {
 
 function setupProjectGalleryAnimations() {
     const currentPage = window.location.pathname;
-    console.log('🔍 setupProjectGalleryAnimations - Current page:', currentPage);
+
     
     // Only run on specific pages that need gallery functionality
     const pagesWithGalleries = [
@@ -2007,12 +2007,13 @@ function setupProjectGalleryAnimations() {
         'pac-ssc.html'
     ];
     
-    const shouldRun = pagesWithGalleries.some(page => currentPage.includes(page));
-    console.log('🔍 setupProjectGalleryAnimations - Should run:', shouldRun);
-    console.log('🔍 setupProjectGalleryAnimations - Pages with galleries:', pagesWithGalleries);
+    // Check if current page matches any of the gallery pages (with or without .html extension)
+    const shouldRun = pagesWithGalleries.some(page => {
+        const pageName = page.replace('.html', '');
+        return currentPage.includes(pageName);
+    });
     
     if (!shouldRun) {
-        console.log('🔍 setupProjectGalleryAnimations - Function not running on this page');
         return;
     }
 
@@ -2022,9 +2023,7 @@ function setupProjectGalleryAnimations() {
     const intervals = new Map(); // Store intervals to clear them later
     const galleryStates = new Map(); // Store gallery state for each container
     
-    console.log('🔍 setupProjectGalleryAnimations - Gallery containers found:', galleryContainers.length);
-    console.log('🔍 setupProjectGalleryAnimations - Media placeholders found:', mediaPlaceholders.length);
-    console.log('🔍 setupProjectGalleryAnimations - Media placeholders:', mediaPlaceholders);
+
     
             // Process gallery containers (realisations page)
         galleryContainers.forEach((container, containerIndex) => {
@@ -2034,18 +2033,7 @@ function setupProjectGalleryAnimations() {
             const nextBtn = projectGallery ? projectGallery.querySelector('.gallery-next') : null;
             const thumbnails = projectGallery ? projectGallery.querySelectorAll('.thumbnail-item') : [];
             
-            console.log(`🔍 Gallery ${containerIndex}:`, {
-                imagesCount: images.length,
-                projectGallery: !!projectGallery,
-                prevBtn: !!prevBtn,
-                nextBtn: !!nextBtn,
-                thumbnailsCount: thumbnails.length
-            });
-            
-            console.log(`🔍 Gallery ${containerIndex} - Project gallery element:`, projectGallery);
-            console.log(`🔍 Gallery ${containerIndex} - Prev button:`, prevBtn);
-            console.log(`🔍 Gallery ${containerIndex} - Next button:`, nextBtn);
-            console.log(`🔍 Gallery ${containerIndex} - Thumbnails:`, thumbnails);
+
         
         // Set the data-image-count attribute based on the number of images
         container.setAttribute('data-image-count', images.length.toString());
@@ -2068,7 +2056,6 @@ function setupProjectGalleryAnimations() {
         
         // Function to show image by index
         function showImage(index) {
-            console.log(`🔍 showImage called for gallery ${containerIndex}, index: ${index}`);
             if (isAnimating) return; // Prevent overlapping animations
             isAnimating = true;
             
@@ -2219,20 +2206,17 @@ function setupProjectGalleryAnimations() {
         ]
     };
     
-    console.log('🔍 setupProjectGalleryAnimations - Page images keys:', Object.keys(pageImages));
+
     
-    // Find the current page key
-    const currentPageKey = Object.keys(pageImages).find(key => currentPage.includes(key));
-    console.log('🔍 setupProjectGalleryAnimations - Current page key:', currentPageKey);
+    // Find the current page key (with or without .html extension)
+    const currentPageKey = Object.keys(pageImages).find(key => {
+        const pageName = key.replace('.html', '');
+        return currentPage.includes(pageName);
+    });
     
     // Only process if this page should have a gallery
     if (currentPageKey) {
         const sampleImages = pageImages[currentPageKey];
-        console.log('🔍 setupProjectGalleryAnimations - Processing page with images:', currentPageKey, 'Images count:', sampleImages.length);
-    } else {
-        console.log('🔍 setupProjectGalleryAnimations - No currentPageKey found, not processing media placeholders');
-        console.log('🔍 setupProjectGalleryAnimations - This means the page is not in the pageImages object');
-    }
         
         mediaPlaceholders.forEach((placeholder, placeholderIndex) => {
             console.log('🔍 Processing media placeholder:', placeholderIndex, placeholder);
@@ -2487,6 +2471,8 @@ function setupProjectGalleryAnimations() {
     };
 }
 
+}
+
 // Custom validation for contact form
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
@@ -2612,6 +2598,8 @@ if (contactForm) {
         });
     });
 }
+
+// Contact form setup
 
 // --- Timeline Grid Progress Animation (CSS Variable Fix) ---
 document.addEventListener('DOMContentLoaded', function() {
