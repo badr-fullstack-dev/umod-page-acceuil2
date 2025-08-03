@@ -1990,6 +1990,7 @@ function createMobileTimeline() {
 
 function setupProjectGalleryAnimations() {
     const currentPage = window.location.pathname;
+    console.log('🔍 setupProjectGalleryAnimations - Current page:', currentPage);
     
     // Only run on specific pages that need gallery functionality
     const pagesWithGalleries = [
@@ -2007,7 +2008,11 @@ function setupProjectGalleryAnimations() {
     ];
     
     const shouldRun = pagesWithGalleries.some(page => currentPage.includes(page));
+    console.log('🔍 setupProjectGalleryAnimations - Should run:', shouldRun);
+    console.log('🔍 setupProjectGalleryAnimations - Pages with galleries:', pagesWithGalleries);
+    
     if (!shouldRun) {
+        console.log('🔍 setupProjectGalleryAnimations - Function not running on this page');
         return;
     }
 
@@ -2019,6 +2024,7 @@ function setupProjectGalleryAnimations() {
     
     console.log('🔍 setupProjectGalleryAnimations - Gallery containers found:', galleryContainers.length);
     console.log('🔍 setupProjectGalleryAnimations - Media placeholders found:', mediaPlaceholders.length);
+    console.log('🔍 setupProjectGalleryAnimations - Media placeholders:', mediaPlaceholders);
     
             // Process gallery containers (realisations page)
         galleryContainers.forEach((container, containerIndex) => {
@@ -2035,6 +2041,11 @@ function setupProjectGalleryAnimations() {
                 nextBtn: !!nextBtn,
                 thumbnailsCount: thumbnails.length
             });
+            
+            console.log(`🔍 Gallery ${containerIndex} - Project gallery element:`, projectGallery);
+            console.log(`🔍 Gallery ${containerIndex} - Prev button:`, prevBtn);
+            console.log(`🔍 Gallery ${containerIndex} - Next button:`, nextBtn);
+            console.log(`🔍 Gallery ${containerIndex} - Thumbnails:`, thumbnails);
         
         // Set the data-image-count attribute based on the number of images
         container.setAttribute('data-image-count', images.length.toString());
@@ -2160,6 +2171,7 @@ function setupProjectGalleryAnimations() {
     });
     
     // Process media-placeholder containers (submenu pages) - ONLY for pages with actual images
+    console.log('🔍 setupProjectGalleryAnimations - Processing media placeholders');
     
     // Define which pages should have galleries and their images
     const pageImages = {
@@ -2207,15 +2219,26 @@ function setupProjectGalleryAnimations() {
         ]
     };
     
+    console.log('🔍 setupProjectGalleryAnimations - Page images keys:', Object.keys(pageImages));
+    
     // Find the current page key
     const currentPageKey = Object.keys(pageImages).find(key => currentPage.includes(key));
+    console.log('🔍 setupProjectGalleryAnimations - Current page key:', currentPageKey);
     
     // Only process if this page should have a gallery
     if (currentPageKey) {
         const sampleImages = pageImages[currentPageKey];
+        console.log('🔍 setupProjectGalleryAnimations - Processing page with images:', currentPageKey, 'Images count:', sampleImages.length);
+    } else {
+        console.log('🔍 setupProjectGalleryAnimations - No currentPageKey found, not processing media placeholders');
+        console.log('🔍 setupProjectGalleryAnimations - This means the page is not in the pageImages object');
+    }
         
         mediaPlaceholders.forEach((placeholder, placeholderIndex) => {
             console.log('🔍 Processing media placeholder:', placeholderIndex, placeholder);
+            console.log('🔍 Media placeholder classes:', placeholder.className);
+            console.log('🔍 Media placeholder has loading class:', placeholder.classList.contains('loading'));
+            
             // Convert media-placeholder to gallery structure
             const presentationMedia = placeholder.closest('.presentation-media') || placeholder.closest('.example-chantier-media');
             if (!presentationMedia) {
@@ -2462,7 +2485,6 @@ function setupProjectGalleryAnimations() {
     return () => {
         galleryStates.clear();
     };
-}
 }
 
 // Custom validation for contact form
