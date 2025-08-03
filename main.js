@@ -2045,9 +2045,10 @@ function setupProjectGalleryAnimations() {
     // Process gallery containers (realisations page)
     galleryContainers.forEach((container, containerIndex) => {
         const images = container.querySelectorAll('.gallery-image');
-        const prevBtn = container.parentElement.querySelector('.gallery-prev');
-        const nextBtn = container.parentElement.querySelector('.gallery-next');
-        const thumbnails = container.parentElement.querySelectorAll('.thumbnail-item');
+        const projectGallery = container.closest('.project-gallery');
+        const prevBtn = projectGallery ? projectGallery.querySelector('.gallery-prev') : null;
+        const nextBtn = projectGallery ? projectGallery.querySelector('.gallery-next') : null;
+        const thumbnails = projectGallery ? projectGallery.querySelectorAll('.thumbnail-item') : [];
         
         // Set the data-image-count attribute based on the number of images
         container.setAttribute('data-image-count', images.length.toString());
@@ -2177,21 +2178,11 @@ function setupProjectGalleryAnimations() {
             return;
         }
         
-        // Create gallery container
-        const galleryContainer = document.createElement('div');
-        galleryContainer.className = 'gallery-container';
-        galleryContainer.style.position = 'relative';
-        galleryContainer.style.width = '100%';
-        galleryContainer.style.borderRadius = '20px';
-        galleryContainer.style.overflow = 'hidden';
-        galleryContainer.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))';
-        galleryContainer.style.backdropFilter = 'blur(10px)';
-        galleryContainer.style.border = '1px solid rgba(255,255,255,0.2)';
-        
-        // Create sample images (you can replace these with actual images)
+        // Get current page and define images only for pages that should have galleries
         const currentPage = window.location.pathname;
-
         let sampleImages = [];
+        
+        // Only define images for pages that actually have them
         if(currentPage.includes('combles.html')) {
           sampleImages = [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753865773/WhatsApp_Image_2025-07-29_at_19.30.48_8388e648_ec4mcj.jpg',
@@ -2200,10 +2191,7 @@ function setupProjectGalleryAnimations() {
           ];
         } else if(currentPage.includes('sous-sol.html')) {
           sampleImages = [
-            'https://res.cloudinary.com/dzadublkk/image/upload/v1753973705/Comment-isoler-le-plafond-dun-sous-sol_c7bse4.webp',
-            '',
-            '',
-            ''
+            'https://res.cloudinary.com/dzadublkk/image/upload/v1753973705/Comment-isoler-le-plafond-dun-sous-sol_c7bse4.webp'
           ];
         } else if(currentPage.includes('ite.html')) {
           sampleImages = [
@@ -2213,10 +2201,6 @@ function setupProjectGalleryAnimations() {
         } else if(currentPage.includes('pompe-a-chaleur.html')) {
           sampleImages = [
             'https://res.cloudinary.com/dzadublkk/image/upload/v1753975790/335878379_206569228718777_3509608465039208200_n-640w_qv3c8h.webp'
-          ];
-        } else if(currentPage.includes('chaudiere.html')) {
-          sampleImages = [
-            ''
           ];
         } else if(currentPage.includes('climatisation.html')) {
           sampleImages = [
@@ -2250,50 +2234,37 @@ function setupProjectGalleryAnimations() {
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_3add43c8_izm5m6.jpg',
             'https://res.cloudinary.com/dzadublkk/image/upload/v1754167165/WhatsApp_Image_2025-08-02_at_19.47.52_14a6f8bd_scjef8.jpg'
           ];
-        } else if(currentPage.includes('pac-ballon-electrique.html')) {
-          sampleImages = [
-            ''
-          ];
         } else if(currentPage.includes('pac-ssc.html')) {
-          sampleImages = [
-            ''
-          ];
-        } else if(currentPage.includes('syndic-copropriete.html')) {
-          sampleImages = [
-
-          ];
-        } else if(currentPage.includes('bailleur-social.html')) {
-          sampleImages = [
-            ''
-          ];
-        } else if(currentPage.includes('mairie.html')) {
-          sampleImages = [
-            ''
-          ];
-        } else if(currentPage.includes('entrepots.html')) {
-          sampleImages = [
-            ''
-          ];
-        } else if(currentPage.includes('usines.html')) {
-          sampleImages = [
-            ''
-          ];
+          // Only PAC + SSC should show "Bientôt disponible"
+          sampleImages = [];
+        } else {
+          // For all other pages, don't process at all
+          return;
         }
 
-        // Set the data-image-count attribute based on the number of images
-        galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
-
         // If no images, only show "Bientôt disponible" for PAC + SSC page
-        if (sampleImages.length === 0 || (sampleImages.length === 1 && sampleImages[0] === '')) {
-            // Only apply "Bientôt disponible" logic for PAC + SSC page
+        if (sampleImages.length === 0) {
             if (currentPage.includes('pac-ssc.html')) {
                 return; // Don't create gallery, keep the original "Bientôt disponible" message
             } else {
-                // For other pages with no images, don't create gallery but also don't show "Bientôt disponible"
-                // Just return without doing anything
-                return;
+                return; // Don't process other pages with no images
             }
         }
+        
+        // Create gallery container only for pages with images
+        const galleryContainer = document.createElement('div');
+        galleryContainer.className = 'gallery-container';
+        galleryContainer.style.position = 'relative';
+        galleryContainer.style.width = '100%';
+        galleryContainer.style.height = '100%';
+        galleryContainer.style.borderRadius = '20px';
+        galleryContainer.style.overflow = 'hidden';
+        galleryContainer.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))';
+        galleryContainer.style.backdropFilter = 'blur(10px)';
+        galleryContainer.style.border = '1px solid rgba(255,255,255,0.2)';
+        
+        // Set the data-image-count attribute based on the number of images
+        galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
 
         // Create gallery images
         sampleImages.forEach((src, index) => {
