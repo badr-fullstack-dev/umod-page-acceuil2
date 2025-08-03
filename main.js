@@ -2283,9 +2283,16 @@ function setupProjectGalleryAnimations() {
         // Set the data-image-count attribute based on the number of images
         galleryContainer.setAttribute('data-image-count', sampleImages.length.toString());
 
-        // If no images, keep the original placeholder content
+        // If no images, only show "Bientôt disponible" for PAC + SSC page
         if (sampleImages.length === 0 || (sampleImages.length === 1 && sampleImages[0] === '')) {
-            return; // Don't create gallery, keep the original "Bientôt disponible" message
+            // Only apply "Bientôt disponible" logic for PAC + SSC page
+            if (currentPage.includes('pac-ssc.html')) {
+                return; // Don't create gallery, keep the original "Bientôt disponible" message
+            } else {
+                // For other pages with no images, don't create gallery but also don't show "Bientôt disponible"
+                // Just return without doing anything
+                return;
+            }
         }
 
         // Create gallery images
