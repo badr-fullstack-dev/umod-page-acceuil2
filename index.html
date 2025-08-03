@@ -821,7 +821,29 @@
           </div>
         </div>
         
-        <script src="https://cdn.jsdelivr.net/npm/iframe-resizer/js/iframeResizer.contentWindow.min.js"></script>
+
+        <!-- Chatbot Widget -->
+        <div class="chatbot-widget" id="chatbot-widget">
+            <div class="chatbot-toggle" id="chatbot-toggle">
+                <span class="chatbot-icon">💬</span>
+                <span class="chatbot-label">Chat</span>
+            </div>
+            <div class="chatbot-container" id="chatbot-container">
+                <div class="chatbot-header">
+                    <span class="chatbot-title">Assistant UMOD</span>
+                    <button class="chatbot-close" id="chatbot-close">✕</button>
+                </div>
+                <iframe
+                    src="https://silver-youtiao-07a6b0.netlify.app"
+                    class="chatbot-iframe"
+                    id="chatbot-iframe"
+                    frameborder="0"
+                    allow="microphone; camera"
+                    title="UMOD Assistant">
+                </iframe>
+            </div>
+        </div>
+
         <script src="main.js"></script>
     </body>
     </html>

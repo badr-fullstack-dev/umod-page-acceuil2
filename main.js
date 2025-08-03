@@ -1322,12 +1322,22 @@ function enhanceComparisonAnimations() {
     star.addEventListener('mouseenter', () => {
       reviewStars.forEach((s, i) => {
         s.classList.toggle('selected', i <= index);
+        // Add rating-specific class for visual feedback
+        s.classList.remove('rating-1', 'rating-2', 'rating-3', 'rating-4', 'rating-5');
+        if (i <= index) {
+          s.classList.add(`rating-${index + 1}`);
+        }
       });
     });
     
     star.addEventListener('mouseleave', () => {
       reviewStars.forEach((s, i) => {
         s.classList.toggle('selected', i < selectedRating);
+        // Remove rating-specific classes and apply selected rating
+        s.classList.remove('rating-1', 'rating-2', 'rating-3', 'rating-4', 'rating-5');
+        if (i < selectedRating) {
+          s.classList.add(`rating-${selectedRating}`);
+        }
       });
     });
     
@@ -1335,6 +1345,11 @@ function enhanceComparisonAnimations() {
       selectedRating = index + 1;
       reviewStars.forEach((s, i) => {
         s.classList.toggle('selected', i < selectedRating);
+        // Remove rating-specific classes and apply selected rating
+        s.classList.remove('rating-1', 'rating-2', 'rating-3', 'rating-4', 'rating-5');
+        if (i < selectedRating) {
+          s.classList.add(`rating-${selectedRating}`);
+        }
       });
       
       // Clear star rating error when user selects
@@ -2664,7 +2679,59 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
-
-
-
+// Chatbot Widget Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const chatbotWidget = document.getElementById('chatbot-widget');
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const chatbotContainer = document.getElementById('chatbot-container');
+    const chatbotClose = document.getElementById('chatbot-close');
+    
+    if (!chatbotWidget || !chatbotToggle || !chatbotContainer || !chatbotClose) {
+        console.warn('Chatbot elements not found');
+        return;
+    }
+    
+    // Toggle chatbot visibility
+    function toggleChatbot() {
+        const isActive = chatbotContainer.classList.contains('active');
+        
+        if (isActive) {
+            chatbotContainer.classList.remove('active');
+            chatbotToggle.setAttribute('aria-expanded', 'false');
+        } else {
+            chatbotContainer.classList.add('active');
+            chatbotToggle.setAttribute('aria-expanded', 'true');
+        }
+    }
+    
+    // Event listeners
+    chatbotToggle.addEventListener('click', toggleChatbot);
+    chatbotClose.addEventListener('click', toggleChatbot);
+    
+    // Close chatbot when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!chatbotWidget.contains(event.target) && chatbotContainer.classList.contains('active')) {
+            toggleChatbot();
+        }
+    });
+    
+    // Close chatbot on escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && chatbotContainer.classList.contains('active')) {
+            toggleChatbot();
+        }
+    });
+    
+    // Handle iframe load
+    const chatbotIframe = document.getElementById('chatbot-iframe');
+    if (chatbotIframe) {
+        chatbotIframe.addEventListener('load', function() {
+            console.log('Chatbot iframe loaded successfully');
+        });
+        
+        chatbotIframe.addEventListener('error', function() {
+            console.error('Failed to load chatbot iframe');
+        });
+    }
+});
 
