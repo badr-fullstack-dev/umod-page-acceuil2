@@ -9761,7 +9761,7 @@ a.card-cta:focus {
     }
 }
 
-/* Chatbot iframe - hidden by default, only show when needed */
+/* Chatbot iframe - always visible */
 #umod-chatbot {
     position: fixed;
     bottom: 20px;
@@ -9770,11 +9770,6 @@ a.card-cta:focus {
     height: 600px;
     border: none;
     z-index: 9999;
-    display: none; /* Hidden by default */
-    pointer-events: none; /* Don't block interactions when hidden */
-}
-
-#umod-chatbot.visible {
     display: block;
     pointer-events: auto;
 }

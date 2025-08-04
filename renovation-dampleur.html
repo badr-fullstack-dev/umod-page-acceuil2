@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="ChatBot.css">
 </head>
 <body class="renovation-dampleur">
     <!-- Header -->
@@ -294,14 +297,36 @@
         </div>
     </footer>
 
-            <script src="main.js"></script>
-        <iframe
-        id="umod-chatbot"
-        src="https://silver-youtiao-07a6b0.netlify.app"
-        style="position: fixed; bottom: 20px; right: 20px; width: 500px; height: 600px; border: none; z-index: 9999;"
-        frameborder="0"
-        allow="microphone; camera"
-        title="UMOD Assistant"
-        ></iframe>
+    <!-- Chatbot HTML -->
+    <div class="chatbot-bubble" id="chatbot-bubble" title="Discuter avec UMOD">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#fff"/>
+          <ellipse cx="12" cy="18" rx="3" ry="4" fill="#2bb6a8"/>
+          <ellipse cx="24" cy="18" rx="3" ry="4" fill="#2bb6a8"/>
+          <circle cx="12" cy="18" r="1.2" fill="#fff"/>
+          <circle cx="24" cy="18" r="1.2" fill="#fff"/>
+          <path d="M14 25 Q18 29 22 25" stroke="#2bb6a8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="chatbot-container" id="chatbot-container">
+          <header class="logo" id="logo">
+              <div class="Title-Logo-container">
+                  <img src="https://res.cloudinary.com/dzadublkk/image/upload/v1753866202/Logo-UMOD-removebg-preview-1_alnvph.png" alt="UMOD Logo" class="umod-logo-img" />
+                  <span class="support-assistant-title">Support Assistant</span>
+              </div>
+              <i class="fa-solid fa-chevron-down" id="minimize-button" title="Minimize chatbot" aria-label="Minimize chatbot"></i>
+              <i class="fa-solid fa-xmark" id="close-button" title="Close chatbot" aria-label="Close chatbot"></i>
+          </header>
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-container">
+              <input type="text" id="user-input" class="user-input" placeholder="Écrivez votre message...">
+              <button class="send-button" id="send-button"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+      </div>
+      <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+      <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+      <script src="ChatBot.js"></script>
+      <script src="main.js"></script>
     </body>
     </html> 

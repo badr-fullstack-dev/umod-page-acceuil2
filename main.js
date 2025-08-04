@@ -2679,39 +2679,12 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
-// Chatbot functionality - only show when needed
+// Chatbot functionality - always visible
 document.addEventListener('DOMContentLoaded', function() {
     const chatbot = document.getElementById('umod-chatbot');
     if (!chatbot) return;
-    
-    // Hide chatbot by default
-    chatbot.style.display = 'none';
-    chatbot.style.pointerEvents = 'none';
-    
-    // Show chatbot only when user interacts with specific elements
-    // For example, when clicking on contact buttons or after a delay
-    const contactButtons = document.querySelectorAll('.footer-contact-btn, .faq-btn-cta, .btn-hero-primary');
-    
-    contactButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Show chatbot after a short delay when user shows interest in contact
-            setTimeout(() => {
-                chatbot.style.display = 'block';
-                chatbot.style.pointerEvents = 'auto';
-                chatbot.classList.add('visible');
-            }, 1000);
-        });
-    });
-    
-    // Alternative: Show chatbot after user scrolls to bottom of page
-    window.addEventListener('scroll', function() {
-        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
-            // User is near bottom of page
-            setTimeout(() => {
-                chatbot.style.display = 'block';
-                chatbot.style.pointerEvents = 'auto';
-                chatbot.classList.add('visible');
-            }, 2000);
-        }
-    });
+
+    // Ensure chatbot is always visible
+    chatbot.style.display = 'block';
+    chatbot.style.pointerEvents = 'auto';
 });
