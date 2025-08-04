@@ -7717,7 +7717,7 @@ a.card-cta:focus {
   animation: connectorGlow 2s ease-in-out infinite, energyPulse 1.5s ease-in-out infinite;
 }
 
-/* --- Advanced Animation Keyframes --- */
+/* --- Advanced Connector Animations --- */
 @keyframes energyWave {
   0%, 100% {
     transform: scaleY(1);
@@ -8308,74 +8308,55 @@ a.card-cta:focus {
 }
 
 @media (max-width: 1200px) and (min-width: 901px) {
-  /* 1. Submenu fix: position relative to viewport instead of parent */
+  /* Remove problematic fixed positioning that blocks interactions */
   .nav-item.has-submenu {
-    position: static !important; /* Remove relative positioning */
+    position: relative !important;
   }
   
   .submenu {
-    position: fixed !important; /* Position relative to viewport */
-    top: 80px !important; /* Position below header */
-    left: 0 !important; /* Start from left edge of viewport */
-    transform: none !important; /* Remove centering transform */
-    right: auto !important;
-    max-width: 90vw !important; /* Ensure it doesn't exceed viewport width */
-    width: 90vw !important; /* Set explicit width */
-    z-index: 10000 !important; /* Ensure it's above everything */
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 99999 !important;
   }
   
-  /* Override hover state transform */
   .nav-item.has-submenu:hover .submenu {
-    transform: none !important; /* Remove centering transform on hover */
+    transform: translateX(-50%) !important;
   }
   
-  /* Ensure submenu content doesn't overflow */
   .submenu-content {
-    grid-template-columns: 1fr 1fr !important; /* Two columns for better fit */
+    grid-template-columns: 1fr 1fr !important;
     gap: 2rem !important;
     padding: 1.5rem !important;
   }
   
-  /* Specific fix for Particulier submenu */
   .particulier-submenu {
-    position: fixed !important; /* Position relative to viewport */
-    top: 80px !important; /* Position below header */
-    left: 0 !important; /* Start from left edge of viewport */
-    transform: none !important; /* Remove centering transform */
-    right: auto !important;
-    max-width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
-    width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
-    z-index: 10000 !important; /* Ensure it's above everything */
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 99999 !important;
   }
   
-  /* Override hover state for Particulier submenu */
   .nav-item.has-submenu:hover .particulier-submenu {
-    transform: none !important; /* Remove centering transform on hover */
+    transform: translateX(-50%) !important;
   }
   
-  /* Additional specific selector for maximum specificity */
   .nav-item.has-submenu .particulier-submenu {
-    position: fixed !important;
-    top: 80px !important;
-    left: 0 !important;
-    transform: none !important;
-    right: auto !important;
-    max-width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
-    width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
-    z-index: 10000 !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 99999 !important;
   }
   
-  /* Override the main submenu definition completely for this screen size */
   .nav-item.has-submenu .submenu {
-    position: fixed !important;
-    top: 80px !important;
-    left: 0 !important;
-    transform: none !important;
-    right: auto !important;
-    max-width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
-    width: 700px !important; /* Reduced from 90vw to 700px for single-line text */
-    z-index: 10000 !important;
-    min-width: 700px !important; /* Set explicit min-width for single-line text */
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 99999 !important;
   }
 }
 
@@ -9780,76 +9761,21 @@ a.card-cta:focus {
     }
 }
 
-
-        width: calc(100vw - 12px);
-        height: 80vh;
-        bottom: 45px;
-    }
+/* Chatbot iframe - hidden by default, only show when needed */
+#umod-chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 500px;
+    height: 600px;
+    border: none;
+    z-index: 9999;
+    display: none; /* Hidden by default */
+    pointer-events: none; /* Don't block interactions when hidden */
 }
 
+#umod-chatbot.visible {
+    display: block;
+    pointer-events: auto;
+}
 
- 
- / *   C h a t b o t   i f r a m e   m o b i l e   r e s p o n s i v e n e s s   * / 
- # u m o d - c h a t b o t   { 
-         p o s i t i o n :   f i x e d ; 
-         b o t t o m :   2 0 p x ; 
-         r i g h t :   2 0 p x ; 
-         w i d t h :   5 0 0 p x ; 
-         h e i g h t :   6 0 0 p x ; 
-         b o r d e r :   n o n e ; 
-         z - i n d e x :   9 9 9 9 ; 
-         b o r d e r - r a d i u s :   1 2 p x ; 
-         b o x - s h a d o w :   0   8 p x   3 2 p x   r g b a ( 0 ,   0 ,   0 ,   0 . 3 ) ; 
-         t r a n s i t i o n :   a l l   0 . 3 s   e a s e ; 
- } 
- 
- / *   T a b l e t   r e s p o n s i v e n e s s   * / 
- @ m e d i a   ( m a x - w i d t h :   1 0 2 4 p x )   { 
-         # u m o d - c h a t b o t   { 
-                 w i d t h :   4 0 0 p x ; 
-                 h e i g h t :   5 0 0 p x ; 
-                 b o t t o m :   1 5 p x ; 
-                 r i g h t :   1 5 p x ; 
-         } 
- } 
- 
- / *   M o b i l e   r e s p o n s i v e n e s s   * / 
- @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   { 
-         # u m o d - c h a t b o t   { 
-                 w i d t h :   3 5 0 p x ; 
-                 h e i g h t :   4 5 0 p x ; 
-                 b o t t o m :   1 0 p x ; 
-                 r i g h t :   1 0 p x ; 
-         } 
- } 
- 
- / *   S m a l l   m o b i l e   r e s p o n s i v e n e s s   * / 
- @ m e d i a   ( m a x - w i d t h :   4 8 0 p x )   { 
-         # u m o d - c h a t b o t   { 
-                 w i d t h :   3 0 0 p x ; 
-                 h e i g h t :   4 0 0 p x ; 
-                 b o t t o m :   8 p x ; 
-                 r i g h t :   8 p x ; 
-         } 
- } 
- 
- / *   E x t r a   s m a l l   m o b i l e   r e s p o n s i v e n e s s   * / 
- @ m e d i a   ( m a x - w i d t h :   3 7 5 p x )   { 
-         # u m o d - c h a t b o t   { 
-                 w i d t h :   2 8 0 p x ; 
-                 h e i g h t :   3 8 0 p x ; 
-                 b o t t o m :   5 p x ; 
-                 r i g h t :   5 p x ; 
-         } 
- } 
- 
- / *   L a n d s c a p e   o r i e n t a t i o n   o n   m o b i l e   * / 
- @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   a n d   ( o r i e n t a t i o n :   l a n d s c a p e )   { 
-         # u m o d - c h a t b o t   { 
-                 w i d t h :   3 2 0 p x ; 
-                 h e i g h t :   3 5 0 p x ; 
-                 b o t t o m :   5 p x ; 
-                 r i g h t :   5 p x ; 
-         } 
- }  
- 
