@@ -1688,6 +1688,7 @@ body {
     position: relative;
     overflow: hidden;
     transform: translateY(0);
+    text-decoration: none;
 }
 
 .btn-hero-primary::before {
