@@ -2707,6 +2707,18 @@ body {
     z-index: 3;
     pointer-events: auto;
     cursor: pointer;
+    /* Reset native button chrome so it renders exactly like the previous div */
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 0;
+    border-radius: 50%;
+    color: inherit;
+}
+
+.play-button:focus-visible {
+    outline: 3px solid #50c878;
+    outline-offset: 4px;
 }
 
 .video-overlay {

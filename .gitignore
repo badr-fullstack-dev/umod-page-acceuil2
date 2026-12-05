@@ -1,1 +1,10 @@
-Salon-du-Patrimoine-Immobilier-2024-Gabriel-BARRADI-UMOD.mp4
+# Uncompressed source for assets/video/presentation-854.mp4 — not published.
+# The web version in assets/video/ is what the site loads.
+assets/video/presentation-source.mp4
+
+# One-time migration backups (safe to delete once the change is verified live)
+*.premedia.bak
+
+# Local tooling output
+.playwright-mcp/
+home-after.png
