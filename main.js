@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setupVideoPlayer();
     setupTimelineInteractions();
     createMobileTimeline();
+    setupMobileTimelineVisibility();
     setupProjectGalleryAnimations();
 
     
@@ -1664,8 +1665,9 @@ function enhanceComparisonAnimations() {
   }
 
 function setupTimelineInteractions() {
-    // Disable timeline interactions on mobile
-    if (window.innerWidth <= 768) {
+    // Disable timeline interactions on mobile, including the 769-900 band where
+    // the mobile timeline replaces the desktop grid (see MOBILE_TIMELINE_MAX).
+    if (window.innerWidth <= MOBILE_TIMELINE_MAX) {
         console.log('Timeline interactions disabled on mobile');
         return;
     }
@@ -1752,13 +1754,67 @@ function setupTimelineInteractions() {
     console.log('Timeline interactions setup complete');
 }
 
+// Widest viewport that gets the stacked mobile timeline. Must match the
+// @media (max-width: 900px) block that hides .process-timeline-section in
+// style.css, and the two gates in this file. Above this the 5-column desktop
+// grid is used; between 769 and 900 that grid was collapsing into overlapping
+// rows, so the mobile layout was widened to cover the band.
+const MOBILE_TIMELINE_MAX = 900;
+
+// Keep the mobile timeline and the desktop timeline from ever both being visible,
+// in either direction.
+//
+// Two bugs this fixes, both measured:
+//  1. Load on mobile, then rotate to landscape (or widen the window): the
+//     mobile timeline was injected and its only "display: none" lived inside a
+//     @media (max-width: 768px) block, so above 768px it stayed visible. Result:
+//     two "Comment se déroule un projet de rénovation ?" headings and ten step
+//     labels instead of five, with the duplicate unstyled (black text, 886px
+//     icons) because every .mobile-timeline-* rule is scoped to that query.
+//  2. Load on desktop, then narrow to mobile width: createMobileTimeline() never
+//     ran, so the desktop timeline was hidden by CSS and nothing replaced it.
+//     The section vanished entirely.
+function setupMobileTimelineVisibility() {
+    const MOBILE_MAX = MOBILE_TIMELINE_MAX;
+
+    function syncTimelines() {
+        const isMobile = window.innerWidth <= MOBILE_MAX;
+        let mobileSection = document.querySelector('.mobile-timeline-section');
+
+        // Entering mobile width without the alternate timeline: build it now.
+        if (isMobile && !mobileSection) {
+            createMobileTimeline();
+            mobileSection = document.querySelector('.mobile-timeline-section');
+        }
+
+        // Show exactly one. Toggled with an inline style so the rule follows the
+        // same condition that created the element, rather than a media query
+        // that can disagree with it.
+        if (mobileSection) {
+            mobileSection.style.display = isMobile ? 'block' : 'none';
+        }
+    }
+
+    syncTimelines();
+
+    let rafPending = false;
+    window.addEventListener('resize', function () {
+        if (rafPending) return;
+        rafPending = true;
+        window.requestAnimationFrame(function () {
+            rafPending = false;
+            syncTimelines();
+        });
+    });
+}
+
 // Mobile Timeline Generation
 function createMobileTimeline() {
     console.log('createMobileTimeline called');
     console.log('Window width:', window.innerWidth);
     
     // Only create mobile timeline on mobile devices
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > MOBILE_TIMELINE_MAX) {
         console.log('Not mobile device, skipping mobile timeline creation');
         return;
     }

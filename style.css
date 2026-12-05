@@ -1169,6 +1169,20 @@ body {
     padding: 0.5rem;
     border-radius: 8px;
     transition: all 0.3s ease;
+    /* It is a <button> on every page, so it inherits the UA default chrome
+       (grey #f0f0f0 fill, 1.6px outset border). Without this reset every mobile
+       page shows a grey box where the design wants nothing but the three bars. */
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    /* Comfortable tap target for the primary mobile navigation control. */
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
 }
 
 .header-mobile-toggle:hover {
@@ -1541,6 +1555,14 @@ body {
     position: absolute;
     width: 100%;
     height: 100%;
+    /* The particles animate from translateY(100vh) to translateY(-100px)
+       translateX(100px), so they travel well outside this box. Without clipping
+       they widen the document and give the whole page a horizontal scrollbar on
+       mobile (measured 47px at 375px on nous-contactez.html). Contain the paint
+       too, so the animated layer cannot force layout work on the rest of the page. */
+    overflow: hidden;
+    contain: paint;
+    pointer-events: none;
 }
 
 .particle {
@@ -2378,6 +2400,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     transition: all 0.3s ease;
 }
 
@@ -5042,13 +5065,27 @@ a:focus {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-    
+
     .floating-3d,
     .floating-card,
     .particle,
     .enhanced-particle {
         animation: none !important;
     }
+
+    /* Smooth scrolling is a vestibular trigger (WCAG 2.3.3) and was not covered
+       by the rules above, which only touch animation and transition. */
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* The header is position: fixed at min-height 80px, so any in-page anchor or
+   scrollIntoView target landed underneath it (WCAG 2.4.11 Focus Not Obscured).
+   scroll-padding moves the scroll stop clear of the header without adding
+   padding to the sections themselves. */
+html {
+    scroll-padding-top: 88px;
 }
 
 /* --- Comparison Section --- */
@@ -8070,7 +8107,16 @@ a.card-cta:focus {
 .process-timeline-section {
     padding: 0 4vw;
 }
-@media (max-width: 768px) {
+/* The mobile timeline replaces the desktop one up to 900px, not 768px.
+   Between 769 and 900 the desktop grid collapses to 1 column but keeps its
+   grid-row pins (base rules at 7564/7579/7851 and the nth-child overrides at
+   7874/7878), so all 15 children land on rows 1-3: measured 15 grid tracks,
+   height collapsing 340px to 180px, and 30 overlapping sibling pairs. The
+   width was widened from 768 to 900 so the tested mobile layout covers that
+   band instead. Both blocks must share the same breakpoint: every
+   .mobile-timeline-* style lives in this block, so widening the display switch
+   alone would render the alternate timeline unstyled. */
+@media (max-width: 900px) {
   /* Hide original timeline completely on mobile */
   .process-timeline-section {
     display: none !important;
@@ -8080,9 +8126,12 @@ a.card-cta:focus {
   .mobile-timeline-section {
     padding: 3rem 1.5rem;
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
-    display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
+    /* display is intentionally NOT !important here. The element is created by
+       JS and hidden again when the viewport grows past this breakpoint, and an
+       !important here would beat the inline style that does the hiding. */
+    display: block;
   }
   
   .mobile-timeline-header {
@@ -9817,3 +9866,86 @@ a.card-cta:focus {
     pointer-events: auto;
 }
 
+
+/* ==========================================================================
+   Layout pass: touch targets
+   --------------------------------------------------------------------------
+   Measured at 375px width before this block, against the 44x44 minimum:
+     .faq-toggle-btn        23-27 x 28   (4 on index)
+     .gallery-nav-btn       36 x 36      (8 on realisations)
+     .modern-reviews-arrow  41 x 41
+     .social-link           35 x 35      (nous-contactez)
+
+   These buttons are deliberately small in the design, so the visual size is
+   kept and only the tappable area is enlarged, using an invisible absolutely
+   positioned pseudo-element. That raises the hit area to 44px without moving
+   a single pixel of visible layout.
+   ========================================================================== */
+
+.faq-toggle-btn,
+.gallery-nav-btn,
+.modern-reviews-arrow,
+.social-link {
+    position: relative;
+}
+
+/* The FAQ toggle is a flex item next to a variable-length title. Without this
+   it shrinks below its declared size whenever the question text is long, which
+   is why the measured width varied between 23px and 27px. */
+.faq-toggle-btn {
+    flex-shrink: 0;
+}
+
+/* Extends each hit area to at least 44x44 without affecting layout.
+   Centred on the control, so the extra area is symmetrical. */
+.faq-toggle-btn::after,
+.gallery-nav-btn::after,
+.modern-reviews-arrow::after,
+.social-link::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    /* Transparent, but still hit-testable. */
+    background: transparent;
+}
+
+/* The footer "Nous contacter" link is a text link (111x17). Give it vertical
+   padding so it is reachable without changing its inline alignment. */
+@media (max-width: 768px) {
+    .footer a[href*="nous-contactez"],
+    .footer .footer-nav a {
+        display: inline-block;
+        min-height: 44px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
+
+/* ==========================================================================
+   Layout pass: viewport height on mobile
+   --------------------------------------------------------------------------
+   14 uses of 100vh and none of dvh. On mobile browsers whose toolbar
+   collapses, 100vh is the LARGE viewport, so a full-height section is taller
+   than what the user can see. These overrides opt into dvh where supported,
+   keeping the 100vh value as the fallback above them.
+
+   Deliberately NOT changed: the 100vh inside @keyframes particleFloat and
+   @keyframes at :3475. Those are animation offsets, not layout heights.
+   ========================================================================== */
+
+@supports (min-height: 100dvh) {
+    .hero-section {
+        min-height: calc(100dvh + 120px);
+    }
+
+    /* The mobile nav panel is a full-height scrolling drawer. At 100vh its last
+       item sits behind the collapsing browser toolbar, so the menu cannot be
+       scrolled to the bottom. dvh tracks the visible viewport instead. */
+    .header-nav {
+        height: 100dvh;
+    }
+}
