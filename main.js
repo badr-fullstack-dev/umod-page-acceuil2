@@ -1412,6 +1412,12 @@ function enhanceComparisonAnimations() {
   function showThankYouMessage() {
     const modalContent = document.querySelector('.review-modal-content');
     if (modalContent) {
+      // Never stack a second panel over one left by an earlier attempt
+      const existing = modalContent.querySelector('.thank-you-message');
+      if (existing) existing.remove();
+      const staleError = modalContent.querySelector('.review-error-message');
+      if (staleError) staleError.remove();
+
       // Create thank you message element
       const thankYouMessage = document.createElement('div');
       thankYouMessage.className = 'thank-you-message';
@@ -1419,23 +1425,52 @@ function enhanceComparisonAnimations() {
         <div class="thank-you-icon">🎉</div>
         <h3>Merci pour votre avis !</h3>
         <p>Votre avis a été envoyé avec succès et sera publié après validation.</p>
-        <p class="thank-you-note">Vous recevrez un email de confirmation.</p>
       `;
-      
+
       // Hide the form
       const form = modalContent.querySelector('.review-form');
       if (form) {
         form.style.display = 'none';
       }
-      
+
       // Add thank you message to modal
       modalContent.appendChild(thankYouMessage);
-      
+
       // Animate the message
       setTimeout(() => {
         thankYouMessage.classList.add('show');
       }, 100);
     }
+  }
+
+  // Tell the visitor their review did NOT go through.
+  // Previously every failure path showed the thank-you panel anyway, so a
+  // dropped submission looked identical to a successful one.
+  function showReviewSubmissionError() {
+    const modalContent = document.querySelector('.review-modal-content');
+    if (!modalContent) {
+      alert("Votre avis n'a pas pu être envoyé. Merci de réessayer.");
+      return;
+    }
+
+    const existing = modalContent.querySelector('.review-error-message');
+    if (existing) existing.remove();
+    const staleThankYou = modalContent.querySelector('.thank-you-message');
+    if (staleThankYou) staleThankYou.remove();
+
+    const errorMessage = document.createElement('div');
+    errorMessage.className = 'review-error-message';
+    errorMessage.setAttribute('role', 'alert');
+    errorMessage.innerHTML = `
+      <div class="thank-you-icon">⚠️</div>
+      <h3>Envoi impossible</h3>
+      <p>Votre avis n'a pas pu être envoyé. Merci de vérifier votre connexion et de réessayer.</p>
+    `;
+
+    const form = modalContent.querySelector('.review-form');
+    if (form) form.style.display = 'none';
+    modalContent.appendChild(errorMessage);
+    setTimeout(() => errorMessage.classList.add('show'), 100);
   }
   
   // Show validation errors
@@ -1547,15 +1582,21 @@ function enhanceComparisonAnimations() {
         if (response.ok) {
           const result = await response.json();
           console.log('Server response:', result);
-          
+
           // Show success message
           submitBtn.textContent = 'Envoyé !';
           submitBtn.classList.remove('loading');
           submitBtn.classList.add('success');
-          
+
           // Show thank you message
           showThankYouMessage();
-          
+
+          // The review is stored, but the admin was never notified. Surface it
+          // quietly so it is not mistaken for a clean success.
+          if (result && result.warning) {
+            console.warn('Review stored but notification failed:', result.warning);
+          }
+
           // Reset form after a short delay
           setTimeout(() => {
             reviewForm.reset();
@@ -1576,66 +1617,49 @@ function enhanceComparisonAnimations() {
           }, 3000);
           
         } else {
-          console.log('Server error, review saved locally');
-          
-          // Show success anyway (graceful degradation)
-          submitBtn.textContent = 'Envoyé !';
-          submitBtn.classList.remove('loading');
-          submitBtn.classList.add('success');
-          
-          // Show thank you message
-          showThankYouMessage();
-          
-          setTimeout(() => {
-            reviewForm.reset();
-            selectedRating = 0;
-            reviewStars.forEach(s => s.classList.remove('selected'));
-            if (filePreview) filePreview.innerHTML = '';
-            clearValidationErrors();
-            submitBtn.textContent = originalBtnText;
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('success');
-            reviewModal.classList.remove('active');
-          }, 3000);
-        }
-      } catch (error) {
-        console.log('Review saved locally (server not available)');
-        
-        // Show success anyway (graceful degradation)
-        const submitBtn = reviewForm.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.textContent;
-        
-        submitBtn.textContent = 'Envoyé !';
-        submitBtn.classList.remove('loading');
-        submitBtn.classList.add('success');
-        
-        // Show thank you message
-        showThankYouMessage();
-        
-        setTimeout(() => {
-          reviewForm.reset();
-          selectedRating = 0;
-          reviewStars.forEach(s => s.classList.remove('selected'));
-          if (filePreview) filePreview.innerHTML = '';
-          clearValidationErrors();
+          // The server rejected the review. Nothing was stored and no admin
+          // notification was sent - do not pretend otherwise.
+          console.error('Review submission rejected by server:', response.status);
+          let serverMessage = '';
+          try {
+            const body = await response.json();
+            serverMessage = body && body.error ? body.error : '';
+          } catch (e) { /* non-JSON body */ }
+
           submitBtn.textContent = originalBtnText;
           submitBtn.disabled = false;
-          submitBtn.classList.remove('success');
-          reviewModal.classList.remove('active');
-        }, 3000);
+          submitBtn.classList.remove('loading', 'success');
+
+          if (serverMessage) {
+            alert(serverMessage);
+          }
+          showReviewSubmissionError();
+        }
+      } catch (error) {
+        // Network failure, CORS, timeout. The review did not reach the server.
+        console.error('Review submission failed:', error);
+
+        const submitBtn = reviewForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.dataset.originalText || 'Envoyer mon avis';
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading', 'success');
+
+        showReviewSubmissionError();
       }
-      
-      // Reset form
+
+
+      // Reset the form fields, but do NOT close the modal here.
+      // The success and failure paths each show their own panel and schedule
+      // the close themselves; closing unconditionally from here is what made
+      // the error panel invisible.
       reviewForm.reset();
       selectedRating = 0;
       reviewStars.forEach(s => s.classList.remove('selected'));
       if (filePreview) filePreview.innerHTML = '';
-      
+
       // Clear validation errors
       clearValidationErrors();
-      
-      // Close modal
-      reviewModal.classList.remove('active');
     });
   }
 

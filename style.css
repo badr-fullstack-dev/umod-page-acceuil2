@@ -6501,6 +6501,36 @@ a.card-cta:focus {
   transform: translateY(0);
 }
 
+/* Shown when a review could NOT be submitted. Mirrors the thank-you panel so
+   the visitor gets the same visual weight for a failure as for a success. */
+.review-error-message {
+  text-align: center;
+  padding: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.review-error-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* The modal body is white (review-modal-content), so this text needs dark
+   colours - a pale red on white is unreadable. */
+.review-error-message h3 {
+  color: #b91c1c;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.review-error-message p {
+  color: #1e293b;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
 .thank-you-icon {
   font-size: 4rem;
   margin-bottom: 1rem;

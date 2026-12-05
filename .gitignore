@@ -2,8 +2,10 @@
 # The web version in assets/video/ is what the site loads.
 assets/video/presentation-source.mp4
 
-# One-time migration backups (safe to delete once the change is verified live)
-*.premedia.bak
+# One-time migration backups and assets awaiting deletion (kept local only).
+# Verified unreferenced from every page before being moved here.
+_backup/
+_unused-assets/
 
 # Local tooling output
 .playwright-mcp/
